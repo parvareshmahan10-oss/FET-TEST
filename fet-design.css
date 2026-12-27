@@ -10,16 +10,16 @@
 html[data-theme="light"]{
   --bg:#ffffff;--surface:#ffffff;--surface-solid:#ffffff;--surface2:#edf2ef;--input-bg:#ffffff;--modal-bg:#ffffff;--nav:#ffffff;
   --ink:#0d1b2e;--text:#0d1b2e;--text2:#0d1b2e;--muted:#46586a;
-  --line:#a9b8b0;--line2:#7f9288;--border:#a9b8b0;--border-s:#7f9288;--hair:#d5ddd8;
+  --line:#7d8f85;--rule:#c5d0ca;--line2:#7f9288;--border:#7d8f85;--border-s:#7f9288;--hair:#d5ddd8;
   --accent:#23603f;--on-accent:#ffffff;--tint:#edf4f0;--al:#edf4f0;--tick:#b4c1ba;
-  --toggle-bg:#fff;--toggle-border:#a9b8b0;--toggle-knob:#23603f;--tog-bg:#fff;--tog-bd:#a9b8b0;--tog-k:#23603f;--shadow:transparent;
+  --toggle-bg:#fff;--toggle-border:#7d8f85;--toggle-knob:#23603f;--tog-bg:#fff;--tog-bd:#7d8f85;--tog-k:#23603f;--shadow:transparent;
 }
 html[data-theme="dark"]{
   --bg:#0d1b2e;--surface:#0d1b2e;--surface-solid:#14263d;--surface2:#182c45;--input-bg:#14263d;--modal-bg:#0d1b2e;--nav:#0d1b2e;
   --ink:#f3f6f8;--text:#f3f6f8;--text2:#f3f6f8;--muted:#b7c5d1;
-  --line:#587089;--line2:#7d93a9;--border:#587089;--border-s:#7d93a9;--hair:#2b415a;
+  --line:#6f88a1;--rule:#33495f;--line2:#7d93a9;--border:#6f88a1;--border-s:#7d93a9;--hair:#2b415a;
   --accent:#6cc492;--on-accent:#0d1b2e;--tint:#16303a;--al:#16303a;--tick:#4a627b;
-  --toggle-bg:#14263d;--toggle-border:#587089;--toggle-knob:#6cc492;--tog-bg:#14263d;--tog-bd:#587089;--tog-k:#6cc492;--shadow:transparent;
+  --toggle-bg:#14263d;--toggle-border:#6f88a1;--toggle-knob:#6cc492;--tog-bg:#14263d;--tog-bd:#6f88a1;--tog-k:#6cc492;--shadow:transparent;
 }
 
 /* Type: one family, two weights, no capitals, no tracking */
@@ -48,10 +48,10 @@ body *{animation:none!important;box-shadow:none!important;backdrop-filter:none!i
 .nav-btn.primary:hover,.ty-btn:hover{filter:brightness(.92)}
 
 /* Fixed controls share one 56px bar */
-html body .theme-toggle{border-radius:6px;padding:.45rem .55rem;min-height:36px}
-body > .theme-toggle{top:10px!important;right:auto!important;left:auto!important;inset-inline-end:16px!important}
-body .fet-exit{top:10px!important;right:auto!important;left:auto!important;inset-inline-end:92px!important;min-height:36px;padding:.4rem .75rem;font-weight:400}
-body .back-link,body .progress-info{top:10px!important;left:auto!important;right:auto!important;inset-inline-start:16px!important;min-height:36px;display:inline-flex;align-items:center;font-size:.95rem!important;border:0!important;background:none;padding:.4rem 0;color:var(--ink);opacity:1}
+html body .theme-toggle{border-radius:6px;padding:.45rem .55rem;min-height:44px}
+body > .theme-toggle{top:6px!important;right:auto!important;left:auto!important;inset-inline-end:16px!important}
+body .fet-exit{top:6px!important;right:auto!important;left:auto!important;inset-inline-end:92px!important;min-height:44px;padding:.4rem .75rem;font-weight:400}
+body .back-link,body .progress-info{top:6px!important;left:auto!important;right:auto!important;inset-inline-start:16px!important;min-height:44px;display:inline-flex;align-items:center;font-size:.95rem!important;border:0!important;background:none;padding:.4rem 0;color:var(--ink);opacity:1}
 body .progress-info:empty{display:none}
 
 /* One mark per question */
@@ -86,7 +86,7 @@ body .q-text{font-weight:600!important;font-size:clamp(1.5rem,3.4vw,2rem)!import
 .page-header{text-align:start!important}
 .page-badge{color:var(--muted)!important;font-weight:400!important;font-size:1rem!important;margin-bottom:.3rem!important}
 .page-subtitle{margin-inline:0!important}
-body .fsec{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;padding:1.75rem 0 1.5rem!important;margin:0!important}
+body .fsec{border:0!important;border-top:1px solid var(--rule)!important;border-radius:0!important;background:none!important;padding:1.75rem 0 1.5rem!important;margin:0!important}
 .sec-head{font-size:1.3rem!important;font-weight:600!important;color:var(--ink)!important;flex-direction:row!important}
 .lbl,.sig-lbl{font-size:.95rem!important;font-weight:600;color:var(--ink)}
 .concern-col-head{font-size:1rem!important;color:var(--ink)!important}
@@ -109,7 +109,7 @@ body .gate-card,body .letter{border:0!important;padding:0!important;background:n
 .badge,.title em{color:inherit}.badge{display:none!important}
 .meta{justify-content:flex-start!important;font-size:.95rem!important}
 main{align-items:stretch!important}
-body .panel{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;padding:1.5rem 0 1rem!important}
+body .panel{border:0!important;border-top:1px solid var(--rule)!important;border-radius:0!important;background:none!important;padding:1.5rem 0 1rem!important}
 .empty{max-width:none!important}
 .card-lbl,.grp-lbl{font-size:1rem!important;font-weight:600!important;color:var(--ink)!important}
 .chart-title,.tbl-title{font-weight:600!important;font-size:1.3rem!important}
@@ -126,16 +126,13 @@ nav{border-bottom:1px solid var(--hair)!important;background:var(--bg)!important
 .wrap > h2{color:var(--ink);font-weight:600;font-size:1.5rem;border-bottom:0;margin-top:3.2rem;padding:0}
 .wrap > p{max-width:70ch;font-size:1.05rem;line-height:1.7}
 .fet-ideas,.trait-grid,.domain-grid{gap:0 2rem!important}
-.idea,.trait-card,.domain-box{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;padding:1rem 0 1.4rem!important;text-align:start!important}
+.idea,.trait-card,.domain-box{border:0!important;border-top:1px solid var(--rule)!important;border-radius:0!important;background:none!important;padding:1rem 0 1.4rem!important;text-align:start!important}
 .idea-k{color:var(--muted)!important;font-weight:400!important;font-size:1rem!important}
 .domain-name{font-size:1rem!important}.domain-desc,.trait-desc,.idea-d{font-size:.98rem!important}
 .fet-note{border:0!important;padding:0!important}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-/* "1 / 77" reads the same way in every language */
-.progress-info{direction:ltr}
-html[dir=rtl] body .progress-info{inset-inline-start:auto!important;inset-inline-end:auto!important;right:16px!important}
 .page-wrap{padding-top:7rem!important}
 
 /* Finished screens */
@@ -143,3 +140,20 @@ body .thankyou{align-items:flex-start!important;justify-content:flex-start!impor
 body .ty-title{text-align:start!important;font-size:clamp(2.1rem,5vw,3rem)!important;margin-bottom:1rem}
 body .ty-body{text-align:start!important;margin-inline:0!important;margin-bottom:1.75rem!important}
 .part p,.intro,.ty-body{text-wrap:pretty}
+
+/* The position is shown once, and no small text sits above a title unless it tells the step */
+.q-section-label:empty,#gKicker,#cKicker{display:none!important}
+.start-change{display:block;margin-top:.75rem;min-height:44px;background:none;border:0;color:var(--ink);font-size:1rem;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0}
+.start-change[hidden],.lang-select[hidden]{display:none!important}
+.resume-badge,.resume-progress{font-size:1rem!important;color:var(--ink)!important}
+.resume-badge{font-weight:600!important}.resume-progress{font-weight:400!important}
+.resume-block{border:1px solid var(--line)!important;background:var(--tint)!important}
+.resume-divider{font-size:1rem!important;text-align:start!important}
+.ro,.resume-toggle{min-height:44px;display:flex;align-items:center}.ro{justify-content:center}
+.ticks{font-size:.85rem!important;height:1.4rem!important}.lead b,.ab .star,.submit-note,.lang-arrow{font-size:.9rem!important}
+.theme-toggle{justify-content:center}
+
+/* Unfinished answers: one clear action, starting again is the quiet one */
+.lang-modal .resume-block{padding:1rem 1.1rem 1.1rem!important;margin-bottom:1.25rem}
+.lang-modal:has(.resume-block) .lang-confirm{background:none!important;border:1.5px solid var(--line)!important;color:var(--ink)!important}
+.lang-modal .start-change{margin-inline:0;text-align:start;align-self:flex-start}

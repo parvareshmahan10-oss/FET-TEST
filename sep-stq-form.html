@@ -424,7 +424,7 @@ html,body{overflow-x:hidden;max-width:100%}
         <option value="fa">فارسی</option>
         <option value="ru">Русский</option>
       </select>
-      <button class="lang-confirm" onclick="var v=document.getElementById('langSelect').value;if(v)startForm(v);">Begin →</button>
+      <button class="lang-confirm" onclick="var v=document.getElementById('langSelect').value;if(v)startForm(v);">Begin</button>
     </div>
     <p style="font-size:.72rem;color:var(--muted);margin-top:1.2rem;line-height:1.7;text-align:center;max-width:340px;margin-left:auto;margin-right:auto"><span id="time-warning-sep">For research purposes, the time required to complete this questionnaire is recorded.</span></p>
   </div>
@@ -443,8 +443,8 @@ html,body{overflow-x:hidden;max-width:100%}
       <div class="rating-buttons" id="ratingButtons"></div>
     </div>
     <div class="q-nav">
-      <button class="nav-btn" id="btnBack" onclick="goBack()">← Back</button>
-      <button class="nav-btn primary" id="btnNext" onclick="goNext()">Next →</button>
+      <button class="nav-btn" id="btnBack" onclick="goBack()">Back</button>
+      <button class="nav-btn primary" id="btnNext" onclick="goNext()">Next</button>
     </div>
     <p class="skip-note" id="skipNote"></p>
   </div>
@@ -452,12 +452,13 @@ html,body{overflow-x:hidden;max-width:100%}
 
 <!-- THANK YOU -->
 <div class="thankyou" id="thankYou">
-  <h1 class="ty-title">Thank<br><em>You</em></h1>
+  <h1 class="ty-title">Thank <em>You</em></h1>
   <p class="ty-body" id="tyBody">Your responses have been recorded and will contribute to ongoing research at McMaster University. Thank you for your time and participation.</p>
-  <a class="ty-btn" id="resultsBtn" href="results.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:.5rem">View My Results →</a>
+  <a class="ty-btn" id="resultsBtn" href="results.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:.5rem">View My Results</a>
 </div>
 
 <script src="fet-common.js"></script>
+<script src="fet-ui.js"></script>
 <script>
 // Settings (GOOGLE_SCRIPT_URL, DEV_MODE) and shared helpers (device ID, server calls, theme) are in fet-common.js
 // ===== TRANSLATIONS =====
@@ -465,7 +466,7 @@ const T = {
   en: {
     dir: 'ltr',
     ratingLeft: 'Completely Disagree', ratingRight: 'Completely Agree',
-    btnBack: '← Back', btnNext: 'Next →',
+    btnBack: 'Back', btnNext: 'Next',
     skipNote: '',
     tyBody: 'Your responses have been recorded and will contribute to ongoing research at McMaster University. Thank you for your time and participation.',
     sections: {
@@ -484,7 +485,7 @@ const T = {
   ar: {
     dir: 'rtl',
     ratingLeft: 'لا أوافق تمامًا', ratingRight: 'أوافق تمامًا',
-    btnBack: '→ رجوع', btnNext: 'التالي ←',
+    btnBack: 'رجوع', btnNext: 'التالي',
     skipNote: '',
     tyBody: 'تم تسجيل إجاباتك وستساهم في البحث الجاري في جامعة ماكماستر. شكراً لوقتك ومشاركتك.',
     sections: {
@@ -503,7 +504,7 @@ const T = {
   fa: {
     dir: 'rtl',
     ratingLeft: 'کاملاً مخالفم', ratingRight: 'کاملاً موافقم',
-    btnBack: '→ بازگشت', btnNext: 'بعدی ←',
+    btnBack: 'بازگشت', btnNext: 'بعدی',
     skipNote: '',
     tyBody: 'پاسخ‌های شما ثبت شد و به تحقیقات دانشگاه مک‌مستر کمک خواهد کرد. از وقت و مشارکت شما متشکریم.',
     sections: {
@@ -522,7 +523,7 @@ const T = {
   ru: {
     dir: 'ltr',
     ratingLeft: 'Совершенно не согласен', ratingRight: 'Совершенно согласен',
-    btnBack: '← Назад', btnNext: 'Далее →',
+    btnBack: 'Назад', btnNext: 'Далее',
     skipNote: '',
     tyBody: 'Ваши ответы записаны и внесут вклад в текущие исследования. Благодарим вас за участие.',
     sections: {
@@ -1263,27 +1264,27 @@ function renderQuestion() {
   // Question text
   document.getElementById('qText').textContent = q.q;
   // Rating labels
-  document.getElementById('ratingLabelLeft').textContent = q.special ? '1' : t.ratingLeft;
-  document.getElementById('ratingLabelRight').textContent = q.special ? '10' : t.ratingRight;
+  document.getElementById('ratingLabelLeft').textContent = q.special ? fetNum(lang, 1) : t.ratingLeft;
+  document.getElementById('ratingLabelRight').textContent = q.special ? fetNum(lang, 10) : t.ratingRight;
   // Rating buttons
   const rb = document.getElementById('ratingButtons');
   rb.innerHTML = '';
   for (let i = 1; i <= 10; i++) {
     const btn = document.createElement('button');
     btn.className = 'r-btn' + (answers[currentQ] === i ? ' selected' : '');
-    btn.textContent = i;
+    btn.textContent = fetNum(lang, i);
     btn.onclick = () => selectRating(i);
     rb.appendChild(btn);
   }
   // Nav buttons
   document.getElementById('btnBack').disabled = currentQ === 0;
   document.getElementById('btnBack').textContent = t.btnBack;
-  document.getElementById('btnNext').textContent = currentQ === questions.length - 1 ? (({en:'Submit ✓', ar:'إرسال ✓', fa:'ارسال ✓', ru:'Отправить ✓'})[lang] || 'Submit ✓') : t.btnNext;
+  document.getElementById('btnNext').textContent = currentQ === questions.length - 1 ? (({en:'Submit', ar:'إرسال', fa:'ارسال', ru:'Отправить'})[lang] || 'Submit') : t.btnNext;
   document.getElementById('skipNote').textContent = t.skipNote;
   // Progress
   const pct = Math.round((currentQ / TOTAL) * 100);
   document.getElementById('progressFill').style.width = pct + '%';
-  document.getElementById('progressInfo').textContent = (currentQ + 1) + ' / ' + TOTAL;
+  document.getElementById('progressInfo').textContent = fetCount(lang, currentQ + 1, TOTAL);
 }
 
 function selectRating(val) {
@@ -1357,14 +1358,14 @@ function showThankYou() {
   document.getElementById('qContainer').classList.remove('active');
   const ty = document.getElementById('thankYou');
   const t = T[lang];
-  ty.querySelector('.ty-title').innerHTML = ({en:'Thank<br><em>You</em>', ar:'<em>شكراً</em><br>لك', fa:'ممنون<br><em>از شما</em>', ru:'Спасибо<br><em>Вам</em>'})[lang] || 'Thank<br><em>You</em>';
+  ty.querySelector('.ty-title').innerHTML = ({en:'Thank <em>You</em>', ar:'<em>شكراً</em><br>لك', fa:'ممنون<br><em>از شما</em>', ru:'Спасибо <em>Вам</em>'})[lang] || 'Thank <em>You</em>';
   ty.querySelector('.ty-body').textContent = t.tyBody;
   const rb = document.getElementById('resultsBtn');
-  rb.textContent = ({en:'View My Results →', fa:'مشاهده‌ی نتایج من ←', ar:'عرض نتائجي ←', ru:'Посмотреть мои результаты →'})[lang] || 'View My Results →';
+  rb.textContent = ({en:'View My Results', fa:'مشاهده‌ی نتایج من', ar:'عرض نتائجي', ru:'Посмотреть мои результаты'})[lang] || 'View My Results';
   rb.href = 'results.html?lang=' + encodeURIComponent(lang);
   ty.classList.add('active');
   document.getElementById('progressFill').style.width = '100%';
-  document.getElementById('progressInfo').textContent = '✓';
+  document.getElementById('progressInfo').textContent = fetUI(lang).complete;
 }
 
 
@@ -1384,6 +1385,7 @@ function orderRedirect(l){
 }
 if(!orderRedirect(new URLSearchParams(location.search).get('lang')||'')) checkSaved();
 </script>
-<script>(function(){const l=new URLSearchParams(location.search).get('lang'),s=document.getElementById('langSelect');if(s&&/^(en|fa|ar|ru)$/.test(l||''))s.value=l;})();</script>
+<script>(function(){const s=fetReadJSON('sep_stq_progress'), a=s && s.answers ? Object.values(s.answers).filter(v=>v!==null).length : 0;
+fetStartScreen('sep',144, a ? { lang:s.lang, at:(s.currentQ||0)+1 } : null);})();</script>
 </body>
 </html>

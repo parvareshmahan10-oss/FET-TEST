@@ -152,7 +152,7 @@ main{width:min(960px,100%);margin:0 auto;padding:5.2rem 1.2rem 3rem;display:flex
 </head>
 <body>
 <div class="topbar">
-  <a class="home-link" href="index.html">← FET <span id="homeTxt">Home</span></a>
+  <a class="home-link" href="index.html">FET <span id="homeTxt">Home</span></a>
   <div class="top-right">
     <select class="lang-pick" id="langPick" aria-label="Language">
       <option value="en">EN</option><option value="fa">فا</option><option value="ar">ع</option><option value="ru">RU</option>
@@ -168,6 +168,7 @@ main{width:min(960px,100%);margin:0 auto;padding:5.2rem 1.2rem 3rem;display:flex
 <div id="pdfStage" aria-hidden="true"></div>
 
 <script src="fet-common.js"></script>
+<script src="fet-ui.js"></script>
 <script>
 /* ============================================================
    STQ-77 scoring — identical to STQ-77Ru.xls (Summary sheet)
@@ -208,7 +209,7 @@ const TX = {
       g:{motor:'Physical activity',social:'Social activity',mental:'Mental activity',emo:'Emotionality'},
       pdf:'Download PDF',xlsx:'Download Excel',working:'Preparing…',
       note:'These results are for research purposes only and are not a clinical diagnosis.',
-      emptyT:'No results yet',emptyP:'Your results will appear here after you complete the STQ-77 questionnaire on this device.',emptyB:'Take the STQ-77 →',sepT:'One more step',sepP:'Your STQ-77 answers are saved. To view your results, Part 3 (SEP-STQ) must also be completed.',sepB:'Continue to Part 3 (SEP-STQ) →',
+      emptyT:'No results yet',emptyP:'Your results will appear here after you complete the STQ-77 questionnaire on this device.',emptyB:'Take the STQ-77',sepT:'One more step',sepP:'Your STQ-77 answers are saved. To view your results, Part 3 (SEP-STQ) must also be completed.',sepB:'Continue to Part 3 (SEP-STQ)',
       partial:'Some answers are missing — incomplete scales are not scored.',
       cols:{code:'Code',scale:'Scale',score:'Score',level:'Level',item:'Item',answer:'Answer (1–4)',reverse:'Reverse',scored:'Scored value',group:'Group'},
       sheets:{sum:'Summary',stq:'STQ-77 responses',sep:'SEP-STQ responses'},yes:'Yes',
@@ -220,7 +221,7 @@ const TX = {
       g:{motor:'فعالیت جسمی',social:'فعالیت اجتماعی',mental:'فعالیت ذهنی',emo:'هیجان‌پذیری'},
       pdf:'دانلود PDF',xlsx:'دانلود Excel',working:'در حال آماده‌سازی…',
       note:'این نتایج فقط برای اهداف پژوهشی است و تشخیص بالینی محسوب نمی‌شود.',
-      emptyT:'هنوز نتیجه‌ای نیست',emptyP:'پس از تکمیل پرسشنامه‌ی STQ-77 روی همین دستگاه، نتایج شما اینجا نمایش داده می‌شود.',emptyB:'شروع STQ-77 ←',sepT:'یک مرحله‌ی دیگر',sepP:'پاسخ‌های STQ-77 شما ذخیره شد. برای نمایش نتایج، لازم است آزمون سوم (SEP-STQ) هم کامل شود.',sepB:'ادامه به آزمون سوم (SEP-STQ) ←',
+      emptyT:'هنوز نتیجه‌ای نیست',emptyP:'پس از تکمیل پرسشنامه‌ی STQ-77 روی همین دستگاه، نتایج شما اینجا نمایش داده می‌شود.',emptyB:'شروع STQ-77',sepT:'یک مرحله‌ی دیگر',sepP:'پاسخ‌های STQ-77 شما ذخیره شد. برای نمایش نتایج، لازم است آزمون سوم (SEP-STQ) هم کامل شود.',sepB:'ادامه به آزمون سوم (SEP-STQ)',
       partial:'بعضی پاسخ‌ها خالی است — مقیاس‌های ناقص نمره نمی‌گیرند.',
       cols:{code:'کد',scale:'مقیاس',score:'نمره',level:'سطح',item:'آیتم',answer:'پاسخ (۱–۴)',reverse:'معکوس',scored:'نمره‌ی محاسبه‌شده',group:'گروه'},
       sheets:{sum:'خلاصه',stq:'پاسخ‌های STQ-77',sep:'پاسخ‌های SEP-STQ'},yes:'بله',
@@ -232,7 +233,7 @@ const TX = {
       g:{motor:'النشاط الجسدي',social:'النشاط الاجتماعي',mental:'النشاط الذهني',emo:'الانفعالية'},
       pdf:'تحميل PDF',xlsx:'تحميل Excel',working:'جارٍ التحضير…',
       note:'هذه النتائج لأغراض بحثية فقط وليست تشخيصاً سريرياً.',
-      emptyT:'لا توجد نتائج بعد',emptyP:'ستظهر نتائجك هنا بعد إكمال استبيان STQ-77 على هذا الجهاز.',emptyB:'ابدأ STQ-77 ←',sepT:'خطوة أخرى',sepP:'تم حفظ إجاباتك على STQ-77. لعرض النتائج، يجب إكمال الاختبار الثالث (SEP-STQ) أيضاً.',sepB:'متابعة إلى الجزء الثالث (SEP-STQ) ←',
+      emptyT:'لا توجد نتائج بعد',emptyP:'ستظهر نتائجك هنا بعد إكمال استبيان STQ-77 على هذا الجهاز.',emptyB:'ابدأ STQ-77',sepT:'خطوة أخرى',sepP:'تم حفظ إجاباتك على STQ-77. لعرض النتائج، يجب إكمال الاختبار الثالث (SEP-STQ) أيضاً.',sepB:'متابعة إلى الجزء الثالث (SEP-STQ)',
       partial:'بعض الإجابات مفقودة — لا تُحتسب المقاييس غير المكتملة.',
       cols:{code:'الرمز',scale:'المقياس',score:'الدرجة',level:'المستوى',item:'البند',answer:'الإجابة (1–4)',reverse:'معكوس',scored:'القيمة المحتسبة',group:'المجموعة'},
       sheets:{sum:'الملخص',stq:'إجابات STQ-77',sep:'إجابات SEP-STQ'},yes:'نعم',
@@ -244,7 +245,7 @@ const TX = {
       g:{motor:'Физическая активность',social:'Социальная активность',mental:'Интеллектуальная активность',emo:'Эмоциональность'},
       pdf:'Скачать PDF',xlsx:'Скачать Excel',working:'Подготовка…',
       note:'Эти результаты предназначены только для исследования и не являются клиническим диагнозом.',
-      emptyT:'Результатов пока нет',emptyP:'Результаты появятся здесь после прохождения опросника STQ-77 на этом устройстве.',emptyB:'Пройти STQ-77 →',sepT:'Ещё один шаг',sepP:'Ваши ответы STQ-77 сохранены. Чтобы увидеть результаты, необходимо также пройти часть 3 (SEP-STQ).',sepB:'Перейти к части 3 (SEP-STQ) →',
+      emptyT:'Результатов пока нет',emptyP:'Результаты появятся здесь после прохождения опросника STQ-77 на этом устройстве.',emptyB:'Пройти STQ-77',sepT:'Ещё один шаг',sepP:'Ваши ответы STQ-77 сохранены. Чтобы увидеть результаты, необходимо также пройти часть 3 (SEP-STQ).',sepB:'Перейти к части 3 (SEP-STQ)',
       partial:'Некоторые ответы отсутствуют — неполные шкалы не подсчитываются.',
       cols:{code:'Код',scale:'Шкала',score:'Балл',level:'Уровень',item:'Пункт',answer:'Ответ (1–4)',reverse:'Обратный',scored:'Учтённое значение',group:'Группа'},
       sheets:{sum:'Сводка',stq:'Ответы STQ-77',sep:'Ответы SEP-STQ'},yes:'Да',

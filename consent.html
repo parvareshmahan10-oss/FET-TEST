@@ -65,7 +65,7 @@ h1{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.15;margin-bottom:1.1rem}
 </head>
 <body>
 
-<a href="index.html" class="back-link" id="backLink">← FET Home</a>
+<a href="index.html" class="back-link" id="backLink">FET Home</a>
 <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
   <svg class="toggle-icon" id="toggleIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
@@ -98,13 +98,14 @@ h1{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.15;margin-bottom:1.1rem}
 </main>
 
 <script src="fet-common.js"></script>
+<script src="fet-ui.js"></script>
 <script>
 // Page texts (buttons, headings)
 const C_T = {
-  en:{ kicker:'Before you begin', title:'Information letter', go:'Continue to the study', home:'← FET Home' },
-  fa:{ kicker:'پیش از شروع', title:'نامه‌ی اطلاع‌رسانی', go:'ادامه و ورود به مطالعه', home:'← خانه FET' },
-  ar:{ kicker:'قبل أن تبدأ', title:'خطاب المعلومات', go:'المتابعة إلى الدراسة', home:'← الرئيسية FET' },
-  ru:{ kicker:'Прежде чем начать', title:'Информационное письмо', go:'Перейти к исследованию', home:'← FET Главная' }
+  en:{ kicker:'Before you begin', title:'Information letter', go:'Continue to the study', home:'FET Home' },
+  fa:{ kicker:'پیش از شروع', title:'نامه‌ی اطلاع‌رسانی', go:'ادامه و ورود به مطالعه', home:'خانه FET' },
+  ar:{ kicker:'قبل أن تبدأ', title:'خطاب المعلومات', go:'المتابعة إلى الدراسة', home:'الرئيسية FET' },
+  ru:{ kicker:'Прежде чем начать', title:'Информационное письмо', go:'Перейти к исследованию', home:'FET Главная' }
 };
 
 /* ============================================================

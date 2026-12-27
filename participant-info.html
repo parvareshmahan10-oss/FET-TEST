@@ -298,7 +298,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <body>
 
 <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progFill"></div></div>
-<a href="index.html" class="back-link" id="backLink" onclick="if(window.parent!==window){event.preventDefault();window.parent.postMessage('close-overlay','*');}">← FET Home</a>
+<a href="index.html" class="back-link" id="backLink" onclick="if(window.parent!==window){event.preventDefault();window.parent.postMessage('close-overlay','*');}">FET Home</a>
 <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
   <svg class="toggle-icon" id="toggleIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
@@ -324,7 +324,7 @@ html,body{overflow-x:hidden;max-width:100%}
         <option value="fa">فارسی</option>
         <option value="ru">Русский</option>
       </select>
-      <button class="lang-confirm" onclick="var v=document.getElementById('langSelect').value;if(v)startForm(v);">Begin →</button>
+      <button class="lang-confirm" onclick="var v=document.getElementById('langSelect').value;if(v)startForm(v);">Begin</button>
     </div>
   </div>
 </div>
@@ -366,12 +366,12 @@ html,body{overflow-x:hidden;max-width:100%}
   <div class="page-header">
     <div class="page-badge" id="pgBadge">Part 1 of 3</div>
     <h1 class="page-title" id="pgTitle">Tell us <em>about yourself</em></h1>
-    <p class="page-subtitle" id="pgSub">Your background integrates with your temperament profile. Fill once — applies to both assessments.</p>
+    <p class="page-subtitle" id="pgSub">Your background integrates with your temperament profile. Fill once, applies to both assessments.</p>
   </div>
 
   <!-- RESUME (continue on another device / browser) -->
   <div class="resume-card" id="resumeCard">
-    <button type="button" class="resume-toggle" id="resumeToggle" onclick="document.getElementById('resumeCard').classList.toggle('open')">Already started? Continue where you left off →</button>
+    <button type="button" class="resume-toggle" id="resumeToggle" onclick="document.getElementById('resumeCard').classList.toggle('open')">Already started? Continue where you left off</button>
     <div class="resume-body">
       <p class="nick-hint" id="resumeHint" style="margin-bottom:.7rem">Enter your nickname and date of birth to continue on this device.</p>
       <div class="resume-row">
@@ -446,7 +446,7 @@ html,body{overflow-x:hidden;max-width:100%}
             <div class="field"><label class="lbl" id="l-immigFrom" style="font-size:.8rem">From where</label><input class="fi" id="i-immigFrom" type="text" placeholder="e.g. Iran"></div>
             <div class="field"><label class="lbl" id="l-immigTo" style="font-size:.8rem">To where</label><input class="fi" id="i-immigTo" type="text" placeholder="e.g. Canada"></div>
             <div class="field"><label class="lbl" id="l-immigAge" style="font-size:.8rem">Age at immigration</label><input class="fi" id="i-immigAge" type="number" min="0" max="100" placeholder="e.g. 22"></div>
-            <div class="field full"><label class="lbl" id="l-birthNat" style="font-size:.8rem">Birth country — nationality code</label>
+            <div class="field full"><label class="lbl" id="l-birthNat" style="font-size:.8rem">Birth country: nationality code</label>
               <select class="fs" id="i-birthNat">
                 <option value="">Select…</option>
                 <option value="1">American / Canadian</option>
@@ -511,7 +511,7 @@ html,body{overflow-x:hidden;max-width:100%}
       <div id="sibProfWrap"></div>
     </div>
     <div class="fg" style="margin-top:.85rem">
-      <div class="field"><label class="lbl" id="l-relParents">Childhood relationship — between parents</label>
+      <div class="field"><label class="lbl" id="l-relParents">Childhood relationship: between parents</label>
         <select class="fs" id="i-relParents"><option value="">Select…</option>
           <option value="5">Fine / Good</option>
           <option value="4">OK — like any other family</option>
@@ -519,7 +519,7 @@ html,body{overflow-x:hidden;max-width:100%}
           <option value="2">Physical abuse</option>
           <option value="1">Sexual / combined abuse</option>
           <option value="0">No information</option></select></div>
-      <div class="field"><label class="lbl" id="l-relParYou">Childhood relationship — parents and you</label>
+      <div class="field"><label class="lbl" id="l-relParYou">Childhood relationship: parents and you</label>
         <select class="fs" id="i-relParYou"><option value="">Select…</option>
           <option value="5">Fine / Good</option>
           <option value="4">OK — like any other family</option>
@@ -527,7 +527,7 @@ html,body{overflow-x:hidden;max-width:100%}
           <option value="2">Physical abuse</option>
           <option value="1">Sexual / combined abuse</option>
           <option value="0">No information</option></select></div>
-      <div class="field"><label class="lbl" id="l-relParSib">Childhood relationship — parents and your siblings</label>
+      <div class="field"><label class="lbl" id="l-relParSib">Childhood relationship: parents and your siblings</label>
         <select class="fs" id="i-relParSib"><option value="">Select…</option>
           <option value="5">Fine / Good</option>
           <option value="4">OK — like any other family</option>
@@ -535,7 +535,7 @@ html,body{overflow-x:hidden;max-width:100%}
           <option value="2">Physical abuse</option>
           <option value="1">Sexual / combined abuse</option>
           <option value="0">No information</option></select></div>
-      <div class="field"><label class="lbl" id="l-relSibYou">Childhood relationship — your siblings and you</label>
+      <div class="field"><label class="lbl" id="l-relSibYou">Childhood relationship: your siblings and you</label>
         <select class="fs" id="i-relSibYou"><option value="">Select…</option>
           <option value="5">Fine / Good</option>
           <option value="4">OK — like any other family</option>
@@ -585,7 +585,7 @@ html,body{overflow-x:hidden;max-width:100%}
         </div>
         <input type="hidden" id="i-childrenHidden">
       </div>
-      <div class="field"><label class="lbl" id="l-pets">Pets — type</label>
+      <div class="field"><label class="lbl" id="l-pets">Pets: type</label>
         <select class="fs" id="i-pets">
           <option value="0">None</option>
           <option value="1">Cat</option>
@@ -597,7 +597,7 @@ html,body{overflow-x:hidden;max-width:100%}
           <option value="7">Other</option>
         </select>
       </div>
-      <div class="field"><label class="lbl" id="l-numPets" style="font-size:.8rem">Pets — how many?</label>
+      <div class="field"><label class="lbl" id="l-numPets" style="font-size:.8rem">Pets: how many?</label>
         <input class="fi" id="i-numPets" type="number" min="0" max="50" placeholder="0">
       </div>
       <div class="field"><label class="lbl" id="l-living">Living Arrangements</label>
@@ -611,11 +611,11 @@ html,body{overflow-x:hidden;max-width:100%}
           <option value="6">In transit (hotel / friends / shelter)</option>
         </select>
       </div>
-      <div class="field"><label class="lbl" id="l-edu">Education — program &amp; year</label><input class="fi" id="i-edu" type="text" placeholder="e.g. B.Sc. Psychology, 2022"></div>
+      <div class="field"><label class="lbl" id="l-edu">Education: program &amp; year</label><input class="fi" id="i-edu" type="text" placeholder="e.g. B.Sc. Psychology, 2022"></div>
       <div class="field"><label class="lbl" id="l-eduYears" style="font-size:.8rem">Years of education <span style="opacity:.6">(13=high school, 14=1yr college, 15=diploma, 16=some univ., 17=bachelor, 19=master, 21=PhD)</span></label>
         <input class="fi" id="i-eduYears" type="number" min="8" max="25" placeholder="e.g. 17">
       </div>
-      <div class="field"><label class="lbl" id="l-grade1" style="font-size:.8rem">School grades — overall estimate (secondary / high school)</label>
+      <div class="field"><label class="lbl" id="l-grade1" style="font-size:.8rem">School grades: overall estimate (secondary / high school)</label>
         <select class="fs" id="i-grade1">
           <option value="">Select…</option>
           <option value="5">Excellent (A / 90–100%)</option>
@@ -855,7 +855,7 @@ html,body{overflow-x:hidden;max-width:100%}
     <div style="margin-top:.85rem;padding:1rem;border:1px solid var(--line);border-radius:12px;background:rgba(42,102,68,.04)">
       <div class="lbl" id="l-sleep" style="margin-bottom:.7rem">Sleep Pattern</div>
       <div class="fg">
-        <div class="field"><label class="lbl" id="l-wakeP" style="font-size:.68rem;opacity:.75">Wake time — preferred</label>
+        <div class="field"><label class="lbl" id="l-wakeP" style="font-size:.68rem;opacity:.75">Wake time: preferred</label>
           <select class="fs" id="i-wakeP"><option value="">—</option>
           <option value="0">0:00</option>
           <option value="1">1:00</option>
@@ -882,7 +882,7 @@ html,body{overflow-x:hidden;max-width:100%}
           <option value="22">22:00</option>
           <option value="23">23:00</option>
           <option value="24">24:00 (midnight)</option></select></div>
-        <div class="field"><label class="lbl" id="l-wakeA" style="font-size:.68rem;opacity:.75">Wake time — actual</label>
+        <div class="field"><label class="lbl" id="l-wakeA" style="font-size:.68rem;opacity:.75">Wake time: actual</label>
           <select class="fs" id="i-wakeA"><option value="">—</option>
           <option value="0">0:00</option>
           <option value="1">1:00</option>
@@ -909,7 +909,7 @@ html,body{overflow-x:hidden;max-width:100%}
           <option value="22">22:00</option>
           <option value="23">23:00</option>
           <option value="24">24:00 (midnight)</option></select></div>
-        <div class="field"><label class="lbl" id="l-bedP" style="font-size:.68rem;opacity:.75">Bed time — preferred</label>
+        <div class="field"><label class="lbl" id="l-bedP" style="font-size:.68rem;opacity:.75">Bed time: preferred</label>
           <select class="fs" id="i-bedP"><option value="">—</option>
           <option value="0">0:00</option>
           <option value="1">1:00</option>
@@ -936,7 +936,7 @@ html,body{overflow-x:hidden;max-width:100%}
           <option value="22">22:00</option>
           <option value="23">23:00</option>
           <option value="24">24:00 (midnight)</option></select></div>
-        <div class="field"><label class="lbl" id="l-bedA" style="font-size:.68rem;opacity:.75">Bed time — actual</label>
+        <div class="field"><label class="lbl" id="l-bedA" style="font-size:.68rem;opacity:.75">Bed time: actual</label>
           <select class="fs" id="i-bedA"><option value="">—</option>
           <option value="0">0:00</option>
           <option value="1">1:00</option>
@@ -978,7 +978,7 @@ html,body{overflow-x:hidden;max-width:100%}
           <option value="75">1 h 15 min</option>
           <option value="90">1 h 30 min</option>
           <option value="120">2 h</option></select></div>
-        <div class="field"><label class="lbl" id="l-hoursP" style="font-size:.68rem;opacity:.75">Sleep hours — preferred</label>
+        <div class="field"><label class="lbl" id="l-hoursP" style="font-size:.68rem;opacity:.75">Sleep hours: preferred</label>
           <select class="fs" id="i-hoursP"><option value="">—</option>
           <option value="0.0">0 h</option>
           <option value="0.5">0.5 h</option>
@@ -1005,7 +1005,7 @@ html,body{overflow-x:hidden;max-width:100%}
           <option value="11.0">11 h</option>
           <option value="11.5">11.5 h</option>
           <option value="12.0">12 h</option></select></div>
-        <div class="field"><label class="lbl" id="l-hoursA" style="font-size:.68rem;opacity:.75">Sleep hours — actual</label>
+        <div class="field"><label class="lbl" id="l-hoursA" style="font-size:.68rem;opacity:.75">Sleep hours: actual</label>
           <select class="fs" id="i-hoursA"><option value="">—</option>
           <option value="0.0">0 h</option>
           <option value="0.5">0.5 h</option>
@@ -1151,7 +1151,7 @@ html,body{overflow-x:hidden;max-width:100%}
       </div>
       <div class="field"><label class="lbl" id="l-workStart">Started this work (when)</label><input class="fi" id="i-workStart" type="text" placeholder="e.g. 2019"></div>
       <div class="field full"><label class="lbl" id="l-workTasks">Tasks and responsibilities</label><textarea class="fi" id="i-workTasks" rows="2"></textarea></div>
-      <div class="field"><label class="lbl" id="l-workPrev">Previous job(s) — main type</label>
+      <div class="field"><label class="lbl" id="l-workPrev">Previous job(s): main type</label>
         <select class="fs" id="i-workPrev">
           <option value="">Select…</option>
           <option value="1">Art &amp; Design</option>
@@ -1184,9 +1184,9 @@ html,body{overflow-x:hidden;max-width:100%}
   <div class="submit-wrap">
     <button class="submit-btn" onclick="saveAndProceed()">
       <span id="submitTxt">Save &amp; Continue to Assessments</span>
-      <span>→</span>
+      
     </button>
-    <p class="submit-note" id="submitNote">Filled once — linked to both STQ-77 and SEP-STQ.</p>
+    <p class="submit-note" id="submitNote">Filled once, linked to both STQ-77 and SEP-STQ.</p>
   </div>
 </div>
 </div>
@@ -1195,12 +1195,12 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="part-done" id="partDone">
   <div class="part-done-inner">
     <div class="pd-check">✓</div>
-    <div class="pd-badge" id="pdBadge">Part 1 of 3 — Complete</div>
+    <div class="pd-badge" id="pdBadge">Part 1 of 3, Complete</div>
     <h1 class="pd-title" id="pdTitle">Thank <em>You</em></h1>
     <p class="pd-body" id="pdBody">Your information has been saved. You're ready for Part 2.</p>
     <div class="pd-id" id="pdId"></div>
     <button class="pd-btn" id="pdBtn" onclick="window.location.href='stq77-form.html'">
-      <span id="pdBtnTxt">Continue to Part 2 (STQ-77)</span> <span>→</span>
+      <span id="pdBtnTxt">Continue to Part 2 (STQ-77)</span> 
     </button>
     <p class="pd-note" id="pdNote">77 questions · approx. 10–15 min</p>
   </div>
@@ -1209,6 +1209,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <!-- DONE -->
 
 <script src="fet-common.js"></script>
+<script src="fet-ui.js"></script>
 <script>
 // Settings (GOOGLE_SCRIPT_URL, DEV_MODE, PARTICIPANT_KEY) and shared helpers (device ID, server calls, theme) are in fet-common.js
 
@@ -1253,21 +1254,21 @@ const CONCERNS = {
 const T = {
   en: {
     dir:'ltr', badge:'Part 1 of 3', title:'Tell us <em>about yourself</em>',
-    sub:'Your background integrates with your temperament profile. Fill once — applies to both assessments.',
-    backLink:'← FET Home',
+    sub:'Your background integrates with your temperament profile. Fill once, applies to both assessments.',
+    backLink:'FET Home',
     s1:'Personal', s2:'Family Background', s3:'Health Information',
     s4:'Family Medical History', s4sub:'Major illnesses and psychiatric disorders in close family members:',
     s5:'Functional Activities', s6:'Psychological Concerns',
     concernNote:'Please check all that apply. Then identify your <strong>Number 1 problem</strong> below.',
     submitTxt:'Save & Continue to Assessments',
-    submitNote:'Filled once — linked to both STQ-77 and SEP-STQ.',
+    submitNote:'Filled once, linked to both STQ-77 and SEP-STQ.',
     doneTitle:'Ready to<br><em>Begin</em>',
-    doneBody:'Participant information saved. Take either assessment — your background will be included automatically.',
-    doneSTQ:'Take the STQ-77 →', doneSEP:'Take the SEP-STQ →',
+    doneBody:'Participant information saved. Take either assessment, your background will be included automatically.',
+    doneSTQ:'Take the STQ-77', doneSEP:'Take the SEP-STQ',
     doneReset:'Clear all saved data and start over',
     savedMeta:'Saved participant info', genderM:'M', genderF:'F', genderO:'Other', concernCats:{"Emotional": "Emotional", "Cognitive": "Cognitive", "Social": "Social", "Physical": "Physical"}, handR:'R', handL:'L',
     sl1:'Printed name of participant', sl2:'Date (DD/MM/YYYY)', sl3:'Signature',
-    useSaved:'Use saved info →', startFresh:'— or start fresh —',
+    useSaved:'Use saved info', startFresh:'— or start fresh —',
     sleepLabel:'Sleep Pattern',
     wakeP:'Wake time preferred', wakeA:'Wake time actual',
     bedP:'Bed time preferred', bedA:'Bed time actual',
@@ -1275,8 +1276,8 @@ const T = {
   },
   fa: {
     dir:'rtl', badge:'بخش ۱ از ۳', title:'درباره <em>خودتان</em> بگویید',
-    sub:'پس‌زمینه شما با پروفایل تمپرامنتتان ادغام می‌شود. یک بار پر کنید — برای هر دو ارزیابی معتبر است.',
-    backLink:'← خانه FET',
+    sub:'پس‌زمینه شما با پروفایل خلق‌وخویتان ادغام می‌شود. یک بار پر کنید، برای هر دو ارزیابی معتبر است.',
+    backLink:'خانه FET',
     s1:'اطلاعات شخصی', s2:'پس‌زمینه خانوادگی', s3:'اطلاعات سلامتی',
     s4:'سابقه پزشکی خانوادگی', s4sub:'بیماری‌های اصلی و اختلالات روانپزشکی در اعضای نزدیک خانواده:',
     s5:'فعالیت‌های عملکردی', s6:'نگرانی‌های روان‌شناختی',
@@ -1284,12 +1285,12 @@ const T = {
     submitTxt:'ذخیره و ادامه به ارزیابی‌ها',
     submitNote:'یک بار پر می‌شود و به هر دو پرسشنامه مرتبط می‌شود.',
     doneTitle:'آماده <em>شروع</em>',
-    doneBody:'اطلاعات شرکت‌کننده ذخیره شد. هر یک از ارزیابی‌ها را انتخاب کنید — پس‌زمینه شما به‌طور خودکار لحاظ می‌شود.',
-    doneSTQ:'← شروع STQ-77', doneSEP:'← شروع SEP-STQ',
+    doneBody:'اطلاعات شرکت‌کننده ذخیره شد. هر یک از ارزیابی‌ها را انتخاب کنید، پس‌زمینه شما به‌طور خودکار لحاظ می‌شود.',
+    doneSTQ:'شروع STQ-77', doneSEP:'شروع SEP-STQ',
     doneReset:'پاک کردن همه داده‌ها و شروع مجدد',
     savedMeta:'اطلاعات ذخیره‌شده', genderM:'مرد', genderF:'زن', genderO:'سایر', concernCats:{"Emotional": "هیجانی", "Cognitive": "شناختی", "Social": "اجتماعی", "Physical": "جسمی"}, handR:'راست', handL:'چپ',
     sl1:'نام کامل شرکت‌کننده', sl2:'تاریخ (DD/MM/YYYY)', sl3:'امضا',
-    useSaved:'استفاده از اطلاعات ذخیره‌شده →', startFresh:'— یا از ابتدا شروع کنید —',
+    useSaved:'استفاده از اطلاعات ذخیره‌شده', startFresh:'— یا از ابتدا شروع کنید —',
     sleepLabel:'الگوی خواب',
     wakeP:'ساعت ترجیحی بیداری', wakeA:'ساعت واقعی بیداری',
     bedP:'ساعت ترجیحی خواب', bedA:'ساعت واقعی خواب',
@@ -1297,8 +1298,8 @@ const T = {
   },
   ar: {
     dir:'rtl', badge:'الجزء ١ من ٣', title:'أخبرنا <em>عن نفسك</em>',
-    sub:'تُدمج خلفيتك مع ملف مزاجك. أكمله مرة واحدة — يُطبَّق على كلا التقييمين.',
-    backLink:'← الصفحة الرئيسية',
+    sub:'تُدمج خلفيتك مع ملف مزاجك. أكمله مرة واحدة، يُطبَّق على كلا التقييمين.',
+    backLink:'الصفحة الرئيسية',
     s1:'المعلومات الشخصية', s2:'الخلفية العائلية', s3:'المعلومات الصحية',
     s4:'التاريخ الطبي العائلي', s4sub:'الأمراض الرئيسية والاضطرابات النفسية في أفراد الأسرة المقربين:',
     s5:'الأنشطة الوظيفية', s6:'المخاوف النفسية',
@@ -1306,12 +1307,12 @@ const T = {
     submitTxt:'حفظ والمتابعة إلى التقييمات',
     submitNote:'يُملأ مرة واحدة ويُربط بكلا الاستبيانين.',
     doneTitle:'جاهز <em>للبدء</em>',
-    doneBody:'تم حفظ معلومات المشارك. اختر أي تقييم — ستُدرج خلفيتك تلقائيًا.',
-    doneSTQ:'← إجراء STQ-77', doneSEP:'← إجراء SEP-STQ',
+    doneBody:'تم حفظ معلومات المشارك. اختر أي تقييم، ستُدرج خلفيتك تلقائيًا.',
+    doneSTQ:'إجراء STQ-77', doneSEP:'إجراء SEP-STQ',
     doneReset:'مسح جميع البيانات المحفوظة والبدء من جديد',
     savedMeta:'معلومات المشارك المحفوظة', genderM:'ذكر', genderF:'أنثى', genderO:'آخر', concernCats:{"Emotional": "العاطفي", "Cognitive": "المعرفي", "Social": "الاجتماعي", "Physical": "الجسدي"}, handR:'اليمنى', handL:'اليسرى',
     sl1:'الاسم المطبوع للمشارك', sl2:'التاريخ (DD/MM/YYYY)', sl3:'التوقيع',
-    useSaved:'استخدام المعلومات المحفوظة →', startFresh:'— أو ابدأ من جديد —',
+    useSaved:'استخدام المعلومات المحفوظة', startFresh:'— أو ابدأ من جديد —',
     sleepLabel:'نمط النوم',
     wakeP:'وقت الاستيقاظ المفضل', wakeA:'وقت الاستيقاظ الفعلي',
     bedP:'وقت النوم المفضل', bedA:'وقت النوم الفعلي',
@@ -1320,8 +1321,8 @@ const T = {
 ,
   ru: {
     dir:'ltr', badge:'Часть 1 из 3', title:'Расскажите <em>о себе</em>',
-    sub:'Ваш анамнез интегрируется с вашим темпераментным профилем. Заполните один раз — применяется к обоим оценкам.',
-    backLink:'← На главную FET',
+    sub:'Ваш анамнез интегрируется с вашим темпераментным профилем. Заполните один раз, применяется к обоим оценкам.',
+    backLink:'На главную FET',
     s1:'Личная информация', s2:'Семейный анамнез', s3:'Сведения о здоровье',
     s4:'Семейная медицинская история', s4sub:'Основные заболевания и психиатрические расстройства у ближайших родственников:',
     s5:'Функциональная активность', s6:'Психологические проблемы',
@@ -1329,12 +1330,12 @@ const T = {
     submitTxt:'Сохранить и перейти к оценкам',
     submitNote:'Заполняется один раз и применяется к обеим анкетам.',
     doneTitle:'Готово к <em>началу</em>',
-    doneBody:'Информация об участнике сохранена. Пройдите любую оценку — ваш анамнез будет включён автоматически.',
-    doneSTQ:'Пройти STQ-77 →', doneSEP:'Пройти SEP-STQ →',
+    doneBody:'Информация об участнике сохранена. Пройдите любую оценку, ваш анамнез будет включён автоматически.',
+    doneSTQ:'Пройти STQ-77', doneSEP:'Пройти SEP-STQ',
     doneReset:'Очистить все сохранённые данные и начать сначала',
     savedMeta:'Сохранённая информация', genderM:'М', genderF:'Ж', genderO:'Другое', concernCats:{"Emotional": "Эмоциональный", "Cognitive": "Когнитивный", "Social": "Социальный", "Physical": "Физический"}, handR:'Правая', handL:'Левая',
     sl1:'Печатное имя участника', sl2:'Дата (ДД/ММ/ГГГГ)', sl3:'Подпись',
-    useSaved:'Использовать сохранённые данные →', startFresh:'— или начать заново —',
+    useSaved:'Использовать сохранённые данные', startFresh:'— или начать заново —',
     sleepLabel:'Режим сна',
     wakeP:'Желаемое время пробуждения', wakeA:'Фактическое время пробуждения',
     bedP:'Желаемое время отхода ко сну', bedA:'Фактическое время отхода ко сну',
@@ -1366,41 +1367,41 @@ function getSaved(){ try{ const r=localStorage.getItem(PARTICIPANT_KEY); return 
 const NICK_T = {
   en:{ hint:'Exactly 10 letters or numbers, no character 3 times in a row. Not your real name. You will use it with your date of birth to continue later.',
        len:n=>`${n}/10 characters`, chars:'Only letters (A–Z) and numbers (0–9).', triple:'No character 3 times in a row.',
-       checking:'Checking…', free:'✓ Available', claimed:'✓ Saved — remember this nickname and your date of birth.',
-       taken:'This nickname (or a very similar one) is already taken.', use:s=>`Use ${s}`, needDob:'✓ Available — now enter your date of birth to save it.',
+       checking:'Checking…', free:'✓ Available', claimed:'✓ Saved, remember this nickname and your date of birth.',
+       taken:'This nickname (or a very similar one) is already taken.', use:s=>`Use ${s}`, needDob:'✓ Available, now enter your date of birth to save it.',
        net:'Could not check right now. Please try again.', locked:'This nickname is already registered with different details.',
        mustNick:'Please choose an available 10-character nickname and enter your date of birth before continuing.',
-       rToggle:'Already started? Continue where you left off →', rHint:'Enter your nickname and date of birth to continue on this device.',
+       rToggle:'Already started? Continue where you left off', rHint:'Enter your nickname and date of birth to continue on this device.',
        rNick:'Nickname', rDob:'Date of Birth', rGo:'Continue', rWait:'Looking for your session…',
        rNotFound:'No session found with this nickname and date of birth.', rTooMany:'Too many attempts. Please try again in an hour.',
        rFill:'Please enter your 10-character nickname and date of birth.' },
   fa:{ hint:'دقیقاً ۱۰ حرف یا عدد، بدون تکرار یک کاراکتر ۳ بار پشت سر هم. اسم واقعی‌تان نباشد. بعداً برای ادامه، همراه تاریخ تولدتان از آن استفاده می‌کنید.',
        len:n=>`${n}/۱۰ کاراکتر`, chars:'فقط حروف انگلیسی (A–Z) و اعداد (0–9).', triple:'یک کاراکتر نباید ۳ بار پشت سر هم بیاید.',
-       checking:'در حال بررسی…', free:'✓ آزاد است', claimed:'✓ ذخیره شد — این نام مستعار و تاریخ تولدتان را به خاطر بسپارید.',
-       taken:'این نام مستعار (یا نامی خیلی شبیه به آن) قبلاً گرفته شده است.', use:s=>`استفاده از ${s}`, needDob:'✓ آزاد است — حالا تاریخ تولدتان را وارد کنید تا ذخیره شود.',
+       checking:'در حال بررسی…', free:'✓ آزاد است', claimed:'✓ ذخیره شد، این نام مستعار و تاریخ تولدتان را به خاطر بسپارید.',
+       taken:'این نام مستعار (یا نامی خیلی شبیه به آن) قبلاً گرفته شده است.', use:s=>`استفاده از ${s}`, needDob:'✓ آزاد است، حالا تاریخ تولدتان را وارد کنید تا ذخیره شود.',
        net:'الان امکان بررسی نیست. لطفاً دوباره تلاش کنید.', locked:'این نام مستعار با اطلاعات دیگری ثبت شده است.',
        mustNick:'لطفاً پیش از ادامه، یک نام مستعار ۱۰ کاراکتری آزاد انتخاب کنید و تاریخ تولدتان را وارد کنید.',
-       rToggle:'قبلاً شروع کرده‌اید؟ از همان‌جا ادامه دهید ←', rHint:'برای ادامه در این دستگاه، نام مستعار و تاریخ تولدتان را وارد کنید.',
+       rToggle:'قبلاً شروع کرده‌اید؟ از همان‌جا ادامه دهید', rHint:'برای ادامه در این دستگاه، نام مستعار و تاریخ تولدتان را وارد کنید.',
        rNick:'نام مستعار', rDob:'تاریخ تولد', rGo:'ادامه', rWait:'در حال پیدا کردن جلسه‌ی شما…',
        rNotFound:'جلسه‌ای با این نام مستعار و تاریخ تولد پیدا نشد.', rTooMany:'تعداد تلاش‌ها زیاد بود. لطفاً یک ساعت دیگر دوباره امتحان کنید.',
        rFill:'لطفاً نام مستعار ۱۰ کاراکتری و تاریخ تولدتان را وارد کنید.' },
   ar:{ hint:'10 أحرف أو أرقام بالضبط، دون تكرار الحرف نفسه 3 مرات متتالية. ليس اسمك الحقيقي. ستستخدمه مع تاريخ ميلادك للمتابعة لاحقاً.',
        len:n=>`${n}/10 أحرف`, chars:'أحرف إنجليزية (A–Z) وأرقام (0–9) فقط.', triple:'لا تكرر الحرف نفسه 3 مرات متتالية.',
-       checking:'جارٍ التحقق…', free:'✓ متاح', claimed:'✓ تم الحفظ — تذكّر هذا الاسم المستعار وتاريخ ميلادك.',
-       taken:'هذا الاسم المستعار (أو اسم مشابه جداً) مستخدم بالفعل.', use:s=>`استخدم ${s}`, needDob:'✓ متاح — أدخل الآن تاريخ ميلادك لحفظه.',
+       checking:'جارٍ التحقق…', free:'✓ متاح', claimed:'✓ تم الحفظ، تذكّر هذا الاسم المستعار وتاريخ ميلادك.',
+       taken:'هذا الاسم المستعار (أو اسم مشابه جداً) مستخدم بالفعل.', use:s=>`استخدم ${s}`, needDob:'✓ متاح، أدخل الآن تاريخ ميلادك لحفظه.',
        net:'تعذّر التحقق الآن. يرجى المحاولة مرة أخرى.', locked:'هذا الاسم المستعار مسجّل ببيانات مختلفة.',
        mustNick:'يرجى اختيار اسم مستعار متاح من 10 أحرف وإدخال تاريخ ميلادك قبل المتابعة.',
-       rToggle:'بدأت من قبل؟ تابع من حيث توقفت ←', rHint:'أدخل اسمك المستعار وتاريخ ميلادك للمتابعة على هذا الجهاز.',
+       rToggle:'بدأت من قبل؟ تابع من حيث توقفت', rHint:'أدخل اسمك المستعار وتاريخ ميلادك للمتابعة على هذا الجهاز.',
        rNick:'الاسم المستعار', rDob:'تاريخ الميلاد', rGo:'متابعة', rWait:'جارٍ البحث عن جلستك…',
        rNotFound:'لم يتم العثور على جلسة بهذا الاسم المستعار وتاريخ الميلاد.', rTooMany:'محاولات كثيرة. يرجى المحاولة بعد ساعة.',
        rFill:'يرجى إدخال اسمك المستعار المكوّن من 10 أحرف وتاريخ ميلادك.' },
   ru:{ hint:'Ровно 10 латинских букв или цифр, без одного символа 3 раза подряд. Не ваше настоящее имя. Вместе с датой рождения он понадобится, чтобы продолжить позже.',
        len:n=>`${n}/10 символов`, chars:'Только латинские буквы (A–Z) и цифры (0–9).', triple:'Один символ не может повторяться 3 раза подряд.',
-       checking:'Проверка…', free:'✓ Свободен', claimed:'✓ Сохранено — запомните псевдоним и дату рождения.',
-       taken:'Этот псевдоним (или очень похожий) уже занят.', use:s=>`Использовать ${s}`, needDob:'✓ Свободен — теперь введите дату рождения, чтобы сохранить его.',
+       checking:'Проверка…', free:'✓ Свободен', claimed:'✓ Сохранено, запомните псевдоним и дату рождения.',
+       taken:'Этот псевдоним (или очень похожий) уже занят.', use:s=>`Использовать ${s}`, needDob:'✓ Свободен, теперь введите дату рождения, чтобы сохранить его.',
        net:'Сейчас не удалось проверить. Попробуйте ещё раз.', locked:'Этот псевдоним уже зарегистрирован с другими данными.',
        mustNick:'Перед продолжением выберите свободный псевдоним из 10 символов и введите дату рождения.',
-       rToggle:'Уже начинали? Продолжите с того места, где остановились →', rHint:'Введите псевдоним и дату рождения, чтобы продолжить на этом устройстве.',
+       rToggle:'Уже начинали? Продолжите с того места, где остановились', rHint:'Введите псевдоним и дату рождения, чтобы продолжить на этом устройстве.',
        rNick:'Псевдоним', rDob:'Дата рождения', rGo:'Продолжить', rWait:'Ищем вашу сессию…',
        rNotFound:'Сессия с таким псевдонимом и датой рождения не найдена.', rTooMany:'Слишком много попыток. Попробуйте через час.',
        rFill:'Введите псевдоним из 10 символов и дату рождения.' }
@@ -1501,6 +1502,7 @@ function flushServerProgress(){
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'hidden') flushServerProgress(); });
 
 function applyNickTexts(){
+  refreshLangsDisplay();   // its placeholder follows the language
   const t = NT();
   const set = (id, txt)=>{ const el = document.getElementById(id); if(el) el.textContent = txt; };
   set('nickHint', t.hint); set('resumeToggle', t.rToggle); set('resumeHint', t.rHint);
@@ -1893,23 +1895,23 @@ const LABELS = {
     'l-gender':'Gender','l-hand':'Dominant Hand','l-dob':'Date of Birth','l-age':'Age',
     'l-pob':'Place of Birth','l-nat':'Nationality',
     'l-langs':'Languages Spoken',
-    'l-immigrated':'If immigrated — when / from where to where / at what age',
+    'l-immigrated':'If immigrated: when / from where to where / at what age',
     'l-fatherAge':"Father's age at your birth",'l-motherAge':"Mother's age at your birth",'l-birthNum':'I am child number','l-sibTotal':'Out of (total children)','l-fatherProf':"Father's occupation",'l-motherProf':"Mother's occupation",
-    'l-relParents':'Childhood relationship — between parents',
-    'l-relParYou':'Childhood relationship — parents and you',
-    'l-relParSib':'Childhood relationship — parents and your siblings',
-    'l-relSibYou':'Childhood relationship — your siblings and you',
-    'l-marital':'Marital Status','l-maritalHow':'If married/common law — how long & partner\'s age/occupation',
+    'l-relParents':'Childhood relationship: between parents',
+    'l-relParYou':'Childhood relationship: parents and you',
+    'l-relParSib':'Childhood relationship: parents and your siblings',
+    'l-relSibYou':'Childhood relationship: your siblings and you',
+    'l-marital':'Marital Status','l-maritalHow':'If married/common law: how long & partner\'s age/occupation',
         'l-partnerAge':'Partner\'s age','l-partnerOcc':'Partner\'s occupation',
     'l-maritalHow':'Relationship duration (years)',
-    'l-grade1':'Grades — Athletics / Physical work','l-grade2':'Grades — Math / Science','l-grade3':'Grades — Social',
-    'l-cycleDay':'Menstrual cycle','l-cycleNote':'(women only — days since last cycle; 100 = pregnant, 200 = menopause)',
+    'l-grade1':'Grades: Athletics / Physical work','l-grade2':'Grades: Math / Science','l-grade3':'Grades: Social',
+    'l-cycleDay':'Menstrual cycle','l-cycleNote':'(women only: days since last cycle; 100 = pregnant, 200 = menopause)',
     'l-ses':'Socio-economic Status',
     'l-immigrated':'Immigrated?','immig-n-lbl':'No','immig-y-lbl':'Yes',
     'l-immigYear':'Year','l-immigFrom':'From where','l-immigTo':'To where','l-immigAge':'Age at immigration','l-birthNat':'Birth country nationality',
     'child-n-lbl':'None','child-y-lbl':'Yes',
-    'l-children':'Children','l-grade1':'Grades — Athletics / Physical work','l-grade2':'Grades — Math / Science','l-grade3':'Grades — Social','l-partnerAge':'Partner\'s age','l-partnerOcc':'Partner\'s occupation','l-maritalHow':'Relationship duration (if married/common-law)','l-cycleDay':'Menstrual cycle','l-cycleNote':'(women only — days since last cycle; 100 = pregnant, 200 = menopause)','l-pets':'Pets?',
-    'l-living':'Living Arrangements','l-edu':'Education — program & year','l-eduYears':'Years of education',
+    'l-children':'Children','l-grade1':'Grades: Athletics / Physical work','l-grade2':'Grades: Math / Science','l-grade3':'Grades: Social','l-partnerAge':'Partner\'s age','l-partnerOcc':'Partner\'s occupation','l-maritalHow':'Relationship duration (if married/common-law)','l-cycleDay':'Menstrual cycle','l-cycleNote':'(women only: days since last cycle; 100 = pregnant, 200 = menopause)','l-pets':'Pets?',
+    'l-living':'Living Arrangements','l-edu':'Education: program & year','l-eduYears':'Years of education',
     'l-hobbyPre':'Hobby before age 16','l-hobbyNow':'Hobby now',
     'l-weight':'Weight','l-height':'Height','l-blood':'Blood Type',
     'l-traumas':'Traumas / accidents in the past (year)',
@@ -1918,7 +1920,7 @@ const LABELS = {
     'l-drugs':'Other drugs','drugs-n-lbl':'No','drugs-y-lbl':'Yes','l-drugName':'What drug(s)','l-drugAmount':'How much','l-drugWhen':'When / frequency',
     
     'l-diet':'Diet restrictions (Vegetarian? Religious? Due to limited finances?)',
-    'l-meals':'Largest / main meal of the day','l-breakfastTime':'Breakfast time (hour, 0–24)','l-lunchTime':'Lunch time (hour, 0–24)','l-dinnerTime':'Dinner time (hour, 0–24)','l-numPets':'Pets — how many?','l-pets':'Pets — type',
+    'l-meals':'Largest / main meal of the day','l-breakfastTime':'Breakfast time (hour, 0–24)','l-lunchTime':'Lunch time (hour, 0–24)','l-dinnerTime':'Dinner time (hour, 0–24)','l-numPets':'Pets: how many?','l-pets':'Pets: type',
     'l-exercise':'Hours/week on hiking & physical exercise','l-testDate':'Date of Testing',
     'l-sleep':'Sleep Pattern',
     'l-wakeP':'Wake time preferred','l-wakeA':'Wake time actual',
@@ -1937,23 +1939,23 @@ const LABELS = {
     'l-gender':'جنسیت','l-hand':'دست غالب','l-dob':'تاریخ تولد','l-age':'سن',
     'l-pob':'محل تولد','l-nat':'ملیت',
     'l-langs':'زبان‌های گفتاری',
-    'l-immigrated':'اگر مهاجرت کرده‌اید — چه زمانی / از کجا به کجا / در چه سنی',
+    'l-immigrated':'اگر مهاجرت کرده‌اید: چه زمانی / از کجا به کجا / در چه سنی',
     'l-fatherAge':'سن پدر هنگام تولد شما','l-motherAge':'سن مادر هنگام تولد شما','l-birthNum':'من فرزند شماره','l-sibTotal':'از (تعداد کل فرزندان)','l-fatherProf':'شغل پدر','l-motherProf':'شغل مادر',
-    'l-relParents':'رابطه دوران کودکی — بین والدین',
-    'l-relParYou':'رابطه دوران کودکی — والدین و شما',
-    'l-relParSib':'رابطه دوران کودکی — والدین و خواهر/برادرانتان',
-    'l-relSibYou':'رابطه دوران کودکی — خواهر/برادران و شما',
-    'l-marital':'وضعیت تأهل','l-maritalHow':'اگر متأهل/همسر قانونی — چه مدت و سن و شغل همسر',
+    'l-relParents':'رابطه دوران کودکی: بین والدین',
+    'l-relParYou':'رابطه دوران کودکی: والدین و شما',
+    'l-relParSib':'رابطه دوران کودکی: والدین و خواهر/برادرانتان',
+    'l-relSibYou':'رابطه دوران کودکی: خواهر/برادران و شما',
+    'l-marital':'وضعیت تأهل','l-maritalHow':'اگر متأهل/همسر قانونی: چه مدت و سن و شغل همسر',
     'l-children':'فرزندان','child-n-lbl':'هیچ','child-y-lbl':'بله',
-    'l-grade1':'نمرات — ورزش / کار جسمی','l-grade2':'نمرات — ریاضی / علوم','l-grade3':'نمرات — اجتماعی',
+    'l-grade1':'نمرات: ورزش / کار جسمی','l-grade2':'نمرات: ریاضی / علوم','l-grade3':'نمرات: اجتماعی',
     'l-partnerAge':'سن همسر/شریک','l-partnerOcc':'شغل همسر/شریک',
     'l-maritalHow':'مدت رابطه (اگر متأهل)','l-cycleDay':'سیکل قاعدگی',
-    'l-cycleNote':'(فقط زنان — روزهای گذشته از آخرین سیکل؛ ۱۰۰=باردار، ۲۰۰=یائسه)',
+    'l-cycleNote':'(فقط زنان: روزهای گذشته از آخرین سیکل؛ ۱۰۰=باردار، ۲۰۰=یائسه)',
     'l-ses':'وضعیت اقتصادی-اجتماعی',
     'l-immigrated':'مهاجرت کرده‌اید؟','immig-n-lbl':'خیر','immig-y-lbl':'بله',
     'l-immigYear':'سال','l-immigFrom':'از کجا','l-immigTo':'به کجا','l-immigAge':'سن موقع مهاجرت','l-birthNat':'ملیت کشور مبدا',
     'l-pets':'حیوان خانگی؟',
-    'l-living':'وضعیت سکونت','l-edu':'تحصیلات — رشته و سال','l-eduYears':'سال‌های تحصیل (۱۳=دیپلم، ۱۷=لیسانس، ۱۹=فوق‌لیسانس، ۲۱=دکترا)',
+    'l-living':'وضعیت سکونت','l-edu':'تحصیلات: رشته و سال','l-eduYears':'سال‌های تحصیل (۱۳=دیپلم، ۱۷=لیسانس، ۱۹=فوق‌لیسانس، ۲۱=دکترا)',
     'l-hobbyPre':'سرگرمی قبل از ۱۶ سالگی','l-hobbyNow':'سرگرمی فعلی',
     'l-weight':'وزن','l-height':'قد','l-blood':'گروه خونی',
     'l-traumas':'تروما / تصادفات گذشته (سال)','l-surgeries':'عمل‌های جراحی گذشته',
@@ -1968,7 +1970,7 @@ const LABELS = {
     'l-wakeP':'ساعت بیداری ترجیحی','l-wakeA':'ساعت بیداری واقعی',
     'l-bedP':'ساعت خواب ترجیحی','l-bedA':'ساعت خواب واقعی',
     'l-fallAsleep':'زمان تا به خواب رفتن','l-hoursP':'ساعت خواب ترجیحی','l-hoursA':'ساعت خواب واقعی',
-    'l-consciousness':'آیا تا به حال بیهوش شده‌اید؟ اگر بله — چه زمانی و چه اتفاقی افتاد',
+    'l-consciousness':'آیا تا به حال بیهوش شده‌اید؟ اگر بله: چه زمانی و چه اتفاقی افتاد',
     'l-psychEp':'آیا دوره‌هایی داشته‌اید که به کمک روانشناس یا روانپزشک نیاز بود؟ (چرا و چه زمانی)',
     'l-famFather':'پدر','famFather-n-lbl':'خیر','famFather-y-lbl':'بله','l-famFatherDetails':'جزئیات','l-famMother':'مادر','famMother-n-lbl':'خیر','famMother-y-lbl':'بله','l-famMotherDetails':'جزئیات','l-famGrand':'پدربزرگ/مادربزرگ','famGrand-n-lbl':'خیر','famGrand-y-lbl':'بله','l-famGrandDetails':'جزئیات',
     'l-famSib':'برادر / خواهر','famSib-n-lbl':'خیر','famSib-y-lbl':'بله','l-famSibDetails':'جزئیات','l-famChild':'فرزندان','famChild-n-lbl':'خیر','famChild-y-lbl':'بله','l-famChildDetails':'جزئیات',
@@ -1982,23 +1984,23 @@ const LABELS = {
     'l-gender':'الجنس','l-hand':'اليد المسيطرة','l-dob':'تاريخ الميلاد','l-age':'العمر',
     'l-pob':'مكان الولادة','l-nat':'الجنسية',
     'l-langs':'اللغات المتحدثة',
-    'l-immigrated':'في حال الهجرة — متى / من أين إلى أين / في أي عمر',
+    'l-immigrated':'في حال الهجرة: متى / من أين إلى أين / في أي عمر',
     'l-fatherAge':'عمر الأب عند ولادتك','l-motherAge':'عمر الأم عند ولادتك','l-birthNum':'أنا الطفل رقم','l-sibTotal':'من (إجمالي الأطفال)','l-fatherProf':'مهنة الأب','l-motherProf':'مهنة الأم',
-    'l-relParents':'علاقة الطفولة — بين الوالدين',
-    'l-relParYou':'علاقة الطفولة — الوالدان وأنت',
-    'l-relParSib':'علاقة الطفولة — الوالدان وإخوتك',
-    'l-relSibYou':'علاقة الطفولة — إخوتك وأنت',
-    'l-marital':'الحالة الاجتماعية','l-maritalHow':'إذا متزوج/علاقة قانونية — منذ متى وعمر ومهنة الشريك',
+    'l-relParents':'علاقة الطفولة: بين الوالدين',
+    'l-relParYou':'علاقة الطفولة: الوالدان وأنت',
+    'l-relParSib':'علاقة الطفولة: الوالدان وإخوتك',
+    'l-relSibYou':'علاقة الطفولة: إخوتك وأنت',
+    'l-marital':'الحالة الاجتماعية','l-maritalHow':'إذا متزوج/علاقة قانونية: منذ متى وعمر ومهنة الشريك',
     'l-children':'الأطفال','child-n-lbl':'لا','child-y-lbl':'نعم',
-    'l-grade1':'الدرجات — الرياضة / العمل الجسدي','l-grade2':'الدرجات — الرياضيات / العلوم','l-grade3':'الدرجات — الاجتماعيات',
+    'l-grade1':'الدرجات: الرياضة / العمل الجسدي','l-grade2':'الدرجات: الرياضيات / العلوم','l-grade3':'الدرجات: الاجتماعيات',
     'l-partnerAge':'عمر الشريك','l-partnerOcc':'مهنة الشريك',
     'l-maritalHow':'مدة العلاقة (إذا متزوج)','l-cycleDay':'الدورة الشهرية',
-    'l-cycleNote':'(للنساء فقط — أيام منذ آخر دورة؛ 100=حامل، 200=انقطاع الطمث)',
+    'l-cycleNote':'(للنساء فقط: أيام منذ آخر دورة؛ 100=حامل، 200=انقطاع الطمث)',
     'l-ses':'الوضع الاجتماعي والاقتصادي',
     'l-immigrated':'هل هاجرت؟','immig-n-lbl':'لا','immig-y-lbl':'نعم',
     'l-immigYear':'السنة','l-immigFrom':'من أين','l-immigTo':'إلى أين','l-immigAge':'العمر عند الهجرة','l-birthNat':'جنسية بلد المنشأ',
     'l-pets':'حيوانات أليفة؟',
-    'l-living':'وضع السكن','l-edu':'التعليم — البرنامج والسنة','l-eduYears':'سنوات التعليم (13=ثانوية، 17=بكالوريوس، 19=ماجستير، 21=دكتوراه)',
+    'l-living':'وضع السكن','l-edu':'التعليم: البرنامج والسنة','l-eduYears':'سنوات التعليم (13=ثانوية، 17=بكالوريوس، 19=ماجستير، 21=دكتوراه)',
     'l-hobbyPre':'الهواية قبل سن 16','l-hobbyNow':'الهواية الحالية',
     'l-weight':'الوزن','l-height':'الطول','l-blood':'فصيلة الدم',
     'l-traumas':'الصدمات / الحوادث السابقة (السنة)','l-surgeries':'العمليات الجراحية السابقة',
@@ -2013,7 +2015,7 @@ const LABELS = {
     'l-wakeP':'وقت الاستيقاظ المفضل','l-wakeA':'وقت الاستيقاظ الفعلي',
     'l-bedP':'وقت النوم المفضل','l-bedA':'وقت النوم الفعلي',
     'l-fallAsleep':'الوقت حتى النوم','l-hoursP':'ساعات النوم المفضلة','l-hoursA':'ساعات النوم الفعلية',
-    'l-consciousness':'هل فقدت وعيك من قبل؟ إذا نعم — متى وماذا حدث',
+    'l-consciousness':'هل فقدت وعيك من قبل؟ إذا نعم: متى وماذا حدث',
     'l-psychEp':'هل مررت بحالات تطلبت مساعدة طبيب نفسي أو معالج نفسي؟ (لماذا ومتى)',
     'l-famFather':'الأب','famFather-n-lbl':'لا','famFather-y-lbl':'نعم','l-famFatherDetails':'التفاصيل','l-famMother':'الأم','famMother-n-lbl':'لا','famMother-y-lbl':'نعم','l-famMotherDetails':'التفاصيل','l-famGrand':'الأجداد','famGrand-n-lbl':'لا','famGrand-y-lbl':'نعم','l-famGrandDetails':'التفاصيل',
     'l-famSib':'الأخ / الأخت','famSib-n-lbl':'لا','famSib-y-lbl':'نعم','l-famSibDetails':'التفاصيل','l-famChild':'الأبناء','famChild-n-lbl':'لا','famChild-y-lbl':'نعم','l-famChildDetails':'التفاصيل',
@@ -2028,26 +2030,26 @@ const LABELS = {
     'l-gender':'Пол','l-hand':'Ведущая рука','l-dob':'Дата рождения','l-age':'Возраст',
     'l-pob':'Место рождения','l-nat':'Национальность',
     'l-langs':'Языки общения',
-    'l-immigrated':'Если эмигрировали — когда / откуда куда / в каком возрасте',
+    'l-immigrated':'Если эмигрировали: когда / откуда куда / в каком возрасте',
     'l-fatherAge':'Возраст отца при вашем рождении','l-motherAge':'Возраст матери при вашем рождении','l-birthNum':'Я ребёнок номер','l-sibTotal':'Из (всего детей)','l-fatherProf':'Профессия отца','l-motherProf':'Профессия матери',
     'l-birthOrder':'Порядок рождения (№ из скольких детей)',
     'l-sibDiff':'Разница в возрасте между вами и братьями/сёстрами',
     'l-parentProf':'Профессия: отца / матери / братьев и сестёр',
-    'l-relParents':'Отношения в детстве — между родителями',
-    'l-relParYou':'Отношения в детстве — родители и вы',
-    'l-relParSib':'Отношения в детстве — родители и ваши братья/сёстры',
-    'l-relSibYou':'Отношения в детстве — ваши братья/сёстры и вы',
-    'l-marital':'Семейное положение','l-maritalHow':'Если в браке/гражданском браке — как долго и возраст/профессия партнёра',
+    'l-relParents':'Отношения в детстве: между родителями',
+    'l-relParYou':'Отношения в детстве: родители и вы',
+    'l-relParSib':'Отношения в детстве: родители и ваши братья/сёстры',
+    'l-relSibYou':'Отношения в детстве: ваши братья/сёстры и вы',
+    'l-marital':'Семейное положение','l-maritalHow':'Если в браке/гражданском браке: как долго и возраст/профессия партнёра',
         'l-partnerAge':'Возраст партнёра','l-partnerOcc':'Профессия партнёра',
     'l-maritalHow':'Продолжительность отношений (лет)',
-    'l-grade1':'Оценки — Физкультура / Физический труд','l-grade2':'Оценки — Математика / Естественные науки','l-grade3':'Оценки — Социальные науки',
-    'l-cycleDay':'Менструальный цикл','l-cycleNote':'(только для женщин — дней с последнего цикла; 100=беременность, 200=менопауза)',
+    'l-grade1':'Оценки: Физкультура / Физический труд','l-grade2':'Оценки: Математика / Естественные науки','l-grade3':'Оценки: Социальные науки',
+    'l-cycleDay':'Менструальный цикл','l-cycleNote':'(только для женщин: дней с последнего цикла; 100=беременность, 200=менопауза)',
     'l-ses':'Социально-экономический статус',
     'l-immigrated':'Вы иммигрировали?','immig-n-lbl':'Нет','immig-y-lbl':'Да',
     'l-immigYear':'Год','l-immigFrom':'Откуда','l-immigTo':'Куда','l-immigAge':'Возраст при иммиграции','l-birthNat':'Национальность страны рождения',
     'child-n-lbl':'Нет','child-y-lbl':'Да',
-    'l-children':'Дети','l-grade1':'Оценки — Физкультура / Физический труд','l-grade2':'Оценки — Математика / Естественные науки','l-grade3':'Оценки — Социальные науки','l-partnerAge':'Возраст партнёра','l-partnerOcc':'Профессия партнёра','l-maritalHow':'Продолжительность отношений','l-cycleDay':'Менструальный цикл','l-cycleNote':'(только для женщин — дней с последнего цикла; 100=беременность, 200=менопауза)','l-pets':'Домашние животные?',
-    'l-living':'Жилищные условия','l-edu':'Образование — специальность и год','l-eduYears':'Лет образования (13=школа, 17=бакалавр, 19=магистр, 21=PhD)',
+    'l-children':'Дети','l-grade1':'Оценки: Физкультура / Физический труд','l-grade2':'Оценки: Математика / Естественные науки','l-grade3':'Оценки: Социальные науки','l-partnerAge':'Возраст партнёра','l-partnerOcc':'Профессия партнёра','l-maritalHow':'Продолжительность отношений','l-cycleDay':'Менструальный цикл','l-cycleNote':'(только для женщин: дней с последнего цикла; 100=беременность, 200=менопауза)','l-pets':'Домашние животные?',
+    'l-living':'Жилищные условия','l-edu':'Образование: специальность и год','l-eduYears':'Лет образования (13=школа, 17=бакалавр, 19=магистр, 21=PhD)',
     'l-hobbyPre':'Хобби до 16 лет','l-hobbyNow':'Хобби сейчас',
     'l-weight':'Вес','l-height':'Рост','l-blood':'Группа крови',
     'l-traumas':'Травмы / несчастные случаи (год)','l-surgeries':'Операции в прошлом',
@@ -2062,7 +2064,7 @@ const LABELS = {
     'l-wakeP':'Желаемое время пробуждения','l-wakeA':'Фактическое время пробуждения',
     'l-bedP':'Желаемое время отхода ко сну','l-bedA':'Фактическое время отхода ко сну',
     'l-fallAsleep':'Время засыпания','l-hoursP':'Желаемое количество часов сна','l-hoursA':'Фактическое количество часов сна',
-    'l-consciousness':'Теряли ли вы когда-нибудь сознание? Если да — когда и что произошло',
+    'l-consciousness':'Теряли ли вы когда-нибудь сознание? Если да: когда и что произошло',
     'l-psychEp':'Были ли у вас случаи, требовавшие помощи психолога или психиатра? (почему и когда)',
     'l-famFather':'Отец','famFather-n-lbl':'Нет','famFather-y-lbl':'Да','l-famFatherDetails':'Подробности','l-famMother':'Мать','famMother-n-lbl':'Нет','famMother-y-lbl':'Да','l-famMotherDetails':'Подробности','l-famGrand':'Бабушки/Дедушки','famGrand-n-lbl':'Нет','famGrand-y-lbl':'Да','l-famGrandDetails':'Подробности',
     'l-famSib':'Брат / Сестра','famSib-n-lbl':'Нет','famSib-y-lbl':'Да','l-famSibDetails':'Подробности','l-famChild':'Дети','famChild-n-lbl':'Нет','famChild-y-lbl':'Да','l-famChildDetails':'Подробности',
@@ -2253,7 +2255,7 @@ function updateSelectOptions(l){
 (function startRotatingIntro(){
   const texts = {
     en: 'Your individuality is shaped by family situation, childhood and somatic factors — we integrate this with your temperament. This form is filled <strong>once</strong> and shared with both assessments.',
-    fa: 'فردیت شما توسط وضعیت خانوادگی، دوران کودکی و عوامل جسمی شکل می‌گیرد — ما این را با تمپرامنت شما ادغام می‌کنیم. این فرم <strong>یک بار</strong> پر می‌شود و با هر دو ارزیابی به اشتراک گذاشته می‌شود.',
+    fa: 'فردیت شما توسط وضعیت خانوادگی، دوران کودکی و عوامل جسمی شکل می‌گیرد — ما این را با خلق‌وخوی شما ادغام می‌کنیم. این فرم <strong>یک بار</strong> پر می‌شود و با هر دو ارزیابی به اشتراک گذاشته می‌شود.',
     ar: 'تتشكل فرديتك من خلال وضعك الأسري وطفولتك والعوامل الجسدية — ندمج هذا مع مزاجك. يُملأ هذا النموذج <strong>مرة واحدة</strong> ويُشارك مع كلا التقييمين.'
   };
   const order = ['en','fa','ar'];
@@ -2340,7 +2342,7 @@ async function saveAndProceed(){
   const bodies  = { en:'Your information has been saved. You\'re ready for Part 2.', fa:'اطلاعات شما ذخیره شد. آماده بخش دوم هستید.', ar:'تم حفظ معلوماتك. أنت مستعد للجزء الثاني.', ru:'Ваша информация сохранена. Вы готовы ко второй части.' };
   const btns    = { en:'Continue to Part 2 (STQ-77)', fa:'ادامه به بخش دوم (STQ-77)', ar:'متابعة إلى الجزء الثاني (STQ-77)', ru:'Перейти ко второй части (STQ-77)' };
   const notes   = { en:'77 questions · approx. 10–15 min', fa:'۷۷ سوال · حدود ۱۰–۱۵ دقیقه', ar:'٧٧ سؤالاً · حوالي ١٠–١٥ دقيقة', ru:'77 вопросов · около 10–15 мин' };
-  const badges  = { en:'Part 1 of 3 — Complete', fa:'بخش ۱ از ۳ — تکمیل شد', ar:'الجزء ١ من ٣ — مكتمل', ru:'Часть 1 из 3 — Завершено' };
+  const badges  = { en:'Part 1 of 3, Complete', fa:'بخش ۱ از ۳، تکمیل شد', ar:'الجزء ١ من ٣، مكتمل', ru:'Часть 1 из 3, Завершено' };
 
   document.getElementById('pdTitle').innerHTML   = titles[lang] || titles.en;
   document.getElementById('pdBody').textContent  = bodies[lang] || bodies.en;
@@ -2418,7 +2420,7 @@ function refreshLangsDisplay(){
   const hidden = document.getElementById('i-langs');
   const ph     = document.getElementById('langs-ph');
   if(selectedLangs.size === 0){
-    inner.innerHTML = '<span class="lang-placeholder" id="langs-ph">Select languages…</span>';
+    inner.innerHTML = '<span class="lang-placeholder" id="langs-ph">' + fetUI(lang).langs + '</span>';
     hidden.value = '';
   } else {
     const l = lang || 'en';
@@ -2639,7 +2641,7 @@ function updateCycleVisibility(){
       <div class="saved-option">
         <div class="saved-meta">Saved · ${savedLang}</div>
         <div class="saved-name">${escHTML(saved.data.nickname||'')} &nbsp;·&nbsp; ID: ${escHTML(saved.data.id||'—')}</div>
-        <button class="lang-btn" style="font-weight:700;border-color:var(--accent);background:rgba(42,102,68,.07)" onclick="useSaved()">Use saved info →</button>
+        <button class="lang-btn" style="font-weight:700;border-color:var(--accent);background:rgba(42,102,68,.07)" onclick="useSaved()">Use saved info</button>
       </div>
       <div class="saved-divider">— or start fresh —</div>`;
   }
@@ -2662,7 +2664,7 @@ fetInitTheme();
     const box=document.createElement('div');
     box.innerHTML='<div class="resume-block"><div class="resume-badge">Saved session'+(j.pid?' · '+j.pid:'')+'</div>'+
       '<div class="resume-progress">Your answers so far are saved ('+filled+' fields filled)</div>'+
-      '<button class="resume-btn" onclick="startForm(\''+sl+'\')">Continue →</button></div><div class="resume-divider">— or change language below —</div>';
+      '<button class="resume-btn" onclick="startForm(\''+sl+'\')">Continue</button></div><div class="resume-divider">— or change language below —</div>';
     modal.insertBefore(box, modal.querySelector('.lang-options'));
     return;
   }
@@ -2671,7 +2673,7 @@ fetInitTheme();
   const box=document.createElement('div');
   box.innerHTML='<div class="resume-block"><div class="resume-badge">Your information is already saved'+(j.pid?' · '+j.pid:'')+'</div>'+
     '<div class="resume-progress">Continue with '+next.t+(j.n?' ('+j.n+' / '+j.total+' answered)':'')+'</div>'+
-    '<a class="resume-btn" href="'+next.h+'">Continue →</a></div><div class="resume-divider">— or register a new participant —</div>';
+    '<a class="resume-btn" href="'+next.h+'">Continue</a></div><div class="resume-divider">— or register a new participant —</div>';
   modal.insertBefore(box, modal.querySelector('.lang-options'));
 })();
 </script>
