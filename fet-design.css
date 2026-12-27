@@ -140,6 +140,6 @@ html[dir=rtl] body .progress-info{inset-inline-start:auto!important;inset-inline
 
 /* Finished screens */
 body .thankyou{align-items:flex-start!important;justify-content:flex-start!important;text-align:start!important;padding:clamp(7rem,19vh,12rem) 1.25rem 3rem!important;width:min(760px,100%);margin-inline:auto}
-body .ty-title{font-size:clamp(2.1rem,5vw,3rem)!important;margin-bottom:1rem}
+body .ty-title{text-align:start!important;font-size:clamp(2.1rem,5vw,3rem)!important;margin-bottom:1rem}
 body .ty-body{text-align:start!important;margin-inline:0!important;margin-bottom:1.75rem!important}
 .part p,.intro,.ty-body{text-wrap:pretty}
