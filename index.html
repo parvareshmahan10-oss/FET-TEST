@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<!-- TEST COPY: the next two lines block every request to a server and hide the page from search engines. Do not copy them to the live site. -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FET: Functional Ensemble of Temperament</title>
+<meta name="description" content="A three-part research questionnaire study on temperament, in English, Persian, Arabic and Russian.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;color:var(--ink);background:var(--bg)}
+.bar,.home{width:min(1080px,100%);margin-inline:auto;padding-inline:24px}
+.bar{position:relative;z-index:81;min-height:56px;display:flex;align-items:center;gap:8px 20px}
+.bar b{font-size:1.25rem;font-weight:600;margin-inline-end:auto}
+.bar a{color:var(--ink);text-underline-offset:4px}
+.langs-home{display:flex;gap:2px}
+.langs-home button{font-size:1rem;color:var(--ink);background:none;border:0;border-bottom:3px solid transparent;padding:8px;min-height:44px;cursor:pointer}
+.langs-home button[aria-pressed=true]{border-color:var(--accent);font-weight:600}
+.home{padding-block:clamp(40px,9vh,88px) 48px}
+h1{font-size:clamp(2.1rem,5.4vw,3.9rem);font-weight:600;line-height:1.08;max-width:15ch;text-wrap:balance}
+[dir=rtl] h1{line-height:1.4;max-width:20ch}
+.intro{font-size:1.2rem;line-height:1.6;max-width:56ch;margin:20px 0 28px}
+[dir=rtl] .intro{line-height:1.9}
+.start{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;background:var(--accent);color:var(--on-accent);border-radius:6px;font-size:1.1rem;font-weight:600;text-decoration:none}
+.start:hover{filter:brightness(.92)}
+.saved{margin-top:12px;color:var(--muted)}
+.parts{list-style:none;margin-top:clamp(48px,9vh,80px)}
+.part{border-top:1px solid var(--line);padding:24px 0 28px;display:grid;grid-template-columns:112px 1fr auto;gap:6px 24px}
+.no,.state{color:var(--muted);font-size:1rem;line-height:1.6}
+.part h2{font-size:1.35rem;font-weight:600;line-height:1.3}
+.part p{line-height:1.6;max-width:62ch;margin-top:4px}
+[dir=rtl] .part p{line-height:1.85}
+.part.now .no,.part.now .state{color:var(--accent);font-weight:600}
+.marks{grid-column:2/-1;margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 3px;align-items:flex-end}
+.marks i{width:2px;height:12px;background:var(--tick)}
+.marks i:nth-child(10n){height:20px}
+.marks i.on{background:var(--accent)}
+.count{grid-column:2/-1;color:var(--muted)}
+.more{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:10px 28px}
+.more a{color:var(--ink);text-underline-offset:4px;line-height:2}
+@media(max-width:700px){
+  .bar{flex-wrap:wrap;padding-block:6px}
+  .langs-home{order:9;width:100%;margin-inline:-8px}
+  .part{grid-template-columns:1fr auto}
+  .part>div,.marks,.count{grid-column:1/-1}
+  .state{grid-row:1;grid-column:2}
+}
+</style>
+<link rel="stylesheet" href="fet-design.css">
+<style>body::before{display:none!important} .theme-toggle{position:static;display:flex;align-items:center;gap:.45rem;background:none;border:1px solid var(--line);cursor:pointer;color:var(--accent)} .theme-toggle svg{width:18px;height:18px}</style>
+</head>
+<body>
+<header class="bar">
+  <b dir="ltr">FET</b>
+  <div class="langs-home" id="langs" role="group" aria-label="Language">
+    <button type="button" data-l="en" lang="en">English</button><button type="button" data-l="fa" lang="fa">فارسی</button><button type="button" data-l="ar" lang="ar">العربية</button><button type="button" data-l="ru" lang="ru">Русский</button>
+  </div>
+  <a href="results.html" id="navResults"></a>
+  <button class="theme-toggle" id="themeToggle" type="button"><svg id="toggleIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+</header>
+<main class="home">
+  <h1 id="title"></h1>
+  <p class="intro" id="intro"></p>
+  <a class="start" id="start"></a>
+  <p class="saved" id="saved"></p>
+  <ol class="parts" id="parts"></ol>
+  <div class="more"><a href="background.html" id="about"></a><a href="https://psonline.ca/PS-STQ.htm#reference" target="_blank" rel="noopener" id="refs"></a></div>
+</main>
+<script src="fet-common.js"></script>
+<script>
+const H = {
+  en:{ title:'Functional Ensemble of Temperament', intro:'A research study in three parts, taken in order. You can stop at any point and continue later.',
+       part:'Part', q:'questions', of:(n,t)=>n+' of '+t+' answered', done:'Done', next:'Next', later:'Opens after Part ',
+       start:'Start Part ', cont:'Continue Part ', see:'See my results', results:'My results', saved:'Your answers so far are saved on this device.',
+       about:'About the FET', refs:'References and publications', theme:'Switch between light and dark',
+       p:[['About you','Background, family history, health, lifestyle, work and sleep. You fill this in once.'],
+          ['STQ-77','Structure of Temperament Questionnaire. How you usually act, answered from 1 to 4.'],
+          ['SEP-STQ','Specialized Extended Phenotype STQ. The surroundings you build around yourself: home, work, social life, childhood, leisure and culture. Answered from 1 to 10.']] },
+  fa:{ title:'مجموعه‌ی کارکردی مزاج (FET)', intro:'یک مطالعه‌ی پژوهشی در سه بخش که به ترتیب انجام می‌شود. هر زمان خواستید می‌توانید متوقف شوید و بعداً ادامه دهید.',
+       part:'بخش', q:'پرسش', of:(n,t)=>n+' از '+t+' پاسخ داده شده', done:'انجام شد', next:'بعدی', later:'باز می‌شود پس از بخش ',
+       start:'شروع بخش ', cont:'ادامه‌ی بخش ', see:'دیدن نتایج من', results:'نتایج من', saved:'پاسخ‌های شما تا اینجا روی همین دستگاه ذخیره شده است.',
+       about:'درباره‌ی FET (انگلیسی)', refs:'منابع و مقالات (انگلیسی)', theme:'تغییر حالت روشن و تاریک',
+       p:[['درباره‌ی شما','پیشینه، سابقه‌ی خانوادگی، سلامت، سبک زندگی، کار و خواب. این بخش را فقط یک بار پر می‌کنید.'],
+          ['STQ-77','پرسش‌نامه‌ی ساختار مزاج. رفتار معمول شما، با پاسخ‌هایی از ۱ تا ۴.'],
+          ['SEP-STQ','محیطی که پیرامون خود می‌سازید: خانه، کار، روابط اجتماعی، کودکی، اوقات فراغت و فرهنگ. پاسخ‌ها از ۱ تا ۱۰.']] },
+  ar:{ title:'المجموعة الوظيفية للمزاج (FET)', intro:'دراسة بحثية من ثلاثة أجزاء تُجرى بالترتيب. يمكنك التوقف في أي وقت والمتابعة لاحقاً.',
+       part:'الجزء', q:'سؤالاً', of:(n,t)=>'تمت الإجابة عن '+n+' من '+t, done:'اكتمل', next:'التالي', later:'يُفتح بعد الجزء ',
+       start:'ابدأ الجزء ', cont:'تابع الجزء ', see:'عرض نتائجي', results:'نتائجي', saved:'إجاباتك حتى الآن محفوظة على هذا الجهاز.',
+       about:'عن FET (بالإنجليزية)', refs:'المراجع والمنشورات (بالإنجليزية)', theme:'التبديل بين الوضع الفاتح والداكن',
+       p:[['معلومات عنك','الخلفية والتاريخ العائلي والصحة ونمط الحياة والعمل والنوم. تملأ هذا الجزء مرة واحدة فقط.'],
+          ['STQ-77','استبيان بنية المزاج. تصرفك المعتاد، بإجابات من ١ إلى ٤.'],
+          ['SEP-STQ','البيئة التي تبنيها حولك: المنزل والعمل والحياة الاجتماعية والطفولة وأوقات الفراغ والثقافة. الإجابات من ١ إلى ١٠.']] },
+  ru:{ title:'Функциональный ансамбль темперамента (FET)', intro:'Исследование из трёх частей, которые проходят по порядку. Можно остановиться в любой момент и продолжить позже.',
+       part:'Часть', q:'вопросов', of:(n,t)=>'Отвечено: '+n+' из '+t, done:'Готово', next:'Далее', later:'Откроется после части ',
+       start:'Начать часть ', cont:'Продолжить часть ', see:'Мои результаты', results:'Мои результаты', saved:'Ваши ответы сохранены на этом устройстве.',
+       about:'О FET (на английском)', refs:'Литература и публикации (на английском)', theme:'Светлая или тёмная тема',
+       p:[['О вас','Общие сведения, семейный анамнез, здоровье, образ жизни, работа и сон. Заполняется один раз.'],
+          ['STQ-77','Опросник структуры темперамента. Как вы обычно действуете, ответы от 1 до 4.'],
+          ['SEP-STQ','Среда, которую вы создаёте вокруг себя: дом, работа, общение, детство, досуг и культура. Ответы от 1 до 10.']] }
+};
+fetInitTheme();
+fetExit.showLeftNotice();   // "You have left the study…" after Exit and clear survey
+const el = id => document.getElementById(id);
+let J; try{ J = fetJourney(); }catch(e){ J = {step:'none'}; }
+const FILES = ['participant-info.html','stq77-form.html','sep-stq-form.html'], ITEMS = [0,77,144];
+const now = {none:0, info:0, stq:1, sep:2, done:3}[J.step];     // the part to take next; earlier ones are finished
+const started = J.step === 'info' || J.n > 0;
+function paint(l){
+  const t = H[l], num = s => l==='fa' ? String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]) : l==='ar' ? String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]) : String(s);
+  document.documentElement.lang = l; document.documentElement.dir = (l==='fa'||l==='ar') ? 'rtl' : 'ltr';
+  document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.l===l));
+  const q = '?lang=' + l;
+  el('title').textContent = t.title; el('intro').textContent = t.intro;
+  el('navResults').textContent = t.results; el('navResults').href = 'results.html'+q; el('navResults').hidden = now !== 3;
+  el('about').textContent = t.about; el('refs').textContent = t.refs; el('themeToggle').setAttribute('aria-label', t.theme); el('themeToggle').title = t.theme;
+  el('start').textContent = now===3 ? t.see : (started ? t.cont : t.start) + num(now+1);
+  el('start').href = (now===3 ? 'results.html' : FILES[now]) + q;
+  el('saved').textContent = started && now!==3 ? t.saved : ''; 
+  // Parts are taken in order: only the current one is linked (by the button above)
+  el('parts').innerHTML = t.p.map((p,i)=>{
+    const total = ITEMS[i], n = i<now ? total : i===now ? (J.n||0) : 0;
+    const state = i<now ? t.done : i===now ? t.next : t.later + num(i);
+    const count = total ? (n && i===now ? t.of(num(n),num(total)) : num(total)+' '+t.q) : '';
+    return '<li class="part'+(i===now?' now':'')+'"><span class="no">'+t.part+' '+num(i+1)+'</span><div><h2>'+p[0]+'</h2><p>'+p[1]+'</p></div><span class="state">'+state+'</span>'
+      + (total ? '<div class="marks" aria-hidden="true">'+Array.from({length:total},(_,k)=>'<i'+(k<n?' class="on"':'')+'></i>').join('')+'</div><span class="count">'+count+'</span>' : '') + '</li>';
+  }).join('');
+}
+const pick = l => H[l] ? l : null;
+let lang = pick(new URLSearchParams(location.search).get('lang')) || pick(fetReadJSON('fet_home_lang')) || pick((fetReadJSON('fet_active_session')||fetReadJSON('fet_participant')||{}).lang) || pick((navigator.language||'').slice(0,2)) || 'en';
+el('langs').addEventListener('click', e=>{ const l = e.target.dataset.l; if(!l) return; lang = l; try{ localStorage.setItem('fet_home_lang', JSON.stringify(l)); }catch(_){} paint(l); });
+paint(lang);
+</script>
+</body>
+</html>

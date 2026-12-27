@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<!-- TEST COPY: the next two lines block every request to a server and hide the page from search engines. Do not copy them to the live site. -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Information letter — FET</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box} html{scroll-behavior:smooth}
+:root,[data-theme="light"]{--bg:#f0ede6;--surface:rgba(255,255,255,.92);--surface2:#e5e1d8;--ink:#0d1b2e;--muted:#2a4838;--line:rgba(30,60,30,.35);--accent:#2a6644;--accent2:#1d4d31;--toggle-bg:rgba(42,102,68,.10);--toggle-border:rgba(42,102,68,.30);--toggle-knob:#2a6644}
+[data-theme="dark"]{--bg:#0d1b2e;--surface:rgba(18,32,56,.93);--surface2:#0a1626;--ink:#ffffff;--muted:#ffffff;--line:rgba(100,180,130,.40);--accent:#4aaa70;--accent2:#5ec888;--toggle-bg:rgba(74,170,112,.12);--toggle-border:rgba(74,170,112,.32);--toggle-knob:#4aaa70}
+body{min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;transition:background .4s,color .4s}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(80,60,30,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(80,60,30,.03) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(circle at center,black,transparent 80%)}
+
+.theme-toggle{position:fixed;top:10px;right:1.2rem;z-index:1100;display:flex;align-items:center;gap:.45rem;background:var(--toggle-bg);border:1px solid var(--toggle-border);border-radius:999px;padding:.28rem .55rem .28rem .42rem;cursor:pointer;transition:background .4s,border-color .4s,box-shadow .3s;backdrop-filter:blur(8px)}
+.theme-toggle:hover{box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.toggle-icon{width:14px;height:14px;color:var(--accent);flex-shrink:0;transition:transform .5s cubic-bezier(.34,1.56,.64,1),color .4s}
+[data-theme="dark"] .toggle-icon{transform:rotate(20deg)}
+.toggle-track{width:30px;height:17px;border-radius:999px;background:var(--surface);border:1px solid var(--line);position:relative;transition:background .4s,border-color .4s;flex-shrink:0}
+.toggle-knob{position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:var(--toggle-knob);box-shadow:0 1px 3px rgba(0,0,0,.20);transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .4s}
+[data-theme="dark"] .toggle-knob{transform:translateX(13px)}
+
+.back-link{position:fixed;top:10px;left:1.2rem;z-index:90;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);background:var(--surface);padding:.45rem .7rem;border-radius:999px;border:2px solid var(--line);backdrop-filter:blur(8px);text-decoration:none}
+[dir=rtl] .back-link{left:auto;right:1.2rem;top:46px;letter-spacing:0}
+
+.wrap{max-width:780px;margin:0 auto;padding:5.2rem 1.2rem 4rem}
+.kicker{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:.5rem}
+h1{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.15;margin-bottom:1.1rem}
+[dir=rtl] .kicker{letter-spacing:0;font-size:.86rem}
+[dir=rtl] body{font-family:'Vazirmatn','Noto Sans Arabic',Arial,sans-serif}
+[lang=ar] body{font-family:'Noto Sans Arabic','Vazirmatn',Arial,sans-serif}
+[dir=rtl] h1{line-height:1.4}
+
+.langs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.langs button{font:600 .9rem Arial,'Vazirmatn','Noto Sans Arabic',sans-serif;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:.5rem 1rem;cursor:pointer;transition:.2s}
+.langs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .langs button[aria-pressed="true"]{color:#0d1b2e}
+.draft{font:700 .86rem/1.5 Arial,Helvetica,sans-serif;color:#7a4b00;background:#fff3d6;border:1.5px solid #e0b24a;border-radius:12px;padding:.7rem .95rem;margin-bottom:1rem;text-align:left}
+
+.letter{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:1.7rem 1.6rem;text-align:start}
+.letter h2{font-size:1.25rem;line-height:1.4;margin-bottom:.9rem}
+.letter h3{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.letter h3{margin:1.5rem 0 .5rem}
+.letter p{font-size:.98rem;line-height:1.7;margin-bottom:.75rem}
+.letter .who{font-size:.93rem;line-height:1.6;color:var(--muted)}
+[dir=rtl] .letter h3{letter-spacing:0;font-size:.95rem}
+[dir=rtl] .letter p{font-size:1.02rem;line-height:1.95}
+[dir=rtl] .letter h2{line-height:1.7}
+
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.1rem}
+.btn{flex:1 1 200px;text-align:center;text-decoration:none;font:700 .95rem Arial,sans-serif;font-family:inherit;letter-spacing:.08em;padding:1rem 1.3rem;border-radius:999px;cursor:pointer;border:2px solid var(--line);background:transparent;color:var(--ink);transition:opacity .2s,transform .2s}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .btn.primary{color:#0d1b2e}
+.btn:hover{opacity:.88;transform:translateY(-1px)}
+[dir=rtl] .btn{letter-spacing:0;font-size:1.02rem}
+@media(max-width:520px){ .wrap{padding-top:5.6rem} .letter{padding:1.3rem 1.1rem;border-radius:18px} }
+/* embed=1: the letter alone — participant-info.html shows it this way on top of the consent statements */
+.embed .back-link,.embed .theme-toggle,.embed .langs,.embed .actions,.embed .kicker,.embed h1{display:none}
+.embed .wrap{padding:1rem .9rem 2rem}
+.embed .letter{border-radius:16px}
+</style>
+<link rel="stylesheet" href="fet-design.css">
+</head>
+<body>
+
+<a href="index.html" class="back-link" id="backLink">← FET Home</a>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+  <svg class="toggle-icon" id="toggleIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+    <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+  </svg>
+  <span class="toggle-track"><span class="toggle-knob"></span></span>
+</button>
+
+<main class="wrap">
+  <div class="kicker" id="cKicker">Before you begin</div>
+  <h1 id="cTitle">Information letter</h1>
+
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en">English</button>
+    <button type="button" data-lang="fa">فارسی</button>
+    <button type="button" data-lang="ar">العربية</button>
+    <button type="button" data-lang="ru">Русский</button>
+  </div>
+  <div class="draft" id="cDraft" lang="en" dir="ltr" hidden>Draft text — not yet approved by the ethics board. For testing only, not for real participants.</div>
+
+  <!-- The letter is filled in from CONSENT_TEXT below, in the chosen language.
+       The consent statements (the ticks) are the first screen of participant-info.html. -->
+  <article class="letter" id="letter"></article>
+
+  <div class="actions" id="cActions">
+    <a class="btn primary" id="cGo" href="participant-info.html">Continue to the study</a>
+  </div>
+</main>
+
+<script src="fet-common.js"></script>
+<script>
+// Page texts (buttons, headings)
+const C_T = {
+  en:{ kicker:'Before you begin', title:'Information letter', go:'Continue to the study', home:'← FET Home' },
+  fa:{ kicker:'پیش از شروع', title:'نامه‌ی اطلاع‌رسانی', go:'ادامه و ورود به مطالعه', home:'← خانه FET' },
+  ar:{ kicker:'قبل أن تبدأ', title:'خطاب المعلومات', go:'المتابعة إلى الدراسة', home:'← الرئيسية FET' },
+  ru:{ kicker:'Прежде чем начать', title:'Информационное письмо', go:'Перейти к исследованию', home:'← FET Главная' }
+};
+
+/* ============================================================
+   INFORMATION LETTER (the consent letter) — version label: CONSENT_VERSION in fet-common.js
+   (change it whenever this text changes)
+
+   This page only shows the letter. Agreeing happens on the first screen of Part 1
+   (participant-info.html, GATE_T): the consent statements are ticked there, and that
+   screen opens this page with embed=1.
+
+   DRAFT, not approved by the ethics board.
+   English base: "Consent Form", Version 4, 3 March 2026 (HiREB project 18060), with these changes:
+     • sentences about LimeSurvey / SONA replaced by what this website really does
+       (nickname + date of birth to continue, Google Sheets storage, website-made ID)
+     • no investigator names or e-mail addresses; the sections "Questions about the Study"
+       and the e-mail request for findings are therefore left out
+     • the four consent statements at the end of the form are the ticks on participant-info.html
+       (statement 4: “Next” → the label of the agree button)
+   fa / ar / ru are translations of that English draft. They have not been approved either,
+   and ar / ru have not been checked by a native speaker.
+
+   Every language must have the same sections and paragraphs in the same order (tools/check.js checks this).
+   The name of the exit button in the text must equal the button's label (FET_EXIT_T in fet-common.js).
+   ============================================================ */
+const CONSENT_TEXT = {
+  en:{
+    study:'Interaction between temperament and aspects of personal environment: A pilot and validation study of the SEP-STQ questionnaire',
+    who:'Research team: Department of Psychiatry and Behavioral Neurosciences, McMaster University, Hamilton, ON, Canada.',
+    sections:[
+      { h:'Purpose of the Study', p:[
+        'We are inviting you to participate in our survey-based study to investigate the relation between an individual\'s temperament and the environment they construct around themselves. The aim of this research is to pilot and validate a novel questionnaire (SEP-STQ) that assesses both temperament and personal environment.' ]},
+      { h:'Procedures involved in the Research', p:[
+        'If you choose to participate in this study, you will be directed to an online survey on the next page. This survey will include a demographics section, as well as a section assessing surrounding environment, and a section assessing temperament. The entire study should take approximately 40 minutes to complete, will be completely anonymous, and you will be able to withdraw from the study at any point before submission. You may also stop at any point before submission and continue later, on the same or another device, by entering the nickname you choose and your date of birth.' ]},
+      { h:'Potential Harms, Risks or Discomforts', p:[
+        'This is a low-risk study. However, there is a small risk that you may feel uncomfortable when answering some of the survey questions (e.g. medical and psychiatric history, weight, gender). These questions are optional and you do not need to answer them to participate. You may also withdraw from the study at any point before submission, thereby withdrawing your consent to participate. If this is the case, you will not be penalized, and your data will subsequently be destroyed. There is also a small risk of a loss of privacy in the event of a data breach. All efforts will be made to keep participant data confidential. Your survey responses are and will remain anonymous. Additionally, data will be securely stored and only accessed by the members of the research team. The answers are stored in a Google Sheets file with restricted access, which only members of the research team can open.',
+        'After writing up the study, we plan on uploading the data, which is completely anonymous, to an open public database to support Open Science and future research.' ]},
+      { h:'Potential Benefits', p:[
+        'We hope that the results of this study will help clarify the relations between temperament, surrounding environment, and mental health. Such knowledge could help professionals in more precise treatment by directing attention to key environmental features, the manipulation of which could prove pivotal in therapy.' ]},
+      { h:'Confidentiality', p:[
+        'Your participation in this study is confidential. Your survey answers will be completely anonymous and your name and any other directly identifying information will not be collected. Your answers are stored under a participant ID that this website creates automatically and under a 10-character nickname that you choose yourself (please do not use your real name). You will be asked for your date of birth; together with your nickname it lets you continue later. No e-mail address or phone number is asked for, and IP addresses are not stored with your answers.',
+        'However, through the combination of demographic variables (e.g., gender, age, ethnicity), it may be possible to identify some participants. Please keep this in mind when deciding whether you want to participate.',
+        '<strong>Legally Required Disclosure.</strong> I will protect your privacy as outlined above. If legal authorities request the information you have provided, you authorize such access by participating in this study.',
+        'By participating in this study you do not waive any rights to which you may be entitled under the law.',
+        'For the purposes of ensuring proper monitoring of the research study, it is possible that representatives of the Hamilton Integrated REB (HiREB), this institution, and affiliated sites may consult your original (identifiable) research data to check that the information collected for the study is correct and follows proper laws and guidelines. By participating in this study, you authorize such access.' ]},
+      { h:'Participation and Withdrawal', p:[
+        'Your participation in this study is voluntary. If you decide to be part of the study, you can decide to withdraw from the study at any point while completing the survey by clicking “Exit and clear survey” at the top of the survey window. Clicking “Exit and clear survey” will wipe all of your data. However, once your survey responses have been submitted, you will no longer be able to withdraw from the study as your responses will be anonymous.' ]},
+      { h:'Information about the Study Results', p:[
+        'We expect to have this study written up by approximately December, 2030.' ]},
+      { h:'HiREB Statement', p:[
+        'This study has been reviewed by the Hamilton Integrated Research Ethics Board (HiREB). The HiREB is responsible for ensuring that participants are informed of the risks associated with the research, and that participants are free to decide if participation is right for them. If you have any questions about your rights as a research participant, please call the Office of the Chair, HiREB, at 905.521.2100 x 42013.' ]}
+    ]
+  },
+
+  fa:{
+    study:'تعامل میان تمپرامنت و جنبه‌های محیط شخصی: مطالعه‌ی آزمایشی و اعتبارسنجی پرسشنامه‌ی SEP-STQ',
+    who:'تیم پژوهش: گروه روان‌پزشکی و علوم اعصاب رفتاری، دانشگاه مک‌مستر (McMaster University)، همیلتون، انتاریو، کانادا.',
+    sections:[
+      { h:'هدف مطالعه', p:[
+        'از شما دعوت می‌کنیم در مطالعه‌ی پیمایشی ما شرکت کنید. این مطالعه رابطه‌ی میان تمپرامنت هر فرد و محیطی را که پیرامون خود می‌سازد بررسی می‌کند. هدف این پژوهش، اجرای آزمایشی و اعتبارسنجی پرسشنامه‌ای جدید (SEP-STQ) است که هم تمپرامنت و هم محیط شخصی را می‌سنجد.' ]},
+      { h:'مراحل شرکت در پژوهش', p:[
+        'اگر تصمیم به شرکت در این مطالعه بگیرید، در صفحه‌ی بعد به یک پرسشنامه‌ی آنلاین هدایت می‌شوید. این پرسشنامه شامل یک بخش اطلاعات جمعیت‌شناختی، یک بخش درباره‌ی محیط پیرامون و یک بخش درباره‌ی تمپرامنت است. تکمیل کل مطالعه حدود ۴۰ دقیقه طول می‌کشد، کاملاً ناشناس است و می‌توانید در هر زمان پیش از ثبت نهایی از مطالعه انصراف دهید. همچنین می‌توانید در هر زمان پیش از ثبت نهایی کار را متوقف کنید و بعداً، روی همان دستگاه یا دستگاهی دیگر، با وارد کردن نام مستعاری که انتخاب می‌کنید و تاریخ تولدتان ادامه دهید.' ]},
+      { h:'آسیب‌ها، خطرها یا ناراحتی‌های احتمالی', p:[
+        'این مطالعه کم‌خطر است. با این حال، این احتمال اندک وجود دارد که هنگام پاسخ به برخی پرسش‌ها (مانند سابقه‌ی پزشکی و روان‌پزشکی، وزن، جنسیت) احساس ناراحتی کنید. این پرسش‌ها اختیاری‌اند و برای شرکت در مطالعه لازم نیست به آن‌ها پاسخ دهید. همچنین می‌توانید در هر زمان پیش از ثبت نهایی از مطالعه انصراف دهید و به این ترتیب رضایت خود را پس بگیرید. در این صورت هیچ پیامد منفی‌ای برای شما نخواهد داشت و داده‌هایتان از بین خواهد رفت. خطر اندکی نیز برای از دست رفتن حریم خصوصی در صورت نشت داده‌ها وجود دارد. برای محرمانه ماندن داده‌های شرکت‌کنندگان همه‌ی تلاش‌ها انجام خواهد شد. پاسخ‌های شما ناشناس است و ناشناس خواهد ماند. علاوه بر این، داده‌ها به‌صورت امن نگهداری می‌شود و فقط اعضای تیم پژوهش به آن دسترسی دارند. پاسخ‌ها در یک فایل Google Sheets با دسترسی محدود ذخیره می‌شود که فقط اعضای تیم پژوهش می‌توانند آن را باز کنند.',
+        'پس از نگارش نتایج مطالعه، قصد داریم داده‌ها را، که کاملاً ناشناس است، برای حمایت از علم باز (Open Science) و پژوهش‌های آینده در یک پایگاه داده‌ی عمومی و آزاد بارگذاری کنیم.' ]},
+      { h:'فواید احتمالی', p:[
+        'امیدواریم نتایج این مطالعه به روشن‌تر شدن رابطه‌ی میان تمپرامنت، محیط پیرامون و سلامت روان کمک کند. چنین دانشی می‌تواند با جلب توجه به ویژگی‌های کلیدی محیط، که تغییر آن‌ها ممکن است در درمان تعیین‌کننده باشد، به متخصصان در درمان دقیق‌تر کمک کند.' ]},
+      { h:'محرمانگی', p:[
+        'شرکت شما در این مطالعه محرمانه است. پاسخ‌های شما کاملاً ناشناس خواهد بود و نام شما یا هر اطلاعات دیگری که مستقیماً هویت شما را مشخص کند گردآوری نمی‌شود. پاسخ‌های شما با یک شناسه‌ی شرکت‌کننده که این وب‌سایت به‌طور خودکار می‌سازد و یک نام مستعار ۱۰ کاراکتری که خودتان انتخاب می‌کنید ذخیره می‌شود (لطفاً از نام واقعی خود استفاده نکنید). تاریخ تولدتان پرسیده می‌شود؛ این تاریخ همراه با نام مستعار به شما امکان می‌دهد بعداً ادامه دهید. نشانی ایمیل یا شماره‌ی تلفن پرسیده نمی‌شود و نشانی IP همراه پاسخ‌های شما ذخیره نمی‌شود.',
+        'با این حال، ممکن است از ترکیب متغیرهای جمعیت‌شناختی (مانند جنسیت، سن، قومیت) بتوان برخی شرکت‌کنندگان را شناسایی کرد. لطفاً هنگام تصمیم‌گیری درباره‌ی شرکت در مطالعه این نکته را در نظر داشته باشید.',
+        '<strong>افشای الزامی به موجب قانون.</strong> من از حریم خصوصی شما به شرحی که در بالا آمد محافظت خواهم کرد. اگر مراجع قانونی اطلاعاتی را که ارائه کرده‌اید درخواست کنند، شما با شرکت در این مطالعه اجازه‌ی چنین دسترسی‌ای را می‌دهید.',
+        'شرکت در این مطالعه به معنای چشم‌پوشی از هیچ‌یک از حقوقی نیست که به موجب قانون دارید.',
+        'برای اطمینان از نظارت درست بر این مطالعه‌ی پژوهشی، ممکن است نمایندگان هیئت اخلاق پژوهش یکپارچه‌ی همیلتون (HiREB)، این مؤسسه و مراکز وابسته به داده‌های پژوهشی اصلی (قابل‌شناسایی) شما مراجعه کنند تا بررسی کنند که اطلاعات گردآوری‌شده برای مطالعه درست است و با قوانین و دستورالعمل‌های مربوط مطابقت دارد. شما با شرکت در این مطالعه اجازه‌ی چنین دسترسی‌ای را می‌دهید.' ]},
+      { h:'مشارکت و انصراف', p:[
+        'شرکت شما در این مطالعه داوطلبانه است. اگر تصمیم به شرکت بگیرید، می‌توانید در هر زمان هنگام تکمیل پرسشنامه با زدن «خروج و پاک‌کردن پاسخ‌ها» در بالای صفحه‌ی پرسشنامه از مطالعه انصراف دهید. زدن «خروج و پاک‌کردن پاسخ‌ها» همه‌ی داده‌های شما را پاک می‌کند. با این حال، پس از آن‌که پاسخ‌هایتان ثبت نهایی شد، دیگر نمی‌توانید از مطالعه انصراف دهید، زیرا پاسخ‌های شما ناشناس خواهد بود.' ]},
+      { h:'اطلاع از نتایج مطالعه', p:[
+        'انتظار داریم نگارش این مطالعه تا حدود دسامبر ۲۰۳۰ به پایان برسد.' ]},
+      { h:'بیانیه‌ی HiREB', p:[
+        'این مطالعه را هیئت اخلاق پژوهش یکپارچه‌ی همیلتون (<span dir="ltr">Hamilton Integrated Research Ethics Board, HiREB</span>) بررسی کرده است. HiREB مسئول است اطمینان یابد که شرکت‌کنندگان از خطرهای مرتبط با پژوهش آگاه می‌شوند و آزادند تصمیم بگیرند که آیا شرکت در آن برایشان مناسب است یا نه. اگر درباره‌ی حقوق خود به‌عنوان شرکت‌کننده‌ی پژوهش پرسشی دارید، لطفاً با دفتر رئیس HiREB به شماره‌ی <span dir="ltr">905.521.2100 x 42013</span> تماس بگیرید.' ]}
+    ]
+  },
+
+  ar:{
+    study:'التفاعل بين المزاج وجوانب البيئة الشخصية: دراسة تجريبية للتحقق من صلاحية استبيان SEP-STQ',
+    who:'فريق البحث: قسم الطب النفسي وعلوم الأعصاب السلوكية، جامعة ماكماستر (McMaster University)، هاميلتون، أونتاريو، كندا.',
+    sections:[
+      { h:'هدف الدراسة', p:[
+        'ندعوك إلى المشاركة في دراستنا القائمة على الاستبيان، والتي تبحث في العلاقة بين مزاج الفرد والبيئة التي يبنيها حول نفسه. يهدف هذا البحث إلى تجربة استبيان جديد (SEP-STQ) والتحقق من صلاحيته، وهو استبيان يقيّم المزاج والبيئة الشخصية معاً.' ]},
+      { h:'إجراءات المشاركة في البحث', p:[
+        'إذا اخترت المشاركة في هذه الدراسة، فسيتم توجيهك إلى استبيان إلكتروني في الصفحة التالية. يتضمن هذا الاستبيان قسماً للبيانات الديموغرافية، وقسماً لتقييم البيئة المحيطة، وقسماً لتقييم المزاج. يُتوقع أن يستغرق إكمال الدراسة كاملةً نحو 40 دقيقة، وستكون المشاركة مجهولة الهوية تماماً، ويمكنك الانسحاب من الدراسة في أي وقت قبل الإرسال النهائي. يمكنك أيضاً التوقف في أي وقت قبل الإرسال النهائي والمتابعة لاحقاً، على الجهاز نفسه أو على جهاز آخر، بإدخال الاسم المستعار الذي تختاره وتاريخ ميلادك.' ]},
+      { h:'الأضرار أو المخاطر أو المضايقات المحتملة', p:[
+        'هذه دراسة منخفضة المخاطر. ومع ذلك، هناك احتمال ضئيل أن تشعر بعدم الارتياح عند الإجابة عن بعض أسئلة الاستبيان (مثل التاريخ الطبي والنفسي، والوزن، والجنس). هذه الأسئلة اختيارية ولا يلزمك الإجابة عنها للمشاركة. يمكنك أيضاً الانسحاب من الدراسة في أي وقت قبل الإرسال النهائي، وبذلك تسحب موافقتك على المشاركة. وفي هذه الحالة لن يترتب عليك أي جزاء، وسيتم إتلاف بياناتك. هناك أيضاً خطر ضئيل لفقدان الخصوصية في حال حدوث اختراق للبيانات. ستُبذل كل الجهود للحفاظ على سرية بيانات المشاركين. إجاباتك مجهولة الهوية وستبقى كذلك. إضافةً إلى ذلك، ستُحفظ البيانات بشكل آمن ولن يطّلع عليها سوى أعضاء فريق البحث. تُحفظ الإجابات في ملف Google Sheets مقيّد الوصول لا يستطيع فتحه سوى أعضاء فريق البحث.',
+        'بعد كتابة نتائج الدراسة، نعتزم رفع البيانات، وهي مجهولة الهوية تماماً، إلى قاعدة بيانات عامة مفتوحة دعماً للعلم المفتوح (Open Science) وللأبحاث المستقبلية.' ]},
+      { h:'الفوائد المحتملة', p:[
+        'نأمل أن تساعد نتائج هذه الدراسة في توضيح العلاقات بين المزاج والبيئة المحيطة والصحة النفسية. وقد تساعد هذه المعرفة المختصين على تقديم علاج أكثر دقة، بتوجيه الانتباه إلى سمات بيئية أساسية قد يكون تغييرها حاسماً في العلاج.' ]},
+      { h:'السرية', p:[
+        'مشاركتك في هذه الدراسة سرية. ستكون إجاباتك مجهولة الهوية تماماً، ولن يُجمع اسمك أو أي معلومات أخرى تحدد هويتك مباشرة. تُحفظ إجاباتك تحت رقم مشارك ينشئه هذا الموقع تلقائياً وتحت اسم مستعار من 10 أحرف أو أرقام تختاره بنفسك (يُرجى عدم استخدام اسمك الحقيقي). سيُطلب منك تاريخ ميلادك؛ وهو يتيح لك، مع الاسم المستعار، المتابعة لاحقاً. لا يُطلب عنوان بريد إلكتروني أو رقم هاتف، ولا يُحفظ عنوان IP مع إجاباتك.',
+        'ومع ذلك، قد يكون من الممكن تحديد هوية بعض المشاركين من خلال الجمع بين المتغيرات الديموغرافية (مثل الجنس والعمر والأصل العرقي). يُرجى أخذ ذلك في الاعتبار عند اتخاذ قرارك بشأن المشاركة.',
+        '<strong>الإفصاح المطلوب قانوناً.</strong> سأحمي خصوصيتك على النحو المبيّن أعلاه. إذا طلبت السلطات القانونية المعلومات التي قدمتها، فإنك بمشاركتك في هذه الدراسة تأذن بهذا الاطلاع.',
+        'مشاركتك في هذه الدراسة لا تعني تنازلك عن أي حقوق قد تكون مستحقة لك بموجب القانون.',
+        'لضمان المراقبة السليمة للدراسة البحثية، قد يطّلع ممثلون عن مجلس أخلاقيات البحث الموحّد في هاميلتون (HiREB) وعن هذه المؤسسة والمواقع التابعة لها على بياناتك البحثية الأصلية (القابلة لتحديد الهوية) للتحقق من أن المعلومات التي جُمعت للدراسة صحيحة ومطابقة للقوانين والإرشادات المعمول بها. وبمشاركتك في هذه الدراسة فإنك تأذن بهذا الاطلاع.' ]},
+      { h:'المشاركة والانسحاب', p:[
+        'مشاركتك في هذه الدراسة طوعية. إذا قررت المشاركة، يمكنك الانسحاب من الدراسة في أي وقت أثناء تعبئة الاستبيان بالنقر على «الخروج ومسح الإجابات» في أعلى صفحة الاستبيان. النقر على «الخروج ومسح الإجابات» يمحو جميع بياناتك. لكن بعد إرسال إجاباتك نهائياً لن تتمكن من الانسحاب من الدراسة، لأن إجاباتك ستكون مجهولة الهوية.' ]},
+      { h:'معلومات عن نتائج الدراسة', p:[
+        'نتوقع الانتهاء من كتابة هذه الدراسة في ديسمبر 2030 تقريباً.' ]},
+      { h:'بيان HiREB', p:[
+        'راجع هذه الدراسة مجلس أخلاقيات البحث الموحّد في هاميلتون (<span dir="ltr">Hamilton Integrated Research Ethics Board, HiREB</span>). ويتولى HiREB مسؤولية التأكد من إبلاغ المشاركين بالمخاطر المرتبطة بالبحث، ومن أن المشاركين أحرار في أن يقرروا ما إذا كانت المشاركة مناسبة لهم. إذا كانت لديك أي أسئلة عن حقوقك كمشارك في البحث، يُرجى الاتصال بمكتب رئيس HiREB على الرقم <span dir="ltr">905.521.2100 x 42013</span>.' ]}
+    ]
+  },
+
+  ru:{
+    study:'Взаимосвязь темперамента и аспектов личной среды: пилотное и валидизационное исследование опросника SEP-STQ',
+    who:'Исследовательская группа: кафедра психиатрии и поведенческих нейронаук, Университет Макмастера (McMaster University), Гамильтон, Онтарио, Канада.',
+    sections:[
+      { h:'Цель исследования', p:[
+        'Мы приглашаем вас принять участие в нашем исследовании, основанном на опросе, в котором изучается связь между темпераментом человека и средой, которую он создаёт вокруг себя. Цель этой работы — провести пилотное испытание и валидизацию нового опросника (SEP-STQ), оценивающего и темперамент, и личную среду.' ]},
+      { h:'Порядок участия в исследовании', p:[
+        'Если вы решите участвовать в этом исследовании, на следующей странице вы перейдёте к онлайн-опросу. Опрос включает раздел с демографическими данными, раздел об окружающей среде и раздел о темпераменте. Всё исследование займёт примерно 40 минут, будет полностью анонимным, и вы сможете выйти из исследования в любой момент до окончательной отправки ответов. Вы также можете в любой момент до окончательной отправки остановиться и продолжить позже — на том же или на другом устройстве, — введя выбранный вами псевдоним и дату рождения.' ]},
+      { h:'Возможный вред, риски или неудобства', p:[
+        'Это исследование с низким уровнем риска. Тем не менее существует небольшая вероятность, что вам будет некомфортно отвечать на некоторые вопросы (например, о медицинской и психиатрической истории, весе, поле). Эти вопросы необязательны, и для участия отвечать на них не требуется. Вы также можете выйти из исследования в любой момент до окончательной отправки ответов, тем самым отозвав своё согласие на участие. В этом случае для вас не будет никаких отрицательных последствий, а ваши данные будут уничтожены. Существует также небольшой риск нарушения конфиденциальности в случае утечки данных. Будут приняты все меры для сохранения конфиденциальности данных участников. Ваши ответы анонимны и останутся анонимными. Кроме того, данные будут надёжно храниться, и доступ к ним будут иметь только члены исследовательской группы. Ответы хранятся в файле Google Sheets с ограниченным доступом, открыть который могут только члены исследовательской группы.',
+        'После подготовки отчёта об исследовании мы планируем разместить данные, которые полностью анонимны, в открытой общедоступной базе данных в поддержку открытой науки (Open Science) и будущих исследований.' ]},
+      { h:'Возможная польза', p:[
+        'Мы надеемся, что результаты этого исследования помогут прояснить связи между темпераментом, окружающей средой и психическим здоровьем. Такие знания могли бы помочь специалистам точнее подбирать лечение, обращая внимание на ключевые особенности среды, изменение которых может оказаться решающим в терапии.' ]},
+      { h:'Конфиденциальность', p:[
+        'Ваше участие в этом исследовании конфиденциально. Ваши ответы будут полностью анонимными; ваше имя и любые другие сведения, прямо указывающие на вашу личность, собираться не будут. Ваши ответы хранятся под идентификатором участника, который этот сайт создаёт автоматически, и под псевдонимом из 10 символов, который вы выбираете сами (пожалуйста, не используйте своё настоящее имя). Вас попросят указать дату рождения; вместе с псевдонимом она позволит вам продолжить позже. Адрес электронной почты и номер телефона не запрашиваются, а IP-адреса вместе с вашими ответами не сохраняются.',
+        'Однако по сочетанию демографических характеристик (например, пол, возраст, этническая принадлежность) некоторых участников, возможно, удастся идентифицировать. Пожалуйста, учитывайте это, принимая решение об участии.',
+        '<strong>Раскрытие информации по требованию закона.</strong> Я буду защищать вашу конфиденциальность, как описано выше. Если уполномоченные органы запросят предоставленную вами информацию, то, участвуя в этом исследовании, вы разрешаете такой доступ.',
+        'Участвуя в этом исследовании, вы не отказываетесь ни от каких прав, которые могут принадлежать вам по закону.',
+        'Для обеспечения надлежащего контроля за исследованием представители Объединённого совета по этике исследований Гамильтона (HiREB), данного учреждения и связанных с ним организаций могут обратиться к вашим исходным (позволяющим установить личность) исследовательским данным, чтобы проверить, что собранная для исследования информация верна и соответствует действующим законам и правилам. Участвуя в этом исследовании, вы разрешаете такой доступ.' ]},
+      { h:'Участие и выход из исследования', p:[
+        'Ваше участие в этом исследовании добровольно. Если вы решите участвовать, вы можете выйти из исследования в любой момент во время заполнения опроса, нажав «Выйти и удалить ответы» в верхней части страницы опроса. Нажатие «Выйти и удалить ответы» сотрёт все ваши данные. Однако после окончательной отправки ответов выйти из исследования будет уже нельзя, так как ваши ответы будут анонимными.' ]},
+      { h:'Информация о результатах исследования', p:[
+        'Мы рассчитываем подготовить отчёт об этом исследовании примерно к декабрю 2030 года.' ]},
+      { h:'Заявление HiREB', p:[
+        'Это исследование рассмотрено Объединённым советом по этике исследований Гамильтона (Hamilton Integrated Research Ethics Board, HiREB). HiREB отвечает за то, чтобы участники были проинформированы о рисках, связанных с исследованием, и могли свободно решать, подходит ли им участие. Если у вас есть вопросы о ваших правах как участника исследования, пожалуйста, позвоните в офис председателя HiREB по телефону 905.521.2100, доб. 42013.' ]}
+    ]
+  }
+};
+
+const C_LANGS = Object.keys(C_T);
+const $ = id => document.getElementById(id);
+
+// Language: from the address (?lang=fa), else the one used before in this browser, else English
+let lang = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+if(!C_LANGS.includes(lang)){ const p = getParticipant(); lang = (p && C_LANGS.includes(p.lang)) ? p.lang : 'en'; }
+
+function paint(){
+  const t = C_T[lang], c = CONSENT_TEXT[lang];
+  document.documentElement.setAttribute('lang', lang);
+  document.documentElement.setAttribute('dir', (lang === 'fa' || lang === 'ar') ? 'rtl' : 'ltr');
+  $('cKicker').textContent = t.kicker;
+  $('cTitle').textContent = t.title;
+  $('cGo').textContent = t.go;
+  $('cGo').setAttribute('href', 'participant-info.html?lang=' + encodeURIComponent(lang));
+  document.title = t.title + ' — FET';
+  $('backLink').textContent = t.home;
+  document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  // The texts in CONSENT_TEXT are fixed strings written above (a few contain <strong> / <span dir>), so innerHTML is safe here
+  $('letter').innerHTML = '<h2>' + c.study + '</h2><p class="who">' + c.who + '</p>' +
+    c.sections.map(s => '<h3>' + s.h + '</h3>' + s.p.map(x => '<p>' + x + '</p>').join('')).join('');
+}
+document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; paint(); }));
+
+// embed=1 → only the letter (participant-info.html shows it on top of the consent statements)
+if(new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('embed');
+
+$('cDraft').hidden = !CONSENT_IS_DRAFT;
+paint();
+fetInitTheme();
+</script>
+</body>
+</html>

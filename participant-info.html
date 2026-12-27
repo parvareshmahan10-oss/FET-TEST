@@ -1,0 +1,2679 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<!-- TEST COPY: the next two lines block every request to a server and hide the page from search engines. Do not copy them to the live site. -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Participant Information — FET</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+:root,[data-theme="light"]{
+  --bg:#f0ede6;--surface:rgba(255,255,255,.93);--surface2:#e8e4db;
+  --ink:#0d1b2e;--muted:#2a4838;--line:rgba(30,60,30,.32);--line2:rgba(30,60,30,.55);
+  --accent:#2a6644;--gold:#b88a00;--blue:#0d4a8a;
+  --input-bg:rgba(255,255,255,.88);
+  --toggle-bg:rgba(42,102,68,.10);--toggle-border:rgba(42,102,68,.30);--toggle-knob:#2a6644;
+  --modal-bg:rgba(240,237,230,.97);
+}
+[data-theme="dark"]{
+  --bg:#0d1b2e;--surface:rgba(18,32,56,.93);--surface2:#0a1626;
+  --ink:#ffffff;--muted:#ffffff;--line:rgba(100,180,130,.38);--line2:rgba(100,180,130,.60);
+  --accent:#4aaa70;--gold:#d4a830;--blue:#5090d8;
+  --input-bg:rgba(18,32,56,.85);
+  --toggle-bg:rgba(74,170,112,.12);--toggle-border:rgba(74,170,112,.32);--toggle-knob:#4aaa70;
+  --modal-bg:rgba(10,22,38,.97);
+}
+body{min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);transition:background .4s,color .4s}
+body::before{content:"";position:fixed;inset:0;z-index:-1;
+  background-image:linear-gradient(rgba(80,60,30,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(80,60,30,.03) 1px,transparent 1px);
+  background-size:42px 42px;mask-image:radial-gradient(circle at center,black,transparent 80%)}
+
+/* THEME */
+.theme-toggle{position:fixed;top:10px;right:1.2rem;z-index:1100;display:flex;align-items:center;gap:.45rem;background:var(--toggle-bg);border:1px solid var(--toggle-border);border-radius:999px;padding:.28rem .55rem .28rem .42rem;cursor:pointer;transition:background .4s,border-color .4s,box-shadow .3s;backdrop-filter:blur(8px)}
+.theme-toggle:hover{box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.toggle-icon{width:14px;height:14px;color:var(--accent);flex-shrink:0;transition:transform .5s cubic-bezier(.34,1.56,.64,1),color .4s}
+[data-theme="dark"] .toggle-icon{transform:rotate(20deg)}
+.toggle-track{width:30px;height:17px;border-radius:999px;background:var(--surface);border:1px solid var(--line);position:relative;transition:background .4s,border-color .4s;flex-shrink:0}
+.toggle-knob{position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:var(--toggle-knob);box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .4s}
+[data-theme="dark"] .toggle-knob{transform:translateX(13px)}
+
+/* PROGRESS */
+.progress-bar-wrap{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(80,60,20,.10);z-index:90}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--blue));width:0%;transition:width .35s ease}
+.back-link{position:fixed;top:10px;left:1.2rem;z-index:90;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);background:var(--surface);padding:.45rem .7rem;border-radius:999px;border:2px solid var(--line);backdrop-filter:blur(10px);text-decoration:none;transition:border-color .2s,color .2s}
+.back-link:hover{border-color:var(--accent);color:var(--accent)}
+[dir=rtl] .back-link{left:auto;right:1.2rem;top:46px}
+
+/* LANG MODAL */
+.lang-overlay{position:fixed;inset:0;z-index:1000;background:var(--modal-bg);backdrop-filter:blur(24px);display:flex;align-items:center;justify-content:center;padding:1rem}
+.lang-modal{width:min(520px,100%);text-align:center;padding:2.8rem 2.4rem;border:2px solid var(--line);border-radius:28px;background:var(--surface);box-shadow:0 24px 80px rgba(80,60,20,.15);animation:fadeUp .5s ease}
+.lang-title{font-family:Arial,'Arial Black',Helvetica,sans-serif;font-size:clamp(2.2rem,6vw,3.4rem);font-weight:900;line-height:1;margin-bottom:.5rem;color:var(--accent)}
+.lang-subtitle{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);line-height:1.8;margin-bottom:.8rem}
+.lang-intro{font-size:.93rem;color:var(--ink);line-height:1.7;margin-bottom:1.8rem;padding:.9rem 1.1rem;background:rgba(42,102,68,.07);border-radius:12px;border-left:3px solid var(--accent);text-align:left}
+[dir=rtl] .lang-intro{border-left:none;border-right:3px solid var(--accent);text-align:right}
+.lang-options{display:flex;flex-direction:column;gap:0}
+.resume-block{margin-bottom:1.1rem;padding:1.2rem 1.4rem;border:2px solid var(--accent);border-radius:18px;background:rgba(42,102,68,.07);text-align:left}
+[dir=rtl] .resume-block{text-align:right}
+.resume-badge{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:.45rem}
+.resume-progress{font-size:1.02rem;font-weight:800;color:var(--ink,var(--text));margin-bottom:.85rem;line-height:1.4}
+.resume-btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--accent);color:#fff;border:none;border-radius:999px;font:700 .95rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:1rem 1.5rem;cursor:pointer;text-decoration:none}
+.resume-divider{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .8rem;text-align:center}
+.lang-select{width:100%;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:500 1.1rem Arial,Helvetica,sans-serif;padding:1rem 1.2rem;cursor:pointer;outline:none;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232a6644' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.8rem;transition:.25s}
+.lang-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(42,102,68,.08)}
+.lang-confirm{display:block;width:100%;background:var(--accent);color:#fff;border:none;border-radius:999px;font:700 .95rem Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:1rem 1.5rem;cursor:pointer;margin-top:.65rem;transition:opacity .2s,transform .2s}
+.lang-confirm:hover{opacity:.88;transform:translateY(-1px)}
+.saved-option{margin-bottom:1rem;padding:.9rem 1.1rem;border:2px solid var(--accent);border-radius:16px;background:rgba(42,102,68,.07)}
+.saved-name{font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:.6rem}
+.saved-meta{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+.saved-divider{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.7rem;text-align:center}
+
+/* MAIN */
+.page-wrap{min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:5rem 1.4rem 4rem}
+.content{width:100%;max-width:780px}
+.page-header{text-align:center;margin-bottom:2.2rem}
+.page-badge{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:.6rem}
+.page-title{font-family:Arial,'Arial Black',Helvetica,sans-serif;font-size:clamp(1.9rem,5vw,3rem);font-weight:900;line-height:1.05}
+.page-title em{font-style:italic;color:var(--accent)}
+.page-subtitle{font-size:.95rem;color:var(--muted);margin-top:.6rem;line-height:1.6;max-width:560px;margin-left:auto;margin-right:auto}
+
+/* SECTIONS */
+.fsec{border:2px solid var(--line);border-radius:20px;background:var(--surface);padding:1.6rem 1.5rem;margin-bottom:1.1rem;box-shadow:0 8px 30px rgba(80,60,20,.07);backdrop-filter:blur(12px);transition:background .4s,border-color .4s}
+.sec-head{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:1.1rem;display:flex;align-items:center;gap:.6rem}
+.sec-head::before{content:"";display:block;width:18px;height:1px;background:var(--accent);flex-shrink:0}
+[dir=rtl] .sec-head{flex-direction:row-reverse}
+[dir=rtl] .sec-head::before{display:none}
+[dir=rtl] .sec-head::after{content:"";display:block;width:18px;height:1px;background:var(--accent);flex-shrink:0}
+[dir=rtl] .sec-head{font-family:'Vazirmatn','Noto Sans Arabic',sans-serif;letter-spacing:0;font-size:.85rem}
+
+/* GRID */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.fg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.85rem}
+.fg4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:.85rem}
+.full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:.35rem}
+.lbl{font-size:.73rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);font-weight:700;line-height:1.3}
+[dir=rtl] .lbl{letter-spacing:0;text-transform:none;font-family:'Vazirmatn','Noto Sans Arabic',sans-serif;font-size:.82rem}
+.fi,.fs{width:100%;border:2px solid var(--line);border-radius:10px;background:var(--input-bg);color:var(--ink);padding:.75rem .9rem;font:400 .95rem Arial,Helvetica,sans-serif;outline:none;transition:.2s}
+.fi:focus,.fs:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(42,102,68,.08)}
+[dir=rtl] .fi,[dir=rtl] .fs{font-family:'Vazirmatn','Noto Sans Arabic',sans-serif;letter-spacing:0}
+textarea.fi{resize:vertical;min-height:72px}
+
+/* NICKNAME + RESUME */
+.span2{grid-column:span 2}
+.fi.nick-in{letter-spacing:.08em;font-weight:700}
+.nick-hint{font-size:.76rem;color:var(--muted);line-height:1.5}
+.nick-status{font-size:.8rem;font-weight:700;min-height:1.1em;line-height:1.5}
+.nick-status.ok{color:var(--accent)}
+.nick-status.bad{color:#b3392f}
+.nick-status.wait{color:var(--muted);font-weight:400}
+.nick-sugg{display:inline-block;margin-inline-start:.4rem;border:2px solid var(--accent);color:var(--accent);background:transparent;border-radius:8px;padding:.15rem .6rem;font:700 .8rem Arial,Helvetica,sans-serif;cursor:pointer}
+.nick-sugg:hover{background:rgba(42,102,68,.08)}
+.resume-card{border:2px dashed var(--accent);border-radius:16px;padding:1rem 1.2rem;margin-bottom:1.1rem;background:rgba(42,102,68,.04)}
+.resume-toggle{background:none;border:none;color:var(--accent);font:700 .92rem Arial,Helvetica,sans-serif;cursor:pointer;padding:0;text-align:start}
+.resume-body{display:none;margin-top:.8rem}
+.resume-card.open .resume-body{display:block}
+.resume-row{display:grid;grid-template-columns:1fr 1fr auto;gap:.7rem;align-items:end}
+.resume-go{border:none;border-radius:10px;background:var(--accent);color:#fff;font:700 .9rem Arial,Helvetica,sans-serif;padding:.8rem 1.1rem;cursor:pointer}
+.resume-go:disabled{opacity:.5;cursor:default}
+[dir=rtl] .resume-toggle,[dir=rtl] .resume-go,[dir=rtl] .nick-sugg,[dir=rtl] .nick-hint,[dir=rtl] .nick-status{font-family:'Vazirmatn','Noto Sans Arabic',sans-serif}
+@media(max-width:700px){.span2{grid-column:1}.resume-row{grid-template-columns:1fr}}
+
+/* RADIO */
+.rg{display:flex;gap:.5rem}
+.ro{flex:1;text-align:center;border:2px solid var(--line);border-radius:10px;padding:.7rem .4rem;cursor:pointer;color:var(--muted);transition:.2s;font-size:.9rem;font-weight:600;line-height:1.3}
+.ro:hover{border-color:var(--accent);color:var(--ink)}
+.ro.sel{border-color:var(--accent);color:var(--accent);background:rgba(42,102,68,.08)}
+[dir=rtl] .ro{font-family:'Vazirmatn','Noto Sans Arabic',sans-serif}
+
+/* CHECKBOX GRID */
+.concern-note{font-size:.8rem;color:var(--muted);line-height:1.6;margin-bottom:.9rem;padding:.7rem .9rem;background:rgba(42,102,68,.06);border-radius:8px;border-left:2px solid var(--accent)}
+[dir=rtl] .concern-note{border-left:none;border-right:2px solid var(--accent)}
+.concern-col-head{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:.5rem;padding-bottom:.3rem;border-bottom:1px solid var(--line)}
+[dir=rtl] .concern-col-head{letter-spacing:0;text-transform:none;font-family:'Vazirmatn','Noto Sans Arabic',sans-serif}
+.concern-cols{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1rem}
+.citem{display:flex;align-items:flex-start;gap:.5rem;cursor:pointer;padding:.3rem .2rem;border-radius:6px;transition:background .15s}
+.citem:hover{background:rgba(42,102,68,.05)}
+.cbox{width:16px;height:16px;border:2px solid var(--line);border-radius:4px;flex-shrink:0;margin-top:.1rem;transition:.2s;display:flex;align-items:center;justify-content:center}
+.citem.chk .cbox{background:var(--accent);border-color:var(--accent)}
+.citem.chk .cbox::after{content:"✓";color:#fff;font-size:.65rem;font-weight:900}
+.clbl{font-size:.85rem;color:var(--ink);line-height:1.4;transition:color .15s}
+.citem.chk .clbl{color:var(--accent);font-weight:600}
+[dir=rtl] .clbl{font-family:'Vazirmatn','Noto Sans Arabic',sans-serif;font-size:.88rem}
+.number1-note{font-size:.8rem;color:var(--muted);margin-top:.9rem;font-style:italic}
+
+/* CONSENT */
+.sig-grid{display:grid;grid-template-columns:2fr 1fr 2fr;gap:.85rem;margin-top:1rem}
+.sig-field{display:flex;flex-direction:column;gap:.3rem}
+.sig-lbl{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+[dir=rtl] .sig-lbl{letter-spacing:0;font-family:'Vazirmatn','Noto Sans Arabic',sans-serif;text-transform:none;font-size:.76rem}
+
+/* SUBMIT */
+.submit-wrap{margin-top:1.6rem;text-align:center}
+/* ── PART DONE SCREEN ── */
+.part-done{display:none;position:fixed;inset:0;z-index:2000;background:var(--bg);
+  align-items:center;justify-content:center;padding:2rem;transition:background .4s;}
+.part-done.active{display:flex;animation:fadeUp .5s ease;}
+.part-done-inner{text-align:center;max-width:420px;width:100%;}
+.pd-check{width:72px;height:72px;border-radius:50%;border:3px solid var(--accent);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;
+  font:800 1.8rem Arial,sans-serif;color:var(--accent);}
+.pd-badge{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;margin-bottom:.7rem;}
+.pd-title{font-family:Arial,'Arial Black',Helvetica,sans-serif;
+  font-size:clamp(2.4rem,8vw,3.8rem);font-weight:800;line-height:1;
+  margin-bottom:.8rem;color:var(--ink);transition:color .4s;}
+.pd-title em{font-style:italic;color:var(--accent);}
+.pd-body{font-size:.88rem;color:var(--muted);margin-bottom:1.1rem;line-height:1.65;}
+.pd-id{font-family:'Courier New',monospace;font-size:.85rem;font-weight:700;
+  letter-spacing:.08em;background:rgba(42,102,68,.07);border:2px solid var(--line);
+  border-radius:12px;padding:.55rem 1rem;color:var(--ink);
+  margin-bottom:1.4rem;transition:background .4s,border-color .4s,color .4s;}
+.pd-btn{display:flex;align-items:center;justify-content:center;gap:.6rem;
+  width:100%;background:var(--accent);color:#fff;border:none;border-radius:999px;
+  font:700 1rem Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  padding:1.1rem 2rem;cursor:pointer;transition:opacity .2s,transform .2s;margin-bottom:.8rem;}
+.pd-btn:hover{opacity:.88;transform:translateY(-1px);}
+.pd-note{font-size:.73rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;}
+.submit-btn{background:var(--accent);border:none;border-radius:999px;color:#fff;font:700 1rem Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:1.1rem 2.6rem;cursor:pointer;transition:opacity .2s,transform .2s;display:inline-flex;align-items:center;gap:.6rem}
+.submit-btn:hover{opacity:.88;transform:translateY(-1px)}
+.submit-note{font-size:.8rem;color:var(--muted);margin-top:.8rem;line-height:1.6}
+
+/* DONE */
+.done-wrap{display:none;text-align:center;padding:4rem 1.5rem;min-height:100vh;align-items:center;justify-content:center;flex-direction:column}
+.done-wrap.active{display:flex}
+.done-title{font-family:Arial,'Arial Black',Helvetica,sans-serif;font-size:clamp(2.5rem,7vw,5rem);font-weight:900;line-height:.9;margin-bottom:1.1rem}
+.done-title em{color:var(--accent);font-style:italic}
+.done-body{color:var(--muted);line-height:1.8;max-width:520px;margin:0 auto 1.8rem}
+.done-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+.done-link{border:2px solid var(--line);border-radius:999px;padding:.95rem 1.8rem;font:700 1rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:.2s}
+.done-link.green{background:var(--accent);border-color:var(--accent);color:#fff}
+.done-link.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.done-link:hover{opacity:.85;transform:translateY(-1px)}
+.done-reset{font-size:.8rem;color:var(--muted);cursor:pointer;text-decoration:underline;background:none;border:none;margin-top:.5rem}
+.done-reset:hover{color:var(--accent)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){
+  .fg,.fg3,.fg4{grid-template-columns:1fr}.full{grid-column:1}
+  .concern-cols{grid-template-columns:1fr 1fr}
+  .sig-grid{grid-template-columns:1fr}
+  .page-wrap{padding:5.6rem 1rem 3rem}   /* room for the two rows of fixed buttons at the top */
+}
+
+/* ── LANG MULTI-SELECT ── */
+.lang-multi{position:relative;width:100%;}
+.lang-trigger{
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  border:1.5px solid var(--line);border-radius:10px;
+  padding:.6rem .9rem;cursor:pointer;background:var(--surface);
+  min-height:2.75rem;transition:border-color .2s;
+}
+.lang-trigger:hover,.lang-trigger.open{border-color:var(--accent);}
+.lang-trigger-inner{display:flex;flex-wrap:wrap;gap:.3rem;flex:1;}
+.lang-tag{
+  background:rgba(42,102,68,.13);color:var(--accent);
+  border-radius:999px;padding:.12rem .55rem;
+  font-size:.76rem;font-weight:700;letter-spacing:.02em;white-space:nowrap;
+}
+.lang-placeholder{color:var(--muted);font-size:.9rem;}
+.lang-arrow{color:var(--muted);font-size:.75rem;flex-shrink:0;transition:transform .2s;}
+.lang-trigger.open .lang-arrow{transform:rotate(180deg);}
+.lang-menu{
+  display:none;position:absolute;top:calc(100% + 5px);left:0;right:0;
+  background:var(--surface);border:1.5px solid var(--accent);
+  border-radius:14px;z-index:200;max-height:220px;overflow-y:auto;
+  box-shadow:0 8px 28px rgba(0,0,0,.13);padding:.35rem;
+}
+.lang-menu.open{display:block;animation:fadeUp .18s ease;}
+.lang-opt{
+  display:flex;align-items:center;gap:.6rem;
+  padding:.45rem .7rem;border-radius:8px;cursor:pointer;
+  font-size:.88rem;color:var(--ink);transition:background .12s;
+  user-select:none;
+}
+.lang-opt:hover{background:rgba(42,102,68,.08);}
+.lang-opt input[type=checkbox]{
+  accent-color:var(--accent);width:15px;height:15px;flex-shrink:0;cursor:pointer;
+}
+/* ── SMOKING TOGGLE ── */
+.smoke-detail{
+  margin-top:.55rem;padding:.7rem .9rem;
+  border:1.5px solid var(--line);border-radius:10px;
+  background:rgba(42,102,68,.04);
+}
+.smoke-detail label{font-size:.78rem;color:var(--muted);display:block;margin-bottom:.3rem;}
+
+
+/* ── mobile fixes ── */
+html,body{overflow-x:hidden;max-width:100%}
+@media(max-width:650px){
+  input,select,textarea{font-size:16px!important} /* stops iOS from zooming in on focus */
+}
+
+/* ── Consent statements (first screen of Part 1) ── */
+.gate-card{background:var(--surface);border:2px solid var(--accent);border-radius:22px;padding:1.6rem 1.5rem;text-align:start}
+.gate-draft{font:700 .86rem/1.5 Arial,Helvetica,sans-serif;color:#7a4b00;background:#fff3d6;border:1.5px solid #e0b24a;border-radius:12px;padding:.7rem .95rem;margin-bottom:1rem;text-align:left}
+.gate-study{font-size:1.02rem;font-weight:700;line-height:1.55;margin-bottom:.6rem}
+.gate-intro{font-size:.95rem;line-height:1.65;color:var(--muted);margin-bottom:1rem}
+.gate-open{display:inline-block;font:700 .92rem Arial,sans-serif;color:var(--accent);background:transparent;border:2px solid var(--accent);border-radius:999px;padding:.6rem 1.15rem;cursor:pointer;text-decoration:none;margin-bottom:1.2rem}
+.gate-items{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.2rem}
+.gate-item{display:flex;align-items:flex-start;gap:.75rem;border:2px solid var(--line);border-radius:14px;padding:.85rem .95rem;cursor:pointer;transition:border-color .2s,background .2s}
+.gate-item input{flex-shrink:0;width:1.25rem;height:1.25rem;margin-top:.2rem;accent-color:var(--accent);cursor:pointer}
+.gate-item span{font-size:.96rem;line-height:1.6}
+.gate-item.chk{border-color:var(--accent);background:rgba(42,102,68,.07)}
+.gate-item.miss{border-color:#c0392b}
+.gate-item a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.gate-need{display:none;font-size:.9rem;font-weight:700;color:#c0392b;margin-bottom:.8rem}
+[data-theme="dark"] .gate-need{color:#ff8a7a}
+[data-theme="dark"] .gate-item.miss{border-color:#ff8a7a}
+.gate-need.show{display:block}
+.gate-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.gate-btn{flex:1 1 200px;font:700 .95rem Arial,sans-serif;letter-spacing:.08em;padding:1rem 1.3rem;border-radius:999px;cursor:pointer;border:2px solid var(--line);background:transparent;color:var(--ink);transition:opacity .2s,transform .2s}
+.gate-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.gate-btn.primary.off{opacity:.45}
+[data-theme="dark"] .gate-btn.primary{color:#0d1b2e}
+.gate-small{font-size:.85rem;color:var(--muted);margin-top:.8rem;line-height:1.5}
+[dir=rtl] #gateWrap,[dir=rtl] #gateWrap *,[dir=rtl] .letter-bar *{font-family:'Vazirmatn','Noto Sans Arabic',sans-serif;letter-spacing:0}
+[lang=ar] #gateWrap,[lang=ar] #gateWrap *,[lang=ar] .letter-bar *{font-family:'Noto Sans Arabic','Vazirmatn',sans-serif}
+[dir=rtl] #gateWrap .gate-draft{font-family:Arial,Helvetica,sans-serif}
+[dir=rtl] #gateWrap .page-title{line-height:1.4}
+[dir=rtl] .gate-item span{font-size:1rem;line-height:1.9}
+[dir=rtl] .gate-btn{font-size:1.02rem}
+/* the information letter (consent.html?embed=1), opened on top of the page */
+.letter-ov{position:fixed;inset:0;z-index:2000;background:rgba(10,20,30,.55);display:none;align-items:center;justify-content:center;padding:1rem}
+.letter-ov.open{display:flex}
+.letter-box{width:min(860px,100%);height:min(92vh,100%);background:var(--bg);border:2px solid var(--line);border-radius:20px;display:flex;flex-direction:column;overflow:hidden}
+.letter-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1rem;border-bottom:2px solid var(--line);background:var(--surface)}
+.letter-bar strong{font-size:.98rem}
+.letter-close{font:700 .9rem Arial,sans-serif;color:#fff;background:var(--accent);border:none;border-radius:999px;padding:.55rem 1.15rem;cursor:pointer}
+[data-theme="dark"] .letter-close{color:#0d1b2e}
+.letter-frame{flex:1;width:100%;border:0;background:var(--bg)}
+@media(max-width:600px){ .letter-ov{padding:0} .letter-box{height:100%;border-radius:0;border:0} .gate-card{padding:1.25rem 1.05rem;border-radius:18px} #gateWrap{padding:5.6rem 1rem 3rem} }
+</style>
+<link rel="stylesheet" href="fet-design.css">
+</head>
+<body>
+
+<div class="progress-bar-wrap"><div class="progress-bar-fill" id="progFill"></div></div>
+<a href="index.html" class="back-link" id="backLink" onclick="if(window.parent!==window){event.preventDefault();window.parent.postMessage('close-overlay','*');}">← FET Home</a>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+  <svg class="toggle-icon" id="toggleIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+    <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+  </svg>
+  <div class="toggle-track"><div class="toggle-knob"></div></div>
+</button>
+
+<!-- LANGUAGE MODAL -->
+<div class="lang-overlay" id="langOverlay">
+  <div class="lang-modal">
+    <h1 class="lang-title">FET</h1>
+    <p class="lang-subtitle">Participant Information · معلومات المشارك · اطلاعات شرکت‌کننده</p>
+    <div class="lang-intro" id="langIntro">Your individuality is shaped by family situation, childhood and somatic factors — we integrate this with your temperament. This form is filled <strong>once</strong> and shared with both assessments.</div>
+    <div id="savedOptionBlock"></div>
+    <div class="lang-options">
+      <select class="lang-select" id="langSelect">
+        <option value="" disabled selected>Select language / Выберите язык…</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+        <option value="fa">فارسی</option>
+        <option value="ru">Русский</option>
+      </select>
+      <button class="lang-confirm" onclick="var v=document.getElementById('langSelect').value;if(v)startForm(v);">Begin →</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONSENT (first screen of Part 1): every statement must be ticked before the form opens -->
+<div class="page-wrap" id="gateWrap" style="display:none">
+<div class="content">
+  <div class="page-header">
+    <div class="page-badge" id="gKicker">Before you begin</div>
+    <h1 class="page-title" id="gTitle">Informed <em>consent</em></h1>
+  </div>
+  <div class="gate-draft" id="gDraft" lang="en" dir="ltr" hidden>Draft text — not yet approved by the ethics board. For testing only, not for real participants.</div>
+  <div class="gate-card">
+    <p class="gate-study" id="gStudy"></p>
+    <p class="gate-intro" id="gIntro"></p>
+    <a class="gate-open" id="gOpen" href="consent.html" target="_blank" rel="noopener">Read the information letter</a>
+    <div class="gate-items" id="gItems"></div>
+    <div class="gate-need" id="gNeed" role="alert"></div>
+    <div class="gate-actions">
+      <button type="button" class="gate-btn" id="gDecline">I do not agree</button>
+      <button type="button" class="gate-btn primary off" id="gAgree">I agree</button>
+    </div>
+    <p class="gate-small" id="gSmall"></p>
+  </div>
+</div>
+</div>
+
+<!-- the information letter (consent.html), shown on top of the page -->
+<div class="letter-ov" id="letterOv" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+  <div class="letter-box">
+    <div class="letter-bar"><strong id="letterTitle">Information letter</strong><button type="button" class="letter-close" id="letterClose">Close</button></div>
+    <iframe class="letter-frame" id="letterFrame" title="Information letter"></iframe>
+  </div>
+</div>
+
+<!-- MAIN FORM -->
+<div class="page-wrap" id="mainWrap" style="display:none">
+<div class="content">
+  <div class="page-header">
+    <div class="page-badge" id="pgBadge">Part 1 of 3</div>
+    <h1 class="page-title" id="pgTitle">Tell us <em>about yourself</em></h1>
+    <p class="page-subtitle" id="pgSub">Your background integrates with your temperament profile. Fill once — applies to both assessments.</p>
+  </div>
+
+  <!-- RESUME (continue on another device / browser) -->
+  <div class="resume-card" id="resumeCard">
+    <button type="button" class="resume-toggle" id="resumeToggle" onclick="document.getElementById('resumeCard').classList.toggle('open')">Already started? Continue where you left off →</button>
+    <div class="resume-body">
+      <p class="nick-hint" id="resumeHint" style="margin-bottom:.7rem">Enter your nickname and date of birth to continue on this device.</p>
+      <div class="resume-row">
+        <div class="field"><label class="lbl" id="l-rNick">Nickname</label><input class="fi nick-in" id="r-nick" type="text" maxlength="10" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="field"><label class="lbl" id="l-rDob">Date of Birth</label><input class="fi" id="r-dob" type="date"></div>
+        <button type="button" class="resume-go" id="resumeGo" onclick="doResume()">Continue</button>
+      </div>
+      <div class="nick-status" id="resumeStatus" style="margin-top:.5rem"></div>
+    </div>
+  </div>
+
+  <!-- S1: PERSONAL -->
+  <div class="fsec">
+    <div class="sec-head" id="s1h">Personal</div>
+    <div class="fg3">
+      <div class="field"><label class="lbl" id="l-id">Participant ID</label><input class="fi" id="i-id" type="text" placeholder="e.g. P001"></div>
+      <div class="field span2"><label class="lbl" id="l-nickname">Nickname (10 characters)</label><input class="fi nick-in" id="i-nickname" type="text" maxlength="10" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. Superman21">
+        <div class="nick-hint" id="nickHint">Exactly 10 letters or numbers, no character 3 times in a row. Not your real name. You will use it with your date of birth to continue later.</div>
+        <div class="nick-status" id="nickStatus"></div>
+      </div>
+    </div>
+    <div class="fg4" style="margin-top:.85rem">
+      <div class="field"><label class="lbl" id="l-gender">Gender</label>
+        <div class="rg"><div class="ro" id="gender-1" onclick="pick('gender','1')"><span id="gm-lbl">M</span></div><div class="ro" id="gender-2" onclick="pick('gender','2')"><span id="gf-lbl">F</span></div><div class="ro" id="gender-3" onclick="pick('gender','3')"><span id="go-lbl">Other</span></div></div>
+      </div>
+      <div class="field"><label class="lbl" id="l-hand">Dominant Hand</label>
+        <div class="rg"><div class="ro" id="hand-1" onclick="pick('hand','1')"><span id="hand-r-lbl">R</span></div><div class="ro" id="hand-2" onclick="pick('hand','2')"><span id="hand-l-lbl">L</span></div></div>
+      </div>
+      <div class="field"><label class="lbl" id="l-dob">Date of Birth</label><input class="fi" id="i-dob" type="date"></div>
+      <div class="field"><label class="lbl" id="l-age">Age</label><input class="fi" id="i-age" type="number" min="16" max="99"></div>
+    </div>
+    <div class="fg" style="margin-top:.85rem">
+
+      <div class="field"><label class="lbl" id="l-pob">Place of Birth</label><input class="fi" id="i-pob" type="text"></div>
+      <div class="field"><label class="lbl" id="l-nat">Nationality</label>
+        <select class="fs" id="i-nat">
+          <option value="">Select…</option>
+          <option value="1">American / Canadian</option>
+          <option value="2">Indian / Bangladeshi / Pakistani</option>
+          <option value="3">African / African-American</option>
+          <option value="4">East Asian (Chinese / Korean / Japanese)</option>
+          <option value="5">Middle Eastern (Arab / Persian / Turkish / Jewish)</option>
+          <option value="6">Russian</option>
+          <option value="7">Ukrainian / Slavic / Polish</option>
+          <option value="8">Italian / French</option>
+          <option value="9">European (other)</option>
+          <option value="10">British / UK</option>
+          <option value="11">Malaysian / Indonesian / Australian / NZ</option>
+          <option value="12">South American / Latino</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label class="lbl" id="l-langs">Languages Spoken</label>
+        <div class="lang-multi" id="langs-widget">
+          <div class="lang-trigger" id="langs-trigger" onclick="toggleLangMenu(event)">
+            <div class="lang-trigger-inner" id="langs-display"><span class="lang-placeholder" id="langs-ph">Select languages…</span></div>
+            <span class="lang-arrow">▾</span>
+          </div>
+          <div class="lang-menu" id="langs-menu"></div>
+        </div>
+        <input type="hidden" id="i-langs">
+      </div>
+      <div class="field" id="immigWrap">
+        <label class="lbl" id="l-immigrated">Immigrated?</label>
+        <div class="rg">
+          <div class="ro" id="immig-n" onclick="pickImmig('n')"><span id="immig-n-lbl">No</span></div>
+          <div class="ro" id="immig-y" onclick="pickImmig('y')"><span id="immig-y-lbl">Yes</span></div>
+        </div>
+        <div id="immig-detail" style="display:none;margin-top:.55rem">
+          <div class="fg" style="gap:.6rem">
+            <div class="field"><label class="lbl" id="l-immigYear" style="font-size:.8rem">Year</label><input class="fi" id="i-immigYear" type="number" min="1900" max="2026" placeholder="e.g. 2010"></div>
+            <div class="field"><label class="lbl" id="l-immigFrom" style="font-size:.8rem">From where</label><input class="fi" id="i-immigFrom" type="text" placeholder="e.g. Iran"></div>
+            <div class="field"><label class="lbl" id="l-immigTo" style="font-size:.8rem">To where</label><input class="fi" id="i-immigTo" type="text" placeholder="e.g. Canada"></div>
+            <div class="field"><label class="lbl" id="l-immigAge" style="font-size:.8rem">Age at immigration</label><input class="fi" id="i-immigAge" type="number" min="0" max="100" placeholder="e.g. 22"></div>
+            <div class="field full"><label class="lbl" id="l-birthNat" style="font-size:.8rem">Birth country — nationality code</label>
+              <select class="fs" id="i-birthNat">
+                <option value="">Select…</option>
+                <option value="1">American / Canadian</option>
+                <option value="2">Indian / Bangladeshi / Pakistani</option>
+                <option value="3">African / African-American</option>
+                <option value="4">East Asian (Chinese / Korean / Japanese)</option>
+                <option value="5">Middle Eastern (Arab / Persian / Turkish / Jewish)</option>
+                <option value="6">Russian</option>
+                <option value="7">Ukrainian / Slavic / Polish</option>
+                <option value="8">Italian / French</option>
+                <option value="9">European (other)</option>
+                <option value="10">British / UK</option>
+                <option value="11">Malaysian / Indonesian / Australian / NZ</option>
+                <option value="12">South American / Latino</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <input type="hidden" id="i-immigrated">
+      </div>
+    </div>
+  </div>
+
+  <!-- S2: FAMILY -->
+  <div class="fsec">
+    <div class="sec-head" id="s2h">Family Background</div>
+    <div class="fg">
+      <div class="field"><label class="lbl" id="l-fatherAge">Father's age at your birth</label><input class="fi" id="i-fatherAge" type="number" min="15" max="80" placeholder="e.g. 32"></div>
+      <div class="field"><label class="lbl" id="l-motherAge">Mother's age at your birth</label><input class="fi" id="i-motherAge" type="number" min="15" max="80" placeholder="e.g. 28"></div>
+      <div class="field"><label class="lbl" id="l-birthNum">I am child number</label><input class="fi" id="i-birthNum" type="number" min="1" max="20" placeholder="e.g. 2"></div>
+      <div class="field"><label class="lbl" id="l-sibTotal">Out of (total children in family)</label><input class="fi" id="i-sibTotal" type="number" min="1" max="20" placeholder="e.g. 3" oninput="updateSiblingProfs()"></div>
+      <div class="field"><label class="lbl" id="l-fatherProf">Father's occupation</label>
+        <select class="fs" id="i-fatherProf">
+          <option value="">Select…</option>
+          <option value="1">Art &amp; Design (decoration, drawing, graphic design)</option>
+          <option value="2">Nature &amp; Animals (biologist, geologist, farmer)</option>
+          <option value="3">Homemaker / Housewife</option>
+          <option value="4">Mechanical / Technical (driver, pilot, technician, hairdresser, pharmacist, cameraman)</option>
+          <option value="5">Physical contact with people (doctor, nurse, physiotherapist, special forces, correctional officer)</option>
+          <option value="6">Physical labor (laborer, sportsman, fireman, postal worker, cleaner)</option>
+          <option value="7">Analytical / Symbols, no people (scientist, programmer, banker, accountant, engineer)</option>
+          <option value="8">Analytical + Social (lawyer, psychologist, teacher, manager, business owner, insurance broker)</option>
+          <option value="9">Social, no symbols (waitress, teller, daycare, babysitter, radio DJ, coach, policeman)</option>
+          <option value="10">Student / Too young to decide</option>
+        </select>
+      </div>
+      <div class="field"><label class="lbl" id="l-motherProf">Mother's occupation</label>
+        <select class="fs" id="i-motherProf">
+          <option value="">Select…</option>
+          <option value="1">Art &amp; Design (decoration, drawing, graphic design)</option>
+          <option value="2">Nature &amp; Animals (biologist, geologist, farmer)</option>
+          <option value="3">Homemaker / Housewife</option>
+          <option value="4">Mechanical / Technical (driver, pilot, technician, hairdresser, pharmacist, cameraman)</option>
+          <option value="5">Physical contact with people (doctor, nurse, physiotherapist, special forces, correctional officer)</option>
+          <option value="6">Physical labor (laborer, sportsman, fireman, postal worker, cleaner)</option>
+          <option value="7">Analytical / Symbols, no people (scientist, programmer, banker, accountant, engineer)</option>
+          <option value="8">Analytical + Social (lawyer, psychologist, teacher, manager, business owner, insurance broker)</option>
+          <option value="9">Social, no symbols (waitress, teller, daycare, babysitter, radio DJ, coach, policeman)</option>
+          <option value="10">Student / Too young to decide</option>
+        </select>
+      </div>
+      <div id="sibProfWrap"></div>
+    </div>
+    <div class="fg" style="margin-top:.85rem">
+      <div class="field"><label class="lbl" id="l-relParents">Childhood relationship — between parents</label>
+        <select class="fs" id="i-relParents"><option value="">Select…</option>
+          <option value="5">Fine / Good</option>
+          <option value="4">OK — like any other family</option>
+          <option value="3">Verbal abuse</option>
+          <option value="2">Physical abuse</option>
+          <option value="1">Sexual / combined abuse</option>
+          <option value="0">No information</option></select></div>
+      <div class="field"><label class="lbl" id="l-relParYou">Childhood relationship — parents and you</label>
+        <select class="fs" id="i-relParYou"><option value="">Select…</option>
+          <option value="5">Fine / Good</option>
+          <option value="4">OK — like any other family</option>
+          <option value="3">Verbal abuse</option>
+          <option value="2">Physical abuse</option>
+          <option value="1">Sexual / combined abuse</option>
+          <option value="0">No information</option></select></div>
+      <div class="field"><label class="lbl" id="l-relParSib">Childhood relationship — parents and your siblings</label>
+        <select class="fs" id="i-relParSib"><option value="">Select…</option>
+          <option value="5">Fine / Good</option>
+          <option value="4">OK — like any other family</option>
+          <option value="3">Verbal abuse</option>
+          <option value="2">Physical abuse</option>
+          <option value="1">Sexual / combined abuse</option>
+          <option value="0">No information</option></select></div>
+      <div class="field"><label class="lbl" id="l-relSibYou">Childhood relationship — your siblings and you</label>
+        <select class="fs" id="i-relSibYou"><option value="">Select…</option>
+          <option value="5">Fine / Good</option>
+          <option value="4">OK — like any other family</option>
+          <option value="3">Verbal abuse</option>
+          <option value="2">Physical abuse</option>
+          <option value="1">Sexual / combined abuse</option>
+          <option value="0">No information</option></select></div>
+    </div>
+    <div class="fg" style="margin-top:.85rem">
+      <div class="field"><label class="lbl" id="l-marital">Marital Status</label>
+        <select class="fs" id="i-marital" onchange="onMaritalChange()">
+          <option value="">Select…</option>
+          <option value="1">Single</option>
+          <option value="2">Married / Common Law</option>
+          <option value="3">Divorced / Separated</option>
+          <option value="4">Widowed</option>
+        </select>
+      </div>
+      <div class="field" id="maritalHowWrap" style="display:none">
+        <label class="lbl" id="l-maritalHow">Relationship duration (years)</label>
+        <input class="fi" id="i-maritalHow" type="number" min="0" max="80" placeholder="e.g. 3">
+      </div>
+      <div class="field" id="partnerAgeWrap"><label class="lbl" id="l-partnerAge">Partner's age</label><input class="fi" id="i-partnerAge" type="number" min="16" max="100" placeholder="years"></div>
+      <div class="field" id="partnerOccWrap"><label class="lbl" id="l-partnerOcc">Partner's occupation</label>
+        <select class="fs" id="i-partnerOcc">
+          <option value="">Select…</option>
+          <option value="1">Art &amp; Design</option>
+          <option value="2">Nature &amp; Animals</option>
+          <option value="3">Homemaker / Housewife</option>
+          <option value="4">Mechanical / Technical</option>
+          <option value="5">Physical contact with people (doctor, nurse)</option>
+          <option value="6">Physical labor</option>
+          <option value="7">Analytical / Symbols (scientist, programmer)</option>
+          <option value="8">Analytical + Social (lawyer, teacher, manager)</option>
+          <option value="9">Social, no symbols (waitress, coach, DJ)</option>
+          <option value="10">Student / Too young to decide</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lbl" id="l-children">Children</label>
+        <div class="rg">
+          <div class="ro" id="child-n" onclick="pickChildren('n')"><span id="child-n-lbl">None</span></div>
+          <div class="ro" id="child-y" onclick="pickChildren('y')"><span id="child-y-lbl">Yes</span></div>
+        </div>
+        <div id="child-detail" style="display:none;margin-top:.55rem">
+          <input class="fi" id="i-children" type="number" min="1" max="20" placeholder="How many?">
+        </div>
+        <input type="hidden" id="i-childrenHidden">
+      </div>
+      <div class="field"><label class="lbl" id="l-pets">Pets — type</label>
+        <select class="fs" id="i-pets">
+          <option value="0">None</option>
+          <option value="1">Cat</option>
+          <option value="2">Dog</option>
+          <option value="3">Bird(s)</option>
+          <option value="4">Turtle</option>
+          <option value="5">Hamster / Rat / Rabbit</option>
+          <option value="6">Exotic (iguana, snake)</option>
+          <option value="7">Other</option>
+        </select>
+      </div>
+      <div class="field"><label class="lbl" id="l-numPets" style="font-size:.8rem">Pets — how many?</label>
+        <input class="fi" id="i-numPets" type="number" min="0" max="50" placeholder="0">
+      </div>
+      <div class="field"><label class="lbl" id="l-living">Living Arrangements</label>
+        <select class="fs" id="i-living">
+          <option value="">Select…</option>
+          <option value="1">Own place — alone or with partner</option>
+          <option value="2">Live in spouse / partner's place</option>
+          <option value="3">Rent — alone or with partner</option>
+          <option value="4">Live with parents (no own place)</option>
+          <option value="5">Live with parents &amp; rent out own place</option>
+          <option value="6">In transit (hotel / friends / shelter)</option>
+        </select>
+      </div>
+      <div class="field"><label class="lbl" id="l-edu">Education — program &amp; year</label><input class="fi" id="i-edu" type="text" placeholder="e.g. B.Sc. Psychology, 2022"></div>
+      <div class="field"><label class="lbl" id="l-eduYears" style="font-size:.8rem">Years of education <span style="opacity:.6">(13=high school, 14=1yr college, 15=diploma, 16=some univ., 17=bachelor, 19=master, 21=PhD)</span></label>
+        <input class="fi" id="i-eduYears" type="number" min="8" max="25" placeholder="e.g. 17">
+      </div>
+      <div class="field"><label class="lbl" id="l-grade1" style="font-size:.8rem">School grades — overall estimate (secondary / high school)</label>
+        <select class="fs" id="i-grade1">
+          <option value="">Select…</option>
+          <option value="5">Excellent (A / 90–100%)</option>
+          <option value="4">Good (B / 75–89%)</option>
+          <option value="3">Average (C / 60–74%)</option>
+          <option value="2">Below average (D / 50–59%)</option>
+          <option value="1">Poor / Failed</option>
+          <option value="0">N/A</option>
+        </select>
+      </div>
+      <div class="field"><label class="lbl" id="l-grade2" style="font-size:.8rem">Math / Science (estimate)</label>
+        <select class="fs" id="i-grade2">
+          <option value="">Select…</option>
+          <option value="5">Excellent (A / 90–100%)</option>
+          <option value="4">Good (B / 75–89%)</option>
+          <option value="3">Average (C / 60–74%)</option>
+          <option value="2">Below average (D / 50–59%)</option>
+          <option value="1">Poor / Failed</option>
+          <option value="0">N/A</option>
+        </select>
+      </div>
+      <div class="field"><label class="lbl" id="l-grade3" style="font-size:.8rem">Social (estimate)</label>
+        <select class="fs" id="i-grade3">
+          <option value="">Select…</option>
+          <option value="5">Excellent (A / 90–100%)</option>
+          <option value="4">Good (B / 75–89%)</option>
+          <option value="3">Average (C / 60–74%)</option>
+          <option value="2">Below average (D / 50–59%)</option>
+          <option value="1">Poor / Failed</option>
+          <option value="0">N/A</option>
+        </select>
+      </div>
+      <div class="field"><label class="lbl" id="l-hobbyPre">Hobby before age 16</label><input class="fi" id="i-hobbyPre" type="text"></div>
+      <div class="field"><label class="lbl" id="l-hobbyNow">Hobby now</label><input class="fi" id="i-hobbyNow" type="text"></div>
+    </div>
+  </div>
+
+  <!-- S3: HEALTH -->
+  <div class="fsec">
+    <div class="sec-head" id="s3h">Health Information</div>
+    <div class="fg3">
+      <div class="field"><label class="lbl" id="l-weight">Weight</label><input class="fi" id="i-weight" type="text" placeholder="e.g. 70 kg"></div>
+      <div class="field"><label class="lbl" id="l-height">Height</label><input class="fi" id="i-height" type="text" placeholder="e.g. 175 cm"></div>
+      <div class="field"><label class="lbl" id="l-blood">Blood Type</label>
+        <select class="fs" id="i-blood">
+          <option value="">Select…</option>
+          <option value="A+">A+</option><option value="A-">A−</option>
+          <option value="B+">B+</option><option value="B-">B−</option>
+          <option value="AB+">AB+</option><option value="AB-">AB−</option>
+          <option value="O+">O+</option><option value="O-">O−</option>
+          <option value="?">Unknown</option>
+        </select>
+      </div>
+    </div>
+    <div class="fg" style="margin-top:.85rem">
+      <div class="field full"><label class="lbl" id="l-traumas">Traumas / accidents in the past (year)</label><input class="fi" id="i-traumas" type="text"></div>
+
+      <div class="field"><label class="lbl" id="l-ses">Socio-economic Status</label>
+        <select class="fs" id="i-ses">
+          <option value="">Select…</option>
+          <option value="1">1 — Low</option>
+          <option value="2">2 — Low to Middle</option>
+          <option value="3">3 — Middle / OK</option>
+          <option value="4">4 — High</option>
+        </select>
+      </div>
+      <div class="field" id="alcoholWrap">
+        <label class="lbl" id="l-alcohol"></label>
+        <div class="rg">
+          <div class="ro" id="alcohol-n" onclick="pickYN('alcohol','n')"><span id="alcohol-n-lbl">No</span></div>
+          <div class="ro" id="alcohol-y" onclick="pickYN('alcohol','y')"><span id="alcohol-y-lbl">Yes</span></div>
+        </div>
+        <div class="smoke-detail" id="alcohol-detail" style="display:none">
+          <label id="l-alcoholAmount">Drinks per week</label><input class="fi" id="i-alcoholAmount" type="number" min="0" max="200" placeholder="e.g. 3" oninput="document.getElementById('i-alcohol').value=this.value||'0'">
+        </div>
+        <input type="hidden" id="i-alcohol">
+      </div>
+      <div class="field">
+        <label class="lbl" id="l-smoking">Smoking</label>
+        <div class="rg">
+          <div class="ro" id="smoke-n" onclick="pickSmoke('n')"><span id="smoke-n-lbl">No</span></div>
+          <div class="ro" id="smoke-y" onclick="pickSmoke('y')"><span id="smoke-y-lbl">Yes</span></div>
+        </div>
+        <div class="smoke-detail" id="smoke-detail" style="display:none">
+          <label id="l-smoking-n">Cigarettes per day (average)</label>
+          <input class="fi" id="i-smoking-n" type="number" min="0" max="300" placeholder="e.g. 10" oninput="document.getElementById('i-smoking').value=this.value">
+        </div>
+        <input type="hidden" id="i-smoking">
+      </div>
+      <div class="field full" id="drugsWrap">
+        <label class="lbl" id="l-drugs"></label>
+        <div class="rg">
+          <div class="ro" id="drugs-n" onclick="pickYN('drugs','n')"><span id="drugs-n-lbl">No</span></div>
+          <div class="ro" id="drugs-y" onclick="pickYN('drugs','y')"><span id="drugs-y-lbl">Yes</span></div>
+        </div>
+        <div class="smoke-detail" id="drugs-detail" style="display:none">
+          <label id="l-drugName">What drug(s)</label><input class="fi" id="i-drugName" type="text" style="margin-bottom:.4rem" oninput="syncDrugs()">
+          <label id="l-drugAmount">How much</label><input class="fi" id="i-drugAmount" type="text" style="margin-bottom:.4rem" oninput="syncDrugs()">
+          <label id="l-drugWhen">When / frequency</label><input class="fi" id="i-drugWhen" type="text" oninput="syncDrugs()">
+        </div>
+        <input type="hidden" id="i-drugs">
+      </div>
+      <div class="field full"><label class="lbl" id="l-diet">Diet Restrictions</label>
+        <select class="fs" id="i-diet">
+          <option value="0">No restrictions</option>
+          <option value="1">Gluten-free</option>
+          <option value="2">Vegetarian (non-vegan)</option>
+          <option value="3">Vegan</option>
+          <option value="4">No pork</option>
+          <option value="5">Other religious / non-specific</option>
+        </select>
+      </div>
+      <div class="field"><label class="lbl" id="l-meals">Largest / main meal of the day</label>
+        <select class="fs" id="i-meals">
+          <option value="">Select…</option>
+          <option value="1">Breakfast</option>
+          <option value="2">Lunch</option>
+          <option value="3">Dinner</option>
+        </select>
+      </div>
+      <div class="field"><label class="lbl" id="l-breakfastTime" style="font-size:.8rem">Breakfast time</label>
+        <select class="fs" id="i-breakfastTime">
+<option value="">—</option>
+          <option value="0">0:00</option>
+          <option value="1">1:00</option>
+          <option value="2">2:00</option>
+          <option value="3">3:00</option>
+          <option value="4">4:00</option>
+          <option value="5">5:00</option>
+          <option value="6">6:00</option>
+          <option value="7">7:00</option>
+          <option value="8">8:00</option>
+          <option value="9">9:00</option>
+          <option value="10">10:00</option>
+          <option value="11">11:00</option>
+          <option value="12">12:00</option>
+          <option value="13">13:00</option>
+          <option value="14">14:00</option>
+          <option value="15">15:00</option>
+          <option value="16">16:00</option>
+          <option value="17">17:00</option>
+          <option value="18">18:00</option>
+          <option value="19">19:00</option>
+          <option value="20">20:00</option>
+          <option value="21">21:00</option>
+          <option value="22">22:00</option>
+          <option value="23">23:00</option>
+          <option value="24">24:00 (midnight)</option>
+        </select>
+      </div>
+      <div class="field"><label class="lbl" id="l-lunchTime" style="font-size:.8rem">Lunch time</label>
+        <select class="fs" id="i-lunchTime">
+<option value="">—</option>
+          <option value="0">0:00</option>
+          <option value="1">1:00</option>
+          <option value="2">2:00</option>
+          <option value="3">3:00</option>
+          <option value="4">4:00</option>
+          <option value="5">5:00</option>
+          <option value="6">6:00</option>
+          <option value="7">7:00</option>
+          <option value="8">8:00</option>
+          <option value="9">9:00</option>
+          <option value="10">10:00</option>
+          <option value="11">11:00</option>
+          <option value="12">12:00</option>
+          <option value="13">13:00</option>
+          <option value="14">14:00</option>
+          <option value="15">15:00</option>
+          <option value="16">16:00</option>
+          <option value="17">17:00</option>
+          <option value="18">18:00</option>
+          <option value="19">19:00</option>
+          <option value="20">20:00</option>
+          <option value="21">21:00</option>
+          <option value="22">22:00</option>
+          <option value="23">23:00</option>
+          <option value="24">24:00 (midnight)</option>
+        </select>
+      </div>
+      <div class="field"><label class="lbl" id="l-dinnerTime" style="font-size:.8rem">Dinner time</label>
+        <select class="fs" id="i-dinnerTime">
+<option value="">—</option>
+          <option value="0">0:00</option>
+          <option value="1">1:00</option>
+          <option value="2">2:00</option>
+          <option value="3">3:00</option>
+          <option value="4">4:00</option>
+          <option value="5">5:00</option>
+          <option value="6">6:00</option>
+          <option value="7">7:00</option>
+          <option value="8">8:00</option>
+          <option value="9">9:00</option>
+          <option value="10">10:00</option>
+          <option value="11">11:00</option>
+          <option value="12">12:00</option>
+          <option value="13">13:00</option>
+          <option value="14">14:00</option>
+          <option value="15">15:00</option>
+          <option value="16">16:00</option>
+          <option value="17">17:00</option>
+          <option value="18">18:00</option>
+          <option value="19">19:00</option>
+          <option value="20">20:00</option>
+          <option value="21">21:00</option>
+          <option value="22">22:00</option>
+          <option value="23">23:00</option>
+          <option value="24">24:00 (midnight)</option>
+        </select>
+      </div>
+      <div class="field"><label class="lbl" id="l-exercise">Hours/week on hiking &amp; physical exercise</label><input class="fi" id="i-exercise" type="number" min="0" max="60"></div>
+      <div class="field" id="cycleWrap" style="display:none">
+        <label class="lbl" id="l-cycleDay"></label>
+        <select class="fs" id="i-cycleDay">
+          <option value="" id="cycle-ph">Select…</option>
+          <optgroup label="Days since cycle started" id="cycle-grp1">
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+            <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+            <option value="10">10</option><option value="11">11</option><option value="12">12</option>
+            <option value="13">13</option><option value="14">14</option><option value="15">15</option>
+            <option value="16">16</option><option value="17">17</option><option value="18">18</option>
+            <option value="19">19</option><option value="20">20</option><option value="21">21</option>
+            <option value="22">22</option><option value="23">23</option><option value="24">24</option>
+            <option value="25">25</option><option value="26">26</option><option value="27">27</option>
+            <option value="28">28</option><option value="29">29</option><option value="30">30</option>
+          </optgroup>
+          <optgroup label="Other" id="cycle-grp2">
+            <option value="100" id="cycle-pregnant">Pregnant</option>
+            <option value="200" id="cycle-menopause">Menopausal</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="field"><label class="lbl" id="l-testDate">Date of Testing</label><input class="fi" id="i-testDate" type="date"></div>
+    </div>
+    <!-- SLEEP -->
+    <div style="margin-top:.85rem;padding:1rem;border:1px solid var(--line);border-radius:12px;background:rgba(42,102,68,.04)">
+      <div class="lbl" id="l-sleep" style="margin-bottom:.7rem">Sleep Pattern</div>
+      <div class="fg">
+        <div class="field"><label class="lbl" id="l-wakeP" style="font-size:.68rem;opacity:.75">Wake time — preferred</label>
+          <select class="fs" id="i-wakeP"><option value="">—</option>
+          <option value="0">0:00</option>
+          <option value="1">1:00</option>
+          <option value="2">2:00</option>
+          <option value="3">3:00</option>
+          <option value="4">4:00</option>
+          <option value="5">5:00</option>
+          <option value="6">6:00</option>
+          <option value="7">7:00</option>
+          <option value="8">8:00</option>
+          <option value="9">9:00</option>
+          <option value="10">10:00</option>
+          <option value="11">11:00</option>
+          <option value="12">12:00</option>
+          <option value="13">13:00</option>
+          <option value="14">14:00</option>
+          <option value="15">15:00</option>
+          <option value="16">16:00</option>
+          <option value="17">17:00</option>
+          <option value="18">18:00</option>
+          <option value="19">19:00</option>
+          <option value="20">20:00</option>
+          <option value="21">21:00</option>
+          <option value="22">22:00</option>
+          <option value="23">23:00</option>
+          <option value="24">24:00 (midnight)</option></select></div>
+        <div class="field"><label class="lbl" id="l-wakeA" style="font-size:.68rem;opacity:.75">Wake time — actual</label>
+          <select class="fs" id="i-wakeA"><option value="">—</option>
+          <option value="0">0:00</option>
+          <option value="1">1:00</option>
+          <option value="2">2:00</option>
+          <option value="3">3:00</option>
+          <option value="4">4:00</option>
+          <option value="5">5:00</option>
+          <option value="6">6:00</option>
+          <option value="7">7:00</option>
+          <option value="8">8:00</option>
+          <option value="9">9:00</option>
+          <option value="10">10:00</option>
+          <option value="11">11:00</option>
+          <option value="12">12:00</option>
+          <option value="13">13:00</option>
+          <option value="14">14:00</option>
+          <option value="15">15:00</option>
+          <option value="16">16:00</option>
+          <option value="17">17:00</option>
+          <option value="18">18:00</option>
+          <option value="19">19:00</option>
+          <option value="20">20:00</option>
+          <option value="21">21:00</option>
+          <option value="22">22:00</option>
+          <option value="23">23:00</option>
+          <option value="24">24:00 (midnight)</option></select></div>
+        <div class="field"><label class="lbl" id="l-bedP" style="font-size:.68rem;opacity:.75">Bed time — preferred</label>
+          <select class="fs" id="i-bedP"><option value="">—</option>
+          <option value="0">0:00</option>
+          <option value="1">1:00</option>
+          <option value="2">2:00</option>
+          <option value="3">3:00</option>
+          <option value="4">4:00</option>
+          <option value="5">5:00</option>
+          <option value="6">6:00</option>
+          <option value="7">7:00</option>
+          <option value="8">8:00</option>
+          <option value="9">9:00</option>
+          <option value="10">10:00</option>
+          <option value="11">11:00</option>
+          <option value="12">12:00</option>
+          <option value="13">13:00</option>
+          <option value="14">14:00</option>
+          <option value="15">15:00</option>
+          <option value="16">16:00</option>
+          <option value="17">17:00</option>
+          <option value="18">18:00</option>
+          <option value="19">19:00</option>
+          <option value="20">20:00</option>
+          <option value="21">21:00</option>
+          <option value="22">22:00</option>
+          <option value="23">23:00</option>
+          <option value="24">24:00 (midnight)</option></select></div>
+        <div class="field"><label class="lbl" id="l-bedA" style="font-size:.68rem;opacity:.75">Bed time — actual</label>
+          <select class="fs" id="i-bedA"><option value="">—</option>
+          <option value="0">0:00</option>
+          <option value="1">1:00</option>
+          <option value="2">2:00</option>
+          <option value="3">3:00</option>
+          <option value="4">4:00</option>
+          <option value="5">5:00</option>
+          <option value="6">6:00</option>
+          <option value="7">7:00</option>
+          <option value="8">8:00</option>
+          <option value="9">9:00</option>
+          <option value="10">10:00</option>
+          <option value="11">11:00</option>
+          <option value="12">12:00</option>
+          <option value="13">13:00</option>
+          <option value="14">14:00</option>
+          <option value="15">15:00</option>
+          <option value="16">16:00</option>
+          <option value="17">17:00</option>
+          <option value="18">18:00</option>
+          <option value="19">19:00</option>
+          <option value="20">20:00</option>
+          <option value="21">21:00</option>
+          <option value="22">22:00</option>
+          <option value="23">23:00</option>
+          <option value="24">24:00 (midnight)</option></select></div>
+        <div class="field"><label class="lbl" id="l-fallAsleep" style="font-size:.68rem;opacity:.75">Time to fall asleep</label>
+          <select class="fs" id="i-fallAsleep"><option value="">—</option>
+          <option value="0">0 min</option>
+          <option value="5">5 min</option>
+          <option value="10">10 min</option>
+          <option value="15">15 min</option>
+          <option value="20">20 min</option>
+          <option value="25">25 min</option>
+          <option value="30">30 min</option>
+          <option value="40">40 min</option>
+          <option value="50">50 min</option>
+          <option value="60">1 h</option>
+          <option value="75">1 h 15 min</option>
+          <option value="90">1 h 30 min</option>
+          <option value="120">2 h</option></select></div>
+        <div class="field"><label class="lbl" id="l-hoursP" style="font-size:.68rem;opacity:.75">Sleep hours — preferred</label>
+          <select class="fs" id="i-hoursP"><option value="">—</option>
+          <option value="0.0">0 h</option>
+          <option value="0.5">0.5 h</option>
+          <option value="1.0">1 h</option>
+          <option value="1.5">1.5 h</option>
+          <option value="2.0">2 h</option>
+          <option value="2.5">2.5 h</option>
+          <option value="3.0">3 h</option>
+          <option value="3.5">3.5 h</option>
+          <option value="4.0">4 h</option>
+          <option value="4.5">4.5 h</option>
+          <option value="5.0">5 h</option>
+          <option value="5.5">5.5 h</option>
+          <option value="6.0">6 h</option>
+          <option value="6.5">6.5 h</option>
+          <option value="7.0">7 h</option>
+          <option value="7.5">7.5 h</option>
+          <option value="8.0">8 h</option>
+          <option value="8.5">8.5 h</option>
+          <option value="9.0">9 h</option>
+          <option value="9.5">9.5 h</option>
+          <option value="10.0">10 h</option>
+          <option value="10.5">10.5 h</option>
+          <option value="11.0">11 h</option>
+          <option value="11.5">11.5 h</option>
+          <option value="12.0">12 h</option></select></div>
+        <div class="field"><label class="lbl" id="l-hoursA" style="font-size:.68rem;opacity:.75">Sleep hours — actual</label>
+          <select class="fs" id="i-hoursA"><option value="">—</option>
+          <option value="0.0">0 h</option>
+          <option value="0.5">0.5 h</option>
+          <option value="1.0">1 h</option>
+          <option value="1.5">1.5 h</option>
+          <option value="2.0">2 h</option>
+          <option value="2.5">2.5 h</option>
+          <option value="3.0">3 h</option>
+          <option value="3.5">3.5 h</option>
+          <option value="4.0">4 h</option>
+          <option value="4.5">4.5 h</option>
+          <option value="5.0">5 h</option>
+          <option value="5.5">5.5 h</option>
+          <option value="6.0">6 h</option>
+          <option value="6.5">6.5 h</option>
+          <option value="7.0">7 h</option>
+          <option value="7.5">7.5 h</option>
+          <option value="8.0">8 h</option>
+          <option value="8.5">8.5 h</option>
+          <option value="9.0">9 h</option>
+          <option value="9.5">9.5 h</option>
+          <option value="10.0">10 h</option>
+          <option value="10.5">10.5 h</option>
+          <option value="11.0">11 h</option>
+          <option value="11.5">11.5 h</option>
+          <option value="12.0">12 h</option></select></div>
+      </div>
+    </div>
+    <div class="fg" style="margin-top:.85rem">
+      <div class="field full" id="consciousnessWrap">
+        <label class="lbl" id="l-consciousness"></label>
+        <div class="rg">
+          <div class="ro" id="consciousness-n" onclick="pickYN('consciousness','n')"><span id="consciousness-n-lbl">No</span></div>
+          <div class="ro" id="consciousness-y" onclick="pickYN('consciousness','y')"><span id="consciousness-y-lbl">Yes</span></div>
+        </div>
+        <div class="smoke-detail" id="consciousness-detail" style="display:none">
+          <label id="l-consciousnessDetails">When and what happened</label>
+          <input class="fi" id="i-consciousnessDetails" type="text" oninput="autosave()">
+        </div>
+        <input type="hidden" id="i-consciousness">
+      </div>
+      <div class="field full" id="psychEpWrap">
+        <label class="lbl" id="l-psychEp"></label>
+        <div class="rg">
+          <div class="ro" id="psychEp-n" onclick="pickYN('psychEp','n')"><span id="psychEp-n-lbl">No</span></div>
+          <div class="ro" id="psychEp-y" onclick="pickYN('psychEp','y')"><span id="psychEp-y-lbl">Yes</span></div>
+        </div>
+        <div class="smoke-detail" id="psychEp-detail" style="display:none">
+          <label id="l-psychEpDetails">Why and when</label>
+          <input class="fi" id="i-psychEpDetails" type="text" oninput="autosave()">
+        </div>
+        <input type="hidden" id="i-psychEp">
+      </div>
+    </div>
+  </div>
+
+  <!-- S4: FAMILY MEDICAL HISTORY -->
+  <div class="fsec">
+    <div class="sec-head" id="s4h">Family Medical History</div>
+    <p style="font-size:.83rem;color:var(--muted);margin-bottom:.9rem;line-height:1.6;font-weight:700" id="s4sub">Major illnesses and psychiatric disorders in close family members:</p>
+    <div class="fg">
+      <div class="field" id="famFatherWrap">
+        <label class="lbl" id="l-famFather"></label>
+        <div class="rg">
+          <div class="ro" id="famFather-n" onclick="pickYN('famFather','n')"><span id="famFather-n-lbl">No</span></div>
+          <div class="ro" id="famFather-y" onclick="pickYN('famFather','y')"><span id="famFather-y-lbl">Yes</span></div>
+        </div>
+        <div class="smoke-detail" id="famFather-detail" style="display:none">
+          <label id="l-famFatherDetails">What illness / details</label>
+          <input class="fi" id="i-famFatherDetails" type="text" oninput="autosave()">
+        </div>
+        <input type="hidden" id="i-famFather">
+      </div>
+      <div class="field" id="famMotherWrap">
+        <label class="lbl" id="l-famMother"></label>
+        <div class="rg">
+          <div class="ro" id="famMother-n" onclick="pickYN('famMother','n')"><span id="famMother-n-lbl">No</span></div>
+          <div class="ro" id="famMother-y" onclick="pickYN('famMother','y')"><span id="famMother-y-lbl">Yes</span></div>
+        </div>
+        <div class="smoke-detail" id="famMother-detail" style="display:none">
+          <label id="l-famMotherDetails">What illness / details</label>
+          <input class="fi" id="i-famMotherDetails" type="text" oninput="autosave()">
+        </div>
+        <input type="hidden" id="i-famMother">
+      </div>
+      <div class="field" id="famGrandWrap">
+        <label class="lbl" id="l-famGrand"></label>
+        <div class="rg">
+          <div class="ro" id="famGrand-n" onclick="pickYN('famGrand','n')"><span id="famGrand-n-lbl">No</span></div>
+          <div class="ro" id="famGrand-y" onclick="pickYN('famGrand','y')"><span id="famGrand-y-lbl">Yes</span></div>
+        </div>
+        <div class="smoke-detail" id="famGrand-detail" style="display:none">
+          <label id="l-famGrandDetails">What illness / details</label>
+          <input class="fi" id="i-famGrandDetails" type="text" oninput="autosave()">
+        </div>
+        <input type="hidden" id="i-famGrand">
+      </div>
+      <div class="field" id="famSibWrap">
+        <label class="lbl" id="l-famSib"></label>
+        <div class="rg">
+          <div class="ro" id="famSib-n" onclick="pickYN('famSib','n')"><span id="famSib-n-lbl">No</span></div>
+          <div class="ro" id="famSib-y" onclick="pickYN('famSib','y')"><span id="famSib-y-lbl">Yes</span></div>
+        </div>
+        <div class="smoke-detail" id="famSib-detail" style="display:none">
+          <label id="l-famSibDetails">What illness / details</label>
+          <input class="fi" id="i-famSibDetails" type="text" oninput="autosave()">
+        </div>
+        <input type="hidden" id="i-famSib">
+      </div>
+      <div class="field full" id="famChildWrap">
+        <label class="lbl" id="l-famChild"></label>
+        <div class="rg">
+          <div class="ro" id="famChild-n" onclick="pickYN('famChild','n')"><span id="famChild-n-lbl">No</span></div>
+          <div class="ro" id="famChild-y" onclick="pickYN('famChild','y')"><span id="famChild-y-lbl">Yes</span></div>
+        </div>
+        <div class="smoke-detail" id="famChild-detail" style="display:none">
+          <label id="l-famChildDetails">What illness / details</label>
+          <input class="fi" id="i-famChildDetails" type="text" oninput="autosave()">
+        </div>
+        <input type="hidden" id="i-famChild">
+      </div>
+    </div>
+  </div>
+
+  <!-- S5: WORK -->
+  <div class="fsec">
+    <div class="sec-head" id="s5h">Functional Activities</div>
+    <div class="fg">
+      <div class="field"><label class="lbl" id="l-workPos">Professional Orientation</label>
+        <select class="fs" id="i-workPos">
+          <option value="">Select…</option>
+          <option value="1">Art &amp; Design (decoration, drawing, graphic)</option>
+          <option value="2">Nature &amp; Animals (biologist, farmer, geologist)</option>
+          <option value="3">Homemaker / Housewife</option>
+          <option value="4">Mechanical / Technical (driver, pilot, technician, hairdresser)</option>
+          <option value="5">Physical contact with people (doctor, nurse, physiotherapist)</option>
+          <option value="6">Physical labor (laborer, sportsman, fireman, cleaner)</option>
+          <option value="7">Analytical / Symbols (scientist, programmer, engineer, banker)</option>
+          <option value="8">Analytical + Social (lawyer, psychologist, teacher, manager)</option>
+          <option value="9">Social, no symbols (waitress, teller, coach, DJ)</option>
+          <option value="10">Student / Too young to decide</option>
+        </select>
+      </div>
+      <div class="field"><label class="lbl" id="l-workStart">Started this work (when)</label><input class="fi" id="i-workStart" type="text" placeholder="e.g. 2019"></div>
+      <div class="field full"><label class="lbl" id="l-workTasks">Tasks and responsibilities</label><textarea class="fi" id="i-workTasks" rows="2"></textarea></div>
+      <div class="field"><label class="lbl" id="l-workPrev">Previous job(s) — main type</label>
+        <select class="fs" id="i-workPrev">
+          <option value="">Select…</option>
+          <option value="1">Art &amp; Design</option>
+          <option value="2">Nature &amp; Animals</option>
+          <option value="3">Homemaker / Housewife</option>
+          <option value="4">Mechanical / Technical</option>
+          <option value="5">Physical contact with people (doctor, nurse)</option>
+          <option value="6">Physical labor</option>
+          <option value="7">Analytical / Symbols (scientist, programmer)</option>
+          <option value="8">Analytical + Social (lawyer, teacher, manager)</option>
+          <option value="9">Social, no symbols (waitress, coach, DJ)</option>
+          <option value="10">Student / Too young to decide</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- S6: PSYCHOLOGICAL CONCERNS CHECKLIST -->
+  <div class="fsec">
+    <div class="sec-head" id="s6h">Psychological Concerns</div>
+    <div class="concern-note" id="concernNote">Please check all concerns that apply. Then identify your <strong>Number 1 problem</strong> below.</div>
+    <div class="concern-cols" id="concernGrid">
+      <!-- built by JS -->
+    </div>
+    <div class="fg" style="margin-top:1rem">
+      <div class="field full"><label class="lbl" id="l-n1">My Number 1 problem is:</label><input class="fi" id="i-n1" type="text" placeholder="e.g. General anxiety"></div>
+    </div>
+  </div>
+
+  <div class="submit-wrap">
+    <button class="submit-btn" onclick="saveAndProceed()">
+      <span id="submitTxt">Save &amp; Continue to Assessments</span>
+      <span>→</span>
+    </button>
+    <p class="submit-note" id="submitNote">Filled once — linked to both STQ-77 and SEP-STQ.</p>
+  </div>
+</div>
+</div>
+
+<!-- ── PART 1 COMPLETE SCREEN ── -->
+<div class="part-done" id="partDone">
+  <div class="part-done-inner">
+    <div class="pd-check">✓</div>
+    <div class="pd-badge" id="pdBadge">Part 1 of 3 — Complete</div>
+    <h1 class="pd-title" id="pdTitle">Thank <em>You</em></h1>
+    <p class="pd-body" id="pdBody">Your information has been saved. You're ready for Part 2.</p>
+    <div class="pd-id" id="pdId"></div>
+    <button class="pd-btn" id="pdBtn" onclick="window.location.href='stq77-form.html'">
+      <span id="pdBtnTxt">Continue to Part 2 (STQ-77)</span> <span>→</span>
+    </button>
+    <p class="pd-note" id="pdNote">77 questions · approx. 10–15 min</p>
+  </div>
+</div>
+
+<!-- DONE -->
+
+<script src="fet-common.js"></script>
+<script>
+// Settings (GOOGLE_SCRIPT_URL, DEV_MODE, PARTICIPANT_KEY) and shared helpers (device ID, server calls, theme) are in fet-common.js
+
+// ─── PARTICIPANT ID GENERATOR ───
+function generateParticipantID(){
+  const date = new Date().toISOString().slice(0,10).replace(/-/g,'');
+  const random = Math.random().toString(36).substring(2,6).toUpperCase();
+  return 'FET-' + date + '-' + random;
+}
+
+
+// ─── CONCERNS CHECKLIST (matches PDF exactly) ───
+const CONCERNS = {
+  en: {
+    Emotional:   ['Anger','Mood alterations','Stress','Depression, low interest','Self-esteem issues','General anxiety','Nightmares','Fear of driving/as a passenger','Other specific fears','Grief','I am not comfortable answering this'],
+    Cognitive:   ['Concentration problems','Memory problems','Academic problems','Decision making problems','Self-organization problems','Obsessive thoughts','Suicidal thoughts','Other disturbing thoughts','Confusions','Other:','I am not comfortable answering this'],
+    Social:      ['Marital tension','Problems at work','Problems at school','Fear of being in public/social setting','Difficulties communicating with people','Social withdrawal','Irritability','Conflict with parents','Conflict with children','Concern about children','I am not comfortable answering this'],
+    Physical:    ['Pain','Sleep problems','Dizziness','Headaches','Fatigue','Sexual difficulties','Eating disorder','Substance abuse','Mobility problems','Physical or sex abuse','I am not comfortable answering this']
+  },
+  fa: {
+    Emotional:   ['خشم','تغییرات خلق','استرس','افسردگی، بی‌علاقگی','مشکلات عزت نفس','اضطراب عمومی','کابوس','ترس از رانندگی','ترس‌های خاص','داغداری','ترجیح میدم جواب ندم'],
+    Cognitive:   ['مشکلات تمرکز','مشکلات حافظه','مشکلات تحصیلی','مشکلات تصمیم‌گیری','مشکلات خودسازماندهی','افکار وسواسی','افکار خودکشی','افکار آزاردهنده دیگر','گیجی','سایر:','ترجیح میدم جواب ندم'],
+    Social:      ['تنش زناشویی','مشکلات کاری','مشکلات تحصیلی','ترس از فضای عمومی','مشکل در ارتباط با مردم','انزوای اجتماعی','تحریک‌پذیری','تعارض با والدین','تعارض با فرزندان','نگرانی از فرزندان','ترجیح میدم جواب ندم'],
+    Physical:    ['درد','مشکلات خواب','سرگیجه','سردرد','خستگی','مشکلات جنسی','اختلال خوردن','سوء مصرف مواد','مشکلات حرکتی','سوء استفاده جسمی یا جنسی','ترجیح میدم جواب ندم']
+  },
+  ar: {
+    Emotional:   ['الغضب','تقلبات المزاج','التوتر','الاكتئاب، قلة الاهتمام','مشاكل احترام الذات','القلق العام','الكوابيس','الخوف من القيادة','مخاوف محددة أخرى','الحزن','أفضل عدم الإجابة'],
+    Cognitive:   ['مشاكل التركيز','مشاكل الذاكرة','مشاكل أكاديمية','مشاكل اتخاذ القرار','مشاكل التنظيم الذاتي','أفكار وسواسية','أفكار انتحارية','أفكار مزعجة أخرى','تشوش','أخرى:','أفضل عدم الإجابة'],
+    Social:      ['التوتر الزوجي','مشاكل في العمل','مشاكل في المدرسة','الخوف من الأماكن العامة','صعوبة التواصل مع الناس','الانسحاب الاجتماعي','التهيج','صراع مع الوالدين','صراع مع الأبناء','قلق بشأن الأبناء','أفضل عدم الإجابة'],
+    Physical:    ['الألم','مشاكل النوم','الدوار','الصداع','الإرهاق','صعوبات جنسية','اضطراب الأكل','إساءة استخدام المواد','مشاكل الحركة','إساءة جسدية أو جنسية','أفضل عدم الإجابة']
+  },
+  ru: {
+    Emotional:   ['Гнев','Перепады настроения','Стресс','Депрессия, потеря интереса','Проблемы с самооценкой','Общая тревожность','Кошмары','Страх вождения / езды','Другие специфические страхи','Горе','Предпочитаю не отвечать'],
+    Cognitive:   ['Проблемы с концентрацией','Проблемы с памятью','Академические проблемы','Проблемы с принятием решений','Проблемы с самоорганизацией','Навязчивые мысли','Суицидальные мысли','Другие тревожные мысли','Спутанность сознания','Другое:','Предпочитаю не отвечать'],
+    Social:      ['Супружеское напряжение','Проблемы на работе','Проблемы в школе','Страх публичных мест','Трудности общения','Социальная изоляция','Раздражительность','Конфликт с родителями','Конфликт с детьми','Беспокойство о детях','Предпочитаю не отвечать'],
+    Physical:    ['Боль','Проблемы со сном','Головокружение','Головные боли','Усталость','Сексуальные трудности','Расстройство питания','Злоупотребление веществами','Проблемы с подвижностью','Физическое или сексуальное насилие','Предпочитаю не отвечать']
+  }
+};
+
+
+// ─── TRANSLATIONS ───
+const T = {
+  en: {
+    dir:'ltr', badge:'Part 1 of 3', title:'Tell us <em>about yourself</em>',
+    sub:'Your background integrates with your temperament profile. Fill once — applies to both assessments.',
+    backLink:'← FET Home',
+    s1:'Personal', s2:'Family Background', s3:'Health Information',
+    s4:'Family Medical History', s4sub:'Major illnesses and psychiatric disorders in close family members:',
+    s5:'Functional Activities', s6:'Psychological Concerns',
+    concernNote:'Please check all that apply. Then identify your <strong>Number 1 problem</strong> below.',
+    submitTxt:'Save & Continue to Assessments',
+    submitNote:'Filled once — linked to both STQ-77 and SEP-STQ.',
+    doneTitle:'Ready to<br><em>Begin</em>',
+    doneBody:'Participant information saved. Take either assessment — your background will be included automatically.',
+    doneSTQ:'Take the STQ-77 →', doneSEP:'Take the SEP-STQ →',
+    doneReset:'Clear all saved data and start over',
+    savedMeta:'Saved participant info', genderM:'M', genderF:'F', genderO:'Other', concernCats:{"Emotional": "Emotional", "Cognitive": "Cognitive", "Social": "Social", "Physical": "Physical"}, handR:'R', handL:'L',
+    sl1:'Printed name of participant', sl2:'Date (DD/MM/YYYY)', sl3:'Signature',
+    useSaved:'Use saved info →', startFresh:'— or start fresh —',
+    sleepLabel:'Sleep Pattern',
+    wakeP:'Wake time preferred', wakeA:'Wake time actual',
+    bedP:'Bed time preferred', bedA:'Bed time actual',
+    fallAsleep:'Time to fall asleep', hoursP:'Hours preferred', hoursA:'Hours actual',
+  },
+  fa: {
+    dir:'rtl', badge:'بخش ۱ از ۳', title:'درباره <em>خودتان</em> بگویید',
+    sub:'پس‌زمینه شما با پروفایل تمپرامنتتان ادغام می‌شود. یک بار پر کنید — برای هر دو ارزیابی معتبر است.',
+    backLink:'← خانه FET',
+    s1:'اطلاعات شخصی', s2:'پس‌زمینه خانوادگی', s3:'اطلاعات سلامتی',
+    s4:'سابقه پزشکی خانوادگی', s4sub:'بیماری‌های اصلی و اختلالات روانپزشکی در اعضای نزدیک خانواده:',
+    s5:'فعالیت‌های عملکردی', s6:'نگرانی‌های روان‌شناختی',
+    concernNote:'لطفاً همه مواردی را که صدق می‌کند علامت بزنید. سپس <strong>مشکل شماره ۱</strong> خود را مشخص کنید.',
+    submitTxt:'ذخیره و ادامه به ارزیابی‌ها',
+    submitNote:'یک بار پر می‌شود و به هر دو پرسشنامه مرتبط می‌شود.',
+    doneTitle:'آماده <em>شروع</em>',
+    doneBody:'اطلاعات شرکت‌کننده ذخیره شد. هر یک از ارزیابی‌ها را انتخاب کنید — پس‌زمینه شما به‌طور خودکار لحاظ می‌شود.',
+    doneSTQ:'← شروع STQ-77', doneSEP:'← شروع SEP-STQ',
+    doneReset:'پاک کردن همه داده‌ها و شروع مجدد',
+    savedMeta:'اطلاعات ذخیره‌شده', genderM:'مرد', genderF:'زن', genderO:'سایر', concernCats:{"Emotional": "هیجانی", "Cognitive": "شناختی", "Social": "اجتماعی", "Physical": "جسمی"}, handR:'راست', handL:'چپ',
+    sl1:'نام کامل شرکت‌کننده', sl2:'تاریخ (DD/MM/YYYY)', sl3:'امضا',
+    useSaved:'استفاده از اطلاعات ذخیره‌شده →', startFresh:'— یا از ابتدا شروع کنید —',
+    sleepLabel:'الگوی خواب',
+    wakeP:'ساعت ترجیحی بیداری', wakeA:'ساعت واقعی بیداری',
+    bedP:'ساعت ترجیحی خواب', bedA:'ساعت واقعی خواب',
+    fallAsleep:'زمان به خواب رفتن', hoursP:'ساعت ترجیحی خواب', hoursA:'ساعت واقعی خواب',
+  },
+  ar: {
+    dir:'rtl', badge:'الجزء ١ من ٣', title:'أخبرنا <em>عن نفسك</em>',
+    sub:'تُدمج خلفيتك مع ملف مزاجك. أكمله مرة واحدة — يُطبَّق على كلا التقييمين.',
+    backLink:'← الصفحة الرئيسية',
+    s1:'المعلومات الشخصية', s2:'الخلفية العائلية', s3:'المعلومات الصحية',
+    s4:'التاريخ الطبي العائلي', s4sub:'الأمراض الرئيسية والاضطرابات النفسية في أفراد الأسرة المقربين:',
+    s5:'الأنشطة الوظيفية', s6:'المخاوف النفسية',
+    concernNote:'يرجى تحديد كل ما ينطبق عليك، ثم حدد <strong>مشكلتك الأولى</strong> أدناه.',
+    submitTxt:'حفظ والمتابعة إلى التقييمات',
+    submitNote:'يُملأ مرة واحدة ويُربط بكلا الاستبيانين.',
+    doneTitle:'جاهز <em>للبدء</em>',
+    doneBody:'تم حفظ معلومات المشارك. اختر أي تقييم — ستُدرج خلفيتك تلقائيًا.',
+    doneSTQ:'← إجراء STQ-77', doneSEP:'← إجراء SEP-STQ',
+    doneReset:'مسح جميع البيانات المحفوظة والبدء من جديد',
+    savedMeta:'معلومات المشارك المحفوظة', genderM:'ذكر', genderF:'أنثى', genderO:'آخر', concernCats:{"Emotional": "العاطفي", "Cognitive": "المعرفي", "Social": "الاجتماعي", "Physical": "الجسدي"}, handR:'اليمنى', handL:'اليسرى',
+    sl1:'الاسم المطبوع للمشارك', sl2:'التاريخ (DD/MM/YYYY)', sl3:'التوقيع',
+    useSaved:'استخدام المعلومات المحفوظة →', startFresh:'— أو ابدأ من جديد —',
+    sleepLabel:'نمط النوم',
+    wakeP:'وقت الاستيقاظ المفضل', wakeA:'وقت الاستيقاظ الفعلي',
+    bedP:'وقت النوم المفضل', bedA:'وقت النوم الفعلي',
+    fallAsleep:'الوقت حتى النوم', hoursP:'ساعات النوم المفضلة', hoursA:'ساعات النوم الفعلية',
+  }
+,
+  ru: {
+    dir:'ltr', badge:'Часть 1 из 3', title:'Расскажите <em>о себе</em>',
+    sub:'Ваш анамнез интегрируется с вашим темпераментным профилем. Заполните один раз — применяется к обоим оценкам.',
+    backLink:'← На главную FET',
+    s1:'Личная информация', s2:'Семейный анамнез', s3:'Сведения о здоровье',
+    s4:'Семейная медицинская история', s4sub:'Основные заболевания и психиатрические расстройства у ближайших родственников:',
+    s5:'Функциональная активность', s6:'Психологические проблемы',
+    concernNote:'Отметьте всё, что относится к вам. Затем укажите <strong>проблему № 1</strong> ниже.',
+    submitTxt:'Сохранить и перейти к оценкам',
+    submitNote:'Заполняется один раз и применяется к обеим анкетам.',
+    doneTitle:'Готово к <em>началу</em>',
+    doneBody:'Информация об участнике сохранена. Пройдите любую оценку — ваш анамнез будет включён автоматически.',
+    doneSTQ:'Пройти STQ-77 →', doneSEP:'Пройти SEP-STQ →',
+    doneReset:'Очистить все сохранённые данные и начать сначала',
+    savedMeta:'Сохранённая информация', genderM:'М', genderF:'Ж', genderO:'Другое', concernCats:{"Emotional": "Эмоциональный", "Cognitive": "Когнитивный", "Social": "Социальный", "Physical": "Физический"}, handR:'Правая', handL:'Левая',
+    sl1:'Печатное имя участника', sl2:'Дата (ДД/ММ/ГГГГ)', sl3:'Подпись',
+    useSaved:'Использовать сохранённые данные →', startFresh:'— или начать заново —',
+    sleepLabel:'Режим сна',
+    wakeP:'Желаемое время пробуждения', wakeA:'Фактическое время пробуждения',
+    bedP:'Желаемое время отхода ко сну', bedA:'Фактическое время отхода ко сну',
+    fallAsleep:'Время засыпания', hoursP:'Желаемое количество часов сна', hoursA:'Фактическое количество часов сна',
+  }
+};
+
+// ─── ALL TEXT FIELD IDs ───
+const FIDS = [
+  'id','nickname','dob','age','pob','nat','langs','immigrated','immigYear','immigFrom','immigTo','immigAge','birthNat',
+  'fatherAge','motherAge','birthNum','sibTotal','fatherProf','motherProf','relParents','relParYou','relParSib','relSibYou',
+  'marital','maritalHow','partnerAge','partnerOcc','pets','numPets','living','edu','eduYears','grade1','grade2','grade3','hobbyPre','hobbyNow',
+  'weight','height','blood','traumas','ses','alcohol','alcoholAmount','smoking','drugs','drugName','drugAmount','drugWhen',
+  'diet','meals','breakfastTime','lunchTime','dinnerTime','exercise','testDate','cycleDay',
+  'wakeP','wakeA','bedP','bedA','fallAsleep','hoursP','hoursA',
+  'consciousness','consciousnessDetails','psychEp','psychEpDetails',
+  'famFather','famFatherDetails','famMother','famMotherDetails','famGrand','famGrandDetails','famSib','famSibDetails','famChild','famChildDetails',
+  'workPos','workStart','workTasks','workPrev',
+  'n1'
+];
+
+let lang = 'en';
+const radioState = { gender: '', hand: '' };
+const checkedConcerns = new Set();
+
+function getSaved(){ try{ const r=localStorage.getItem(PARTICIPANT_KEY); return r?JSON.parse(r):null; }catch(e){return null;} }
+
+// ─── NICKNAME · DEVICE ID · RESUME · SERVER PROGRESS ───
+const NICK_T = {
+  en:{ hint:'Exactly 10 letters or numbers, no character 3 times in a row. Not your real name. You will use it with your date of birth to continue later.',
+       len:n=>`${n}/10 characters`, chars:'Only letters (A–Z) and numbers (0–9).', triple:'No character 3 times in a row.',
+       checking:'Checking…', free:'✓ Available', claimed:'✓ Saved — remember this nickname and your date of birth.',
+       taken:'This nickname (or a very similar one) is already taken.', use:s=>`Use ${s}`, needDob:'✓ Available — now enter your date of birth to save it.',
+       net:'Could not check right now. Please try again.', locked:'This nickname is already registered with different details.',
+       mustNick:'Please choose an available 10-character nickname and enter your date of birth before continuing.',
+       rToggle:'Already started? Continue where you left off →', rHint:'Enter your nickname and date of birth to continue on this device.',
+       rNick:'Nickname', rDob:'Date of Birth', rGo:'Continue', rWait:'Looking for your session…',
+       rNotFound:'No session found with this nickname and date of birth.', rTooMany:'Too many attempts. Please try again in an hour.',
+       rFill:'Please enter your 10-character nickname and date of birth.' },
+  fa:{ hint:'دقیقاً ۱۰ حرف یا عدد، بدون تکرار یک کاراکتر ۳ بار پشت سر هم. اسم واقعی‌تان نباشد. بعداً برای ادامه، همراه تاریخ تولدتان از آن استفاده می‌کنید.',
+       len:n=>`${n}/۱۰ کاراکتر`, chars:'فقط حروف انگلیسی (A–Z) و اعداد (0–9).', triple:'یک کاراکتر نباید ۳ بار پشت سر هم بیاید.',
+       checking:'در حال بررسی…', free:'✓ آزاد است', claimed:'✓ ذخیره شد — این نام مستعار و تاریخ تولدتان را به خاطر بسپارید.',
+       taken:'این نام مستعار (یا نامی خیلی شبیه به آن) قبلاً گرفته شده است.', use:s=>`استفاده از ${s}`, needDob:'✓ آزاد است — حالا تاریخ تولدتان را وارد کنید تا ذخیره شود.',
+       net:'الان امکان بررسی نیست. لطفاً دوباره تلاش کنید.', locked:'این نام مستعار با اطلاعات دیگری ثبت شده است.',
+       mustNick:'لطفاً پیش از ادامه، یک نام مستعار ۱۰ کاراکتری آزاد انتخاب کنید و تاریخ تولدتان را وارد کنید.',
+       rToggle:'قبلاً شروع کرده‌اید؟ از همان‌جا ادامه دهید ←', rHint:'برای ادامه در این دستگاه، نام مستعار و تاریخ تولدتان را وارد کنید.',
+       rNick:'نام مستعار', rDob:'تاریخ تولد', rGo:'ادامه', rWait:'در حال پیدا کردن جلسه‌ی شما…',
+       rNotFound:'جلسه‌ای با این نام مستعار و تاریخ تولد پیدا نشد.', rTooMany:'تعداد تلاش‌ها زیاد بود. لطفاً یک ساعت دیگر دوباره امتحان کنید.',
+       rFill:'لطفاً نام مستعار ۱۰ کاراکتری و تاریخ تولدتان را وارد کنید.' },
+  ar:{ hint:'10 أحرف أو أرقام بالضبط، دون تكرار الحرف نفسه 3 مرات متتالية. ليس اسمك الحقيقي. ستستخدمه مع تاريخ ميلادك للمتابعة لاحقاً.',
+       len:n=>`${n}/10 أحرف`, chars:'أحرف إنجليزية (A–Z) وأرقام (0–9) فقط.', triple:'لا تكرر الحرف نفسه 3 مرات متتالية.',
+       checking:'جارٍ التحقق…', free:'✓ متاح', claimed:'✓ تم الحفظ — تذكّر هذا الاسم المستعار وتاريخ ميلادك.',
+       taken:'هذا الاسم المستعار (أو اسم مشابه جداً) مستخدم بالفعل.', use:s=>`استخدم ${s}`, needDob:'✓ متاح — أدخل الآن تاريخ ميلادك لحفظه.',
+       net:'تعذّر التحقق الآن. يرجى المحاولة مرة أخرى.', locked:'هذا الاسم المستعار مسجّل ببيانات مختلفة.',
+       mustNick:'يرجى اختيار اسم مستعار متاح من 10 أحرف وإدخال تاريخ ميلادك قبل المتابعة.',
+       rToggle:'بدأت من قبل؟ تابع من حيث توقفت ←', rHint:'أدخل اسمك المستعار وتاريخ ميلادك للمتابعة على هذا الجهاز.',
+       rNick:'الاسم المستعار', rDob:'تاريخ الميلاد', rGo:'متابعة', rWait:'جارٍ البحث عن جلستك…',
+       rNotFound:'لم يتم العثور على جلسة بهذا الاسم المستعار وتاريخ الميلاد.', rTooMany:'محاولات كثيرة. يرجى المحاولة بعد ساعة.',
+       rFill:'يرجى إدخال اسمك المستعار المكوّن من 10 أحرف وتاريخ ميلادك.' },
+  ru:{ hint:'Ровно 10 латинских букв или цифр, без одного символа 3 раза подряд. Не ваше настоящее имя. Вместе с датой рождения он понадобится, чтобы продолжить позже.',
+       len:n=>`${n}/10 символов`, chars:'Только латинские буквы (A–Z) и цифры (0–9).', triple:'Один символ не может повторяться 3 раза подряд.',
+       checking:'Проверка…', free:'✓ Свободен', claimed:'✓ Сохранено — запомните псевдоним и дату рождения.',
+       taken:'Этот псевдоним (или очень похожий) уже занят.', use:s=>`Использовать ${s}`, needDob:'✓ Свободен — теперь введите дату рождения, чтобы сохранить его.',
+       net:'Сейчас не удалось проверить. Попробуйте ещё раз.', locked:'Этот псевдоним уже зарегистрирован с другими данными.',
+       mustNick:'Перед продолжением выберите свободный псевдоним из 10 символов и введите дату рождения.',
+       rToggle:'Уже начинали? Продолжите с того места, где остановились →', rHint:'Введите псевдоним и дату рождения, чтобы продолжить на этом устройстве.',
+       rNick:'Псевдоним', rDob:'Дата рождения', rGo:'Продолжить', rWait:'Ищем вашу сессию…',
+       rNotFound:'Сессия с таким псевдонимом и датой рождения не найдена.', rTooMany:'Слишком много попыток. Попробуйте через час.',
+       rFill:'Введите псевдоним из 10 символов и дату рождения.' }
+};
+function NT(){ return NICK_T[lang] || NICK_T.en; }
+
+
+
+function nickLocalError(n){
+  if(!/^[A-Za-z0-9]*$/.test(n)) return NT().chars;
+  if(/(.)\1\1/i.test(n)) return NT().triple;
+  if(n.length !== 10) return NT().len(n.length);
+  return '';
+}
+function setNickStatus(cls, html){
+  const el = document.getElementById('nickStatus'); if(!el) return;
+  el.className = 'nick-status' + (cls ? ' ' + cls : '');
+  el.innerHTML = html;
+}
+function escHTML(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function showTaken(sugg){
+  const b = sugg ? ` <button type="button" class="nick-sugg" onclick="useSuggestion('${escHTML(sugg)}')">${escHTML(NT().use(sugg))}</button>` : '';
+  setNickStatus('bad', escHTML(NT().taken) + b);
+}
+function useSuggestion(s){
+  const el = document.getElementById('i-nickname'); if(!el) return;
+  el.value = s; autosave(); onNickInput();
+}
+
+function currentPid(){ return getSaved()?.participantID || ''; }
+function isClaimed(){
+  const s = getSaved(); const c = s?.nickClaim;
+  const n = document.getElementById('i-nickname')?.value || '';
+  const d = document.getElementById('i-dob')?.value || '';
+  return !!(c && c.nickname === n && c.dob === d);
+}
+function setClaim(nickname, dob){
+  try{ const s = getSaved() || {}; s.nickClaim = { nickname, dob }; localStorage.setItem(PARTICIPANT_KEY, JSON.stringify(s)); }catch(e){}
+}
+
+let _nickTimer = null, _nickSeq = 0;
+function onNickInput(){
+  clearTimeout(_nickTimer);
+  const n = document.getElementById('i-nickname')?.value || '';
+  if(!n){ setNickStatus('', ''); return; }
+  const err = nickLocalError(n);
+  if(err){ setNickStatus(n.length < 10 && !/[^A-Za-z0-9]/.test(n) && !/(.)\1\1/i.test(n) ? 'wait' : 'bad', escHTML(err)); return; }
+  if(isClaimed()){ setNickStatus('ok', escHTML(NT().claimed)); return; }
+  setNickStatus('wait', escHTML(NT().checking));
+  _nickTimer = setTimeout(checkOrClaim, 600);
+}
+
+async function checkOrClaim(){
+  const n = document.getElementById('i-nickname')?.value || '';
+  const d = document.getElementById('i-dob')?.value || '';
+  if(nickLocalError(n)) return;
+  if(isClaimed()){ setNickStatus('ok', escHTML(NT().claimed)); return true; }
+  const seq = ++_nickSeq;
+  const pid = currentPid();
+  try{
+    if(!d){
+      const r = await apiPost({ form:'NICK_CHECK', nickname:n, participantID:pid });
+      if(seq !== _nickSeq) return;
+      if(r.status === 'free') setNickStatus('ok', escHTML(NT().needDob));
+      else showTaken(r.suggestion);
+      return false;
+    }
+    const r = await apiPost({ form:'NICK_CLAIM', nickname:n, dob:d, participantID:pid, deviceId:getDeviceId(), lang, consent:fetConsent() });
+    if(seq !== _nickSeq) return;
+    if(r.ok){ setClaim(n, d); setNickStatus('ok', escHTML(NT().claimed)); scheduleServerProgress(); return true; }
+    if(r.status === 'no_consent'){   // the sheet has no consent for this visitor → show the consent statements again
+      try{ localStorage.removeItem('fet_consent'); }catch(e){}
+      location.replace('participant-info.html?lang=' + encodeURIComponent(lang)); return false;
+    }
+    if(r.status === 'taken') showTaken(r.suggestion);
+    else if(r.status === 'locked') setNickStatus('bad', escHTML(NT().locked));
+    else setNickStatus('bad', escHTML(NT().net));
+    return false;
+  }catch(e){
+    if(seq === _nickSeq) setNickStatus('bad', escHTML(NT().net));
+    return false;
+  }
+}
+
+// Part 1 progress → server (only after the nickname is claimed), max once per 15 s
+let _progTimer = null;
+function serverProgressPayload(){
+  const s = getSaved(); if(!s || !s.participantID || !s.nickClaim) return null;
+  return { form:'PROGRESS', test:'part1', participantID:s.participantID, deviceId:getDeviceId(), progress:s };
+}
+function scheduleServerProgress(){
+  if(_progTimer) return;
+  _progTimer = setTimeout(()=>{ _progTimer = null; const p = serverProgressPayload(); if(p) apiBeacon(p); }, 15000);
+}
+function flushServerProgress(){
+  if(_progTimer){ clearTimeout(_progTimer); _progTimer = null; const p = serverProgressPayload(); if(p) apiBeacon(p); }
+}
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'hidden') flushServerProgress(); });
+
+function applyNickTexts(){
+  const t = NT();
+  const set = (id, txt)=>{ const el = document.getElementById(id); if(el) el.textContent = txt; };
+  set('nickHint', t.hint); set('resumeToggle', t.rToggle); set('resumeHint', t.rHint);
+  set('l-rNick', t.rNick); set('l-rDob', t.rDob); set('resumeGo', t.rGo);
+  onNickInput();
+}
+function initNickUI(){
+  const nEl = document.getElementById('i-nickname'), dEl = document.getElementById('i-dob');
+  if(nEl && !nEl._nickBound){
+    nEl._nickBound = true;
+    nEl.addEventListener('input', onNickInput);
+    if(dEl) dEl.addEventListener('change', ()=>{ if(!nickLocalError(nEl.value)) { setNickStatus('wait', escHTML(NT().checking)); checkOrClaim(); } });
+  }
+  applyNickTexts();
+}
+
+// ── RESUME on this device ──
+async function doResume(){
+  const t = NT();
+  const st = document.getElementById('resumeStatus');
+  const n = (document.getElementById('r-nick')?.value || '').trim();
+  const d = document.getElementById('r-dob')?.value || '';
+  const show = (cls, txt)=>{ st.className = 'nick-status' + (cls ? ' ' + cls : ''); st.textContent = txt; };
+  if(nickLocalError(n) || !d){ show('bad', t.rFill); return; }
+  const btn = document.getElementById('resumeGo'); btn.disabled = true;
+  show('wait', t.rWait);
+  try{
+    const r = await apiPost({ form:'RESUME', nickname:n, dob:d, deviceId:getDeviceId() });
+    if(!r.ok){ show('bad', r.status === 'too_many' ? t.rTooMany : t.rNotFound); btn.disabled = false; return; }
+    applyResume(r, d);
+  }catch(e){ show('bad', t.net); btn.disabled = false; }
+}
+
+function applyResume(r, dob){
+  const pid = r.participantID, L = (r.lang && T[r.lang]) ? r.lang : lang;
+  const put = (k, v)=>{ try{ v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+  // Results of whoever used this browser before are not this person's
+  ['fet_stq77_result','fet_sep_result','stq77_progress','sep_stq_progress'].forEach(k=>put(k, null));
+
+  if(!r.part1Done){
+    const p = (r.part1 && typeof r.part1 === 'object') ? r.part1 : { lang:L, data:{} };
+    p.participantID = pid; p.lang = p.lang || L;
+    p.data = p.data || {}; p.data.id = pid; p.data.nickname = r.nickname; p.data.dob = dob;
+    p.nickClaim = { nickname:r.nickname, dob };
+    put(PARTICIPANT_KEY, p);
+    put('fet_active_session', null);
+    window.location.href = 'participant-info.html?lang=' + encodeURIComponent(p.lang);
+    return;
+  }
+  put(PARTICIPANT_KEY, null);
+  put('fet_active_session', { participantID:pid, lang:L });
+  if(r.stqDone && r.stqResult) put('fet_stq77_result', Object.assign({ participantID:pid, lang:L }, r.stqResult));
+  else if(r.stq) put('stq77_progress', r.stq);
+  if(r.sepDone && r.sepResult) put('fet_sep_result', Object.assign({ participantID:pid, lang:L }, r.sepResult));
+  else if(r.sep) put('sep_stq_progress', r.sep);
+
+  const q = 'lang=' + encodeURIComponent(L);
+  if(!r.stqDone)      window.location.href = 'stq77-form.html?' + q;
+  else if(!r.sepDone) window.location.href = 'sep-stq-form.html?' + q;
+  else                window.location.href = 'results.html?' + q;
+}
+
+// ─── CONSENT (first screen of Part 1) ───
+// The four statements are the ones at the end of the consent form (Version 4, 3 March 2026);
+// {…} in the first one marks the words that open the information letter (consent.html).
+// DRAFT wording, not approved by the ethics board — see the notes in consent.html.
+// When a text here or in the letter changes, change CONSENT_VERSION in fet-common.js.
+// Statement 3 must name the exit button and statement 4 the agree button exactly as they are labelled.
+const GATE_T = {
+  en:{ kicker:'Before you begin', title:'Informed <em>consent</em>',
+       study:'Interaction between temperament and aspects of personal environment: A pilot and validation study of the SEP-STQ questionnaire',
+       intro:'Please read the information letter, then tick each statement below to continue.',
+       open:'Read the information letter', letter:'Information letter', close:'Close',
+       need:'Please tick every statement to continue.',
+       agree:'I agree', decline:'I do not agree', small:'Nothing is saved unless you agree.',
+       items:[
+         'I have read the information presented in the {information letter} about a study being conducted at McMaster University.',
+         'I have had the opportunity to ask questions about my involvement in this study and to receive additional details I requested.',
+         'I understand that if I agree to participate in this study, I may withdraw anytime before submission by clicking “Exit and clear survey,” but not after I submit my responses because they will be anonymous.',
+         'I understand that by clicking “I agree,” I indicate agreement to the above and consent to participating in the study.' ] },
+  fa:{ kicker:'پیش از شروع', title:'رضایت <em>آگاهانه</em>',
+       study:'تعامل میان تمپرامنت و جنبه‌های محیط شخصی: مطالعه‌ی آزمایشی و اعتبارسنجی پرسشنامه‌ی SEP-STQ',
+       intro:'لطفاً نامه‌ی اطلاع‌رسانی را بخوانید و سپس برای ادامه، همه‌ی جمله‌های زیر را تیک بزنید.',
+       open:'خواندن نامه‌ی اطلاع‌رسانی', letter:'نامه‌ی اطلاع‌رسانی', close:'بستن',
+       need:'برای ادامه، لطفاً همه‌ی جمله‌ها را تیک بزنید.',
+       agree:'موافقم', decline:'موافق نیستم', small:'تا وقتی موافقت نکنید چیزی ذخیره نمی‌شود.',
+       items:[
+         'اطلاعات ارائه‌شده در {نامه‌ی اطلاع‌رسانی} درباره‌ی مطالعه‌ای را که در دانشگاه مک‌مستر انجام می‌شود خوانده‌ام.',
+         'فرصت داشته‌ام درباره‌ی مشارکتم در این مطالعه پرسش کنم و جزئیات بیشتری را که خواسته‌ام دریافت کنم.',
+         'می‌دانم که اگر با شرکت در این مطالعه موافقت کنم، می‌توانم در هر زمان پیش از ثبت نهایی با زدن «خروج و پاک‌کردن پاسخ‌ها» انصراف دهم، اما پس از ثبت نهایی پاسخ‌هایم دیگر نمی‌توانم، زیرا پاسخ‌ها ناشناس خواهد بود.',
+         'می‌دانم که با زدن «موافقم» موافقت خود را با موارد بالا اعلام می‌کنم و به شرکت در این مطالعه رضایت می‌دهم.' ] },
+  ar:{ kicker:'قبل أن تبدأ', title:'الموافقة <em>المستنيرة</em>',
+       study:'التفاعل بين المزاج وجوانب البيئة الشخصية: دراسة تجريبية للتحقق من صلاحية استبيان SEP-STQ',
+       intro:'يُرجى قراءة خطاب المعلومات، ثم ضع علامة على كل عبارة أدناه للمتابعة.',
+       open:'قراءة خطاب المعلومات', letter:'خطاب المعلومات', close:'إغلاق',
+       need:'للمتابعة، يُرجى وضع علامة على جميع العبارات.',
+       agree:'أوافق', decline:'لا أوافق', small:'لن يُحفظ أي شيء ما لم توافق.',
+       items:[
+         'قرأتُ المعلومات الواردة في {خطاب المعلومات} عن دراسة تُجرى في جامعة ماكماستر.',
+         'أُتيحت لي الفرصة لطرح الأسئلة عن مشاركتي في هذه الدراسة وللحصول على التفاصيل الإضافية التي طلبتها.',
+         'أفهم أنني إذا وافقت على المشاركة في هذه الدراسة، يمكنني الانسحاب في أي وقت قبل الإرسال النهائي بالنقر على «الخروج ومسح الإجابات»، لكن ليس بعد إرسال إجاباتي لأنها ستكون مجهولة الهوية.',
+         'أفهم أنني بالنقر على «أوافق» أُعلن موافقتي على ما سبق وأوافق على المشاركة في الدراسة.' ] },
+  ru:{ kicker:'Прежде чем начать', title:'Информированное <em>согласие</em>',
+       study:'Взаимосвязь темперамента и аспектов личной среды: пилотное и валидизационное исследование опросника SEP-STQ',
+       intro:'Пожалуйста, прочитайте информационное письмо, затем отметьте каждое утверждение ниже, чтобы продолжить.',
+       open:'Прочитать информационное письмо', letter:'Информационное письмо', close:'Закрыть',
+       need:'Чтобы продолжить, отметьте, пожалуйста, все утверждения.',
+       agree:'Я согласен / согласна', decline:'Я не согласен / не согласна', small:'Ничего не сохраняется, пока вы не дадите согласие.',
+       items:[
+         'Я прочитал(а) сведения, представленные в {информационном письме} об исследовании, проводимом в Университете Макмастера.',
+         'У меня была возможность задать вопросы о моём участии в этом исследовании и получить запрошенные мной дополнительные сведения.',
+         'Я понимаю, что если соглашусь участвовать в этом исследовании, то смогу выйти из него в любой момент до окончательной отправки ответов, нажав «Выйти и удалить ответы», но не после отправки ответов, поскольку они будут анонимными.',
+         'Я понимаю, что, нажимая «Я согласен / согласна», я подтверждаю согласие с вышеизложенным и соглашаюсь участвовать в исследовании.' ] }
+};
+
+let _gateLang = 'en', _gateNext = null;
+function letterUrl(l, embed){ return 'consent.html?lang=' + encodeURIComponent(l) + (embed ? '&embed=1' : ''); }
+
+// Opens the information letter on top of the page (the ticks stay as they are)
+function openLetter(ev){
+  if(ev){ ev.preventDefault(); ev.stopPropagation(); }
+  const ov = document.getElementById('letterOv'), fr = document.getElementById('letterFrame');
+  const src = letterUrl(_gateLang, true);
+  if(fr.getAttribute('src') !== src) fr.setAttribute('src', src);
+  else { try{ fr.contentDocument.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme')); }catch(e){} }
+  ov.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('letterClose').focus();
+}
+function closeLetter(){
+  document.getElementById('letterOv').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function gateAllTicked(){
+  const boxes = [...document.querySelectorAll('#gItems input')];
+  const all = boxes.length > 0 && boxes.every(b => b.checked);
+  document.getElementById('gAgree').classList.toggle('off', !all);
+  return all;
+}
+
+// Shows the consent statements unless this browser already holds a consent record.
+// Returns true when they are shown; `next` runs after the visitor has ticked all of them and agreed.
+// Nothing is stored or sent before that.
+function needGate(l, next){
+  if(fetConsent()) return false;
+  _gateLang = GATE_T[l] ? l : 'en'; _gateNext = next;
+  const t = GATE_T[_gateLang], $ = id => document.getElementById(id);
+  document.documentElement.setAttribute('lang', _gateLang);
+  document.documentElement.setAttribute('dir', T[_gateLang].dir);
+  $('backLink').textContent = T[_gateLang].backLink;
+  $('gKicker').textContent = t.kicker;
+  $('gTitle').innerHTML = t.title;
+  $('gStudy').textContent = t.study;
+  $('gIntro').textContent = t.intro;
+  $('gOpen').textContent = t.open;
+  $('gOpen').setAttribute('href', letterUrl(_gateLang, false));
+  $('gNeed').textContent = t.need;
+  $('gNeed').classList.remove('show');
+  $('gAgree').textContent = t.agree;
+  $('gDecline').textContent = t.decline;
+  $('gSmall').textContent = t.small;
+  $('letterTitle').textContent = t.letter;
+  $('letterClose').textContent = t.close;
+  $('gDraft').hidden = !CONSENT_IS_DRAFT;
+  // fixed texts written above, so innerHTML is safe here
+  $('gItems').innerHTML = t.items.map((s, i) =>
+    '<label class="gate-item"><input type="checkbox" id="gItem' + i + '"><span>' +
+    s.replace(/\{(.+?)\}/, '<a href="' + letterUrl(_gateLang, false) + '" target="_blank" rel="noopener">$1</a>') +
+    '</span></label>').join('');
+  document.querySelectorAll('#gItems input').forEach(b => b.addEventListener('change', () => {
+    const row = b.closest('.gate-item');
+    row.classList.toggle('chk', b.checked); row.classList.remove('miss');
+    if(gateAllTicked()) $('gNeed').classList.remove('show');
+  }));
+  document.querySelectorAll('#gItems a').forEach(a => a.addEventListener('click', openLetter));
+  gateAllTicked();
+  $('langOverlay').style.display = 'none';
+  $('mainWrap').style.display = 'none';
+  $('gateWrap').style.display = 'flex';
+  window.scrollTo(0, 0);
+  return true;
+}
+function gateAgree(){
+  if(!gateAllTicked()){
+    document.querySelectorAll('#gItems .gate-item').forEach(el => el.classList.toggle('miss', !el.querySelector('input').checked));
+    document.getElementById('gNeed').classList.add('show');
+    return;
+  }
+  fetGiveConsent(_gateLang);            // kept in this browser; goes to the sheet with the nickname
+  document.getElementById('gateWrap').style.display = 'none';
+  window.scrollTo(0, 0);
+  const next = _gateNext; _gateNext = null;
+  if(next) next();
+}
+document.getElementById('gAgree').addEventListener('click', gateAgree);
+document.getElementById('gDecline').addEventListener('click', () => { location.href = 'index.html'; });
+document.getElementById('gOpen').addEventListener('click', openLetter);
+document.getElementById('letterClose').addEventListener('click', closeLetter);
+document.getElementById('letterOv').addEventListener('click', e => { if(e.target.id === 'letterOv') closeLetter(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && document.getElementById('letterOv').classList.contains('open')) closeLetter(); });
+
+function startForm(l){
+  if(needGate(l, () => startForm(l))) return;   // consent first — nothing is stored or sent before it
+  lang = l;
+  // Generate or restore participantID
+  const existingSaved = getSaved();
+  const participantID = existingSaved?.participantID || generateParticipantID();
+
+  // Set ID field as readonly with generated value
+  const idField = document.getElementById('i-id');
+  if(idField){
+    idField.value = participantID;
+    idField.readOnly = true;
+    idField.style.cursor = 'default';
+    idField.style.background = 'rgba(42,102,68,.06)';
+    idField.style.fontWeight = '700';
+    idField.style.letterSpacing = '.05em';
+  }
+
+  // Auto-fill testing date with today (editable)
+  const tdEl = document.getElementById('i-testDate');
+  if(tdEl && !tdEl.value){
+    tdEl.value = new Date().toISOString().slice(0,10);
+  }
+
+  // Update gender button labels from translations
+  const t2 = T[l];
+  if(t2){
+    const gm = document.getElementById('gm-lbl'); if(gm) gm.textContent = t2.genderM;
+    const gf = document.getElementById('gf-lbl'); if(gf) gf.textContent = t2.genderF;
+    const go = document.getElementById('go-lbl'); if(go) go.textContent = t2.genderO || 'Other';
+  }
+  try {
+    const existing = existingSaved || {};
+    existing.lang = l;
+    existing.participantID = participantID;
+    existing.data = existing.data || {};
+    existing.data.id = participantID;
+    localStorage.setItem(PARTICIPANT_KEY, JSON.stringify(existing));
+  } catch(e){}
+
+  fetExit.mount(l);
+  const t = T[l];
+  document.documentElement.setAttribute('lang', l);
+  document.documentElement.setAttribute('dir', t.dir);
+  document.getElementById('langOverlay').style.display = 'none';
+  document.getElementById('mainWrap').style.display = 'flex';
+  applyTranslations();
+  buildConcerns();
+  attachAutosave();
+  updateProgress();
+  initNickUI();
+  const saved = getSaved();
+  if(saved && saved.data){
+    fillFromSaved(saved);
+  }
+}
+
+function useSaved(){
+  const saved = getSaved();
+  if(!saved) return;
+  if(needGate(saved.lang || 'en', useSaved)) return;   // consent first
+  // If we came from a form, just go back — info is already in localStorage
+  if(RETURN_URL){ window.location.href = RETURN_URL; return; }
+  lang = saved.lang || 'en';
+  document.documentElement.setAttribute('lang', lang);
+  document.documentElement.setAttribute('dir', T[lang].dir);
+  document.getElementById('langOverlay').style.display = 'none';
+  document.getElementById('mainWrap').style.display = 'flex';
+  applyTranslations();
+  buildConcerns();
+  fillFromSaved(saved);
+  attachAutosave();
+  updateProgress();
+  initNickUI();
+}
+
+function fillFromSaved(saved){
+  const d = saved.data || {};
+  FIDS.forEach(id=>{
+    if(id==='langs' || id==='smoking') return; // handled separately
+    const el=document.getElementById('i-'+id);
+    if(el&&d[id]!==undefined) el.value=d[id];
+  });
+  if(saved.radioState?.gender) pick('gender', saved.radioState.gender);
+  if(saved.radioState?.hand){ const hv=saved.radioState.hand; pick('hand', hv==='r'?'1':hv==='l'?'2':hv); }
+  if(d.langs) restoreLangs(d.langs);
+  if(d.smoking !== undefined) restoreSmoke(d.smoking);
+  if(d.immigrated !== undefined) restoreImmig(d.immigrated);
+  // Restore Yes/No toggles
+  const ynFields = ['alcohol','drugs','consciousness','psychEp','famFather','famMother','famGrand','famSib','famChild'];
+  ynFields.forEach(f=>{ if(d[f]!==undefined && d[f]!=='') restoreYN(f, d[f]); });
+  if(d.drugName) { const el=document.getElementById('i-drugName'); if(el) el.value=d.drugName; }
+  if(d.drugAmount) { const el=document.getElementById('i-drugAmount'); if(el) el.value=d.drugAmount; }
+  if(d.drugWhen) { const el=document.getElementById('i-drugWhen'); if(el) el.value=d.drugWhen; }
+  // Restore sibling count then rebuild prof dropdowns (with saved values)
+  if(d.sibTotal){ setTimeout(()=>{ updateSiblingProfs(); const w=document.getElementById('sibProfWrap'); if(w) w.querySelectorAll('select').forEach(s=>{const key=s.id.replace('i-',''); if(d[key]) s.value=d[key];}); },50); }
+  // Restore marital conditional
+  setTimeout(onMaritalChange, 60);
+  if(d.childrenHidden !== undefined) restoreChildren(d.childrenHidden);
+  else if(d.children !== undefined) restoreChildren(d.children);
+  updateCycleVisibility();
+  (saved.concerns||[]).forEach(i=>checkedConcerns.add(i));
+  buildConcerns();
+  setTimeout(onNickInput, 0);
+}
+
+// ─── AUTOSAVE ───
+function autosave(){
+  const data={};
+  FIDS.forEach(id=>{ const el=document.getElementById('i-'+id); if(el) data[id]=el.value; });
+  // Capture children state
+  const chHidden=document.getElementById('i-childrenHidden'); if(chHidden) data.childrenHidden=chHidden.value;
+  // Capture sibling profession dropdowns
+  const sibWrap=document.getElementById('sibProfWrap');
+  if(sibWrap){ sibWrap.querySelectorAll('select').forEach(s=>{ data[s.id.replace('i-','')]=s.value; }); }
+  const existing = getSaved() || {};
+  // Preserve generated participantID — never overwrite with empty field value
+  const participantID = existing.participantID || data.id || generateParticipantID();
+  data.id = participantID;
+  localStorage.setItem(PARTICIPANT_KEY, JSON.stringify({
+    ...existing,
+    lang, radioState, data,
+    participantID,
+    concerns:[...checkedConcerns],
+    savedAt: Date.now()
+  }));
+  updateProgress();
+  if(isClaimed()) scheduleServerProgress();
+}
+
+function attachAutosave(){
+  FIDS.forEach(id=>{
+    const el=document.getElementById('i-'+id);
+    if(el) el.addEventListener('input', autosave);
+  });
+}
+
+// ─── PROGRESS ───
+function updateProgress(){
+  const filled = FIDS.filter(id=>{ const el=document.getElementById('i-'+id); return el&&el.value&&el.value.trim()!==''; }).length
+    + (radioState.gender?1:0) + (radioState.hand?1:0);
+  const total = FIDS.length + 2;
+  document.getElementById('progFill').style.width = Math.round(filled/total*100)+'%';
+}
+
+// ─── RADIO ───
+function pick(group, val){
+  radioState[group]=val;
+  const opts = group==='gender' ? ['1','2','3'] : ['1','2'];
+  opts.forEach(o=>{
+    const el=document.getElementById(group+'-'+o);
+    if(el) el.classList.toggle('sel', o===val);
+  });
+  if(group==='gender') updateCycleVisibility();
+  autosave();
+}
+
+// ─── BUILD CONCERNS ───
+function buildConcerns(){
+  const grid = document.getElementById('concernGrid');
+  if(!grid) return;
+  const cats = CONCERNS[lang] || CONCERNS.en;
+  grid.innerHTML = '';
+  Object.entries(cats).forEach(([cat, items])=>{
+    const col = document.createElement('div');
+    const head = document.createElement('div');
+    head.className='concern-col-head'; head.textContent=(T[lang]?.concernCats?.[cat]) || cat; col.appendChild(head);
+    items.forEach((item, rawIdx)=>{
+      const key = cat+'__'+rawIdx;
+      const div = document.createElement('div');
+      div.className='citem'+(checkedConcerns.has(key)?' chk':'');
+      div.innerHTML=`<div class="cbox"></div><span class="clbl">${item}</span>`;
+      div.onclick=()=>{
+        checkedConcerns.has(key)?checkedConcerns.delete(key):checkedConcerns.add(key);
+        div.classList.toggle('chk'); autosave();
+      };
+      col.appendChild(div);
+    });
+    grid.appendChild(col);
+  });
+}
+
+
+// ─── TRANSLATIONS ───
+// ─── LABEL MAP (all field labels, all 3 languages) ───
+const LABELS = {
+  en: {
+    'l-id':'Participant ID','l-nickname':'Nickname (10 characters)',
+    'l-gender':'Gender','l-hand':'Dominant Hand','l-dob':'Date of Birth','l-age':'Age',
+    'l-pob':'Place of Birth','l-nat':'Nationality',
+    'l-langs':'Languages Spoken',
+    'l-immigrated':'If immigrated — when / from where to where / at what age',
+    'l-fatherAge':"Father's age at your birth",'l-motherAge':"Mother's age at your birth",'l-birthNum':'I am child number','l-sibTotal':'Out of (total children)','l-fatherProf':"Father's occupation",'l-motherProf':"Mother's occupation",
+    'l-relParents':'Childhood relationship — between parents',
+    'l-relParYou':'Childhood relationship — parents and you',
+    'l-relParSib':'Childhood relationship — parents and your siblings',
+    'l-relSibYou':'Childhood relationship — your siblings and you',
+    'l-marital':'Marital Status','l-maritalHow':'If married/common law — how long & partner\'s age/occupation',
+        'l-partnerAge':'Partner\'s age','l-partnerOcc':'Partner\'s occupation',
+    'l-maritalHow':'Relationship duration (years)',
+    'l-grade1':'Grades — Athletics / Physical work','l-grade2':'Grades — Math / Science','l-grade3':'Grades — Social',
+    'l-cycleDay':'Menstrual cycle','l-cycleNote':'(women only — days since last cycle; 100 = pregnant, 200 = menopause)',
+    'l-ses':'Socio-economic Status',
+    'l-immigrated':'Immigrated?','immig-n-lbl':'No','immig-y-lbl':'Yes',
+    'l-immigYear':'Year','l-immigFrom':'From where','l-immigTo':'To where','l-immigAge':'Age at immigration','l-birthNat':'Birth country nationality',
+    'child-n-lbl':'None','child-y-lbl':'Yes',
+    'l-children':'Children','l-grade1':'Grades — Athletics / Physical work','l-grade2':'Grades — Math / Science','l-grade3':'Grades — Social','l-partnerAge':'Partner\'s age','l-partnerOcc':'Partner\'s occupation','l-maritalHow':'Relationship duration (if married/common-law)','l-cycleDay':'Menstrual cycle','l-cycleNote':'(women only — days since last cycle; 100 = pregnant, 200 = menopause)','l-pets':'Pets?',
+    'l-living':'Living Arrangements','l-edu':'Education — program & year','l-eduYears':'Years of education',
+    'l-hobbyPre':'Hobby before age 16','l-hobbyNow':'Hobby now',
+    'l-weight':'Weight','l-height':'Height','l-blood':'Blood Type',
+    'l-traumas':'Traumas / accidents in the past (year)',
+    
+    'l-ses':'Socio-economic Status','l-alcohol':'Alcohol','l-alcoholAmount':'Drinks per week','alcohol-n-lbl':'No','alcohol-y-lbl':'Yes','l-smoking':'Smoking','l-smoking-n':'Cigarettes per day (average)','smoke-n-lbl':'No','smoke-y-lbl':'Yes',
+    'l-drugs':'Other drugs','drugs-n-lbl':'No','drugs-y-lbl':'Yes','l-drugName':'What drug(s)','l-drugAmount':'How much','l-drugWhen':'When / frequency',
+    
+    'l-diet':'Diet restrictions (Vegetarian? Religious? Due to limited finances?)',
+    'l-meals':'Largest / main meal of the day','l-breakfastTime':'Breakfast time (hour, 0–24)','l-lunchTime':'Lunch time (hour, 0–24)','l-dinnerTime':'Dinner time (hour, 0–24)','l-numPets':'Pets — how many?','l-pets':'Pets — type',
+    'l-exercise':'Hours/week on hiking & physical exercise','l-testDate':'Date of Testing',
+    'l-sleep':'Sleep Pattern',
+    'l-wakeP':'Wake time preferred','l-wakeA':'Wake time actual',
+    'l-bedP':'Bed time preferred','l-bedA':'Bed time actual',
+    'l-fallAsleep':'Time to fall asleep','l-hoursP':'Hours of sleep preferred','l-hoursA':'Hours of sleep actual',
+    'l-consciousness':'Did you ever lose consciousness?','consciousness-n-lbl':'No','consciousness-y-lbl':'Yes','l-consciousnessDetails':'When and what happened',
+    'l-psychEp':'Episodes with psychologist / psychiatrist?','psychEp-n-lbl':'No','psychEp-y-lbl':'Yes','l-psychEpDetails':'Why and when',
+    'l-famFather':'Father','famFather-n-lbl':'No','famFather-y-lbl':'Yes','l-famFatherDetails':'What illness / details','l-famMother':'Mother','famMother-n-lbl':'No','famMother-y-lbl':'Yes','l-famMotherDetails':'What illness / details','l-famGrand':'Grandparents','famGrand-n-lbl':'No','famGrand-y-lbl':'Yes','l-famGrandDetails':'What illness / details',
+    'l-famSib':'Brother / Sister','famSib-n-lbl':'No','famSib-y-lbl':'Yes','l-famSibDetails':'What illness / details','l-famChild':'Children','famChild-n-lbl':'No','famChild-y-lbl':'Yes','l-famChildDetails':'What illness / details',
+    'l-workPos':'Work position / title','l-workStart':'Started this work (when)',
+    'l-workTasks':'Tasks and responsibilities','l-workPrev':'Jobs before (what and when)',
+    'l-n1':'My Number 1 problem is:',
+  },
+  fa: {
+    'l-id':'شناسه شرکت‌کننده','l-nickname':'نام مستعار (۱۰ کاراکتر)',
+    'l-gender':'جنسیت','l-hand':'دست غالب','l-dob':'تاریخ تولد','l-age':'سن',
+    'l-pob':'محل تولد','l-nat':'ملیت',
+    'l-langs':'زبان‌های گفتاری',
+    'l-immigrated':'اگر مهاجرت کرده‌اید — چه زمانی / از کجا به کجا / در چه سنی',
+    'l-fatherAge':'سن پدر هنگام تولد شما','l-motherAge':'سن مادر هنگام تولد شما','l-birthNum':'من فرزند شماره','l-sibTotal':'از (تعداد کل فرزندان)','l-fatherProf':'شغل پدر','l-motherProf':'شغل مادر',
+    'l-relParents':'رابطه دوران کودکی — بین والدین',
+    'l-relParYou':'رابطه دوران کودکی — والدین و شما',
+    'l-relParSib':'رابطه دوران کودکی — والدین و خواهر/برادرانتان',
+    'l-relSibYou':'رابطه دوران کودکی — خواهر/برادران و شما',
+    'l-marital':'وضعیت تأهل','l-maritalHow':'اگر متأهل/همسر قانونی — چه مدت و سن و شغل همسر',
+    'l-children':'فرزندان','child-n-lbl':'هیچ','child-y-lbl':'بله',
+    'l-grade1':'نمرات — ورزش / کار جسمی','l-grade2':'نمرات — ریاضی / علوم','l-grade3':'نمرات — اجتماعی',
+    'l-partnerAge':'سن همسر/شریک','l-partnerOcc':'شغل همسر/شریک',
+    'l-maritalHow':'مدت رابطه (اگر متأهل)','l-cycleDay':'سیکل قاعدگی',
+    'l-cycleNote':'(فقط زنان — روزهای گذشته از آخرین سیکل؛ ۱۰۰=باردار، ۲۰۰=یائسه)',
+    'l-ses':'وضعیت اقتصادی-اجتماعی',
+    'l-immigrated':'مهاجرت کرده‌اید؟','immig-n-lbl':'خیر','immig-y-lbl':'بله',
+    'l-immigYear':'سال','l-immigFrom':'از کجا','l-immigTo':'به کجا','l-immigAge':'سن موقع مهاجرت','l-birthNat':'ملیت کشور مبدا',
+    'l-pets':'حیوان خانگی؟',
+    'l-living':'وضعیت سکونت','l-edu':'تحصیلات — رشته و سال','l-eduYears':'سال‌های تحصیل (۱۳=دیپلم، ۱۷=لیسانس، ۱۹=فوق‌لیسانس، ۲۱=دکترا)',
+    'l-hobbyPre':'سرگرمی قبل از ۱۶ سالگی','l-hobbyNow':'سرگرمی فعلی',
+    'l-weight':'وزن','l-height':'قد','l-blood':'گروه خونی',
+    'l-traumas':'تروما / تصادفات گذشته (سال)','l-surgeries':'عمل‌های جراحی گذشته',
+    
+    'l-ses':'وضعیت اقتصادی-اجتماعی','l-alcohol':'الکل','alcohol-n-lbl':'خیر','alcohol-y-lbl':'بله','l-alcoholAmount':'نوشیدنی در هفته','l-smoking':'سیگار','l-smoking-n':'سیگار در روز (میانگین)','smoke-n-lbl':'خیر','smoke-y-lbl':'بله',
+    'l-drugs':'سایر مواد (چه ماده‌ای، چه زمانی، چقدر)',
+    'l-meds':'داروهای فعلی و دوز مصرفی',
+    'l-diet':'محدودیت‌های غذایی (گیاه‌خوار؟ مذهبی؟ به دلیل مشکل مالی؟)',
+    'l-meals':'بزرگ‌ترین وعده روز','l-breakfastTime':'ساعت صبحانه (۰-۲۴)','l-lunchTime':'ساعت ناهار (۰-۲۴)','l-dinnerTime':'ساعت شام (۰-۲۴)','l-numPets':'تعداد حیوانات خانگی','l-pets':'نوع حیوان خانگی',
+    'l-exercise':'ساعت در هفته برای پیاده‌روی و ورزش بدنی','l-testDate':'تاریخ آزمون',
+    'l-sleep':'الگوی خواب',
+    'l-wakeP':'ساعت بیداری ترجیحی','l-wakeA':'ساعت بیداری واقعی',
+    'l-bedP':'ساعت خواب ترجیحی','l-bedA':'ساعت خواب واقعی',
+    'l-fallAsleep':'زمان تا به خواب رفتن','l-hoursP':'ساعت خواب ترجیحی','l-hoursA':'ساعت خواب واقعی',
+    'l-consciousness':'آیا تا به حال بیهوش شده‌اید؟ اگر بله — چه زمانی و چه اتفاقی افتاد',
+    'l-psychEp':'آیا دوره‌هایی داشته‌اید که به کمک روانشناس یا روانپزشک نیاز بود؟ (چرا و چه زمانی)',
+    'l-famFather':'پدر','famFather-n-lbl':'خیر','famFather-y-lbl':'بله','l-famFatherDetails':'جزئیات','l-famMother':'مادر','famMother-n-lbl':'خیر','famMother-y-lbl':'بله','l-famMotherDetails':'جزئیات','l-famGrand':'پدربزرگ/مادربزرگ','famGrand-n-lbl':'خیر','famGrand-y-lbl':'بله','l-famGrandDetails':'جزئیات',
+    'l-famSib':'برادر / خواهر','famSib-n-lbl':'خیر','famSib-y-lbl':'بله','l-famSibDetails':'جزئیات','l-famChild':'فرزندان','famChild-n-lbl':'خیر','famChild-y-lbl':'بله','l-famChildDetails':'جزئیات',
+    'l-workPos':'سمت / عنوان شغلی','l-workStart':'شروع این کار (چه زمانی)',
+    'l-workTasks':'وظایف و مسئولیت‌ها','l-workPrev':'مشاغل قبلی (چه کاری و چه زمانی)',
+    'l-n1':'مشکل اصلی من:',
+    'alcohol-n-lbl':'خیر','alcohol-y-lbl':'بله','l-alcoholAmount':'نوشیدنی در هفته','drugs-n-lbl':'خیر','drugs-y-lbl':'بله','l-drugName':'چه مواد','l-drugAmount':'چه مقدار','l-drugWhen':'چه زمانی','consciousness-n-lbl':'خیر','consciousness-y-lbl':'بله','l-consciousnessDetails':'چه زمانی و چه اتفاقی افتاد','psychEp-n-lbl':'خیر','psychEp-y-lbl':'بله','l-psychEpDetails':'چرا و چه زمانی',
+  },
+  ar: {
+    'l-id':'رمز المشارك','l-nickname':'الاسم المستعار (١٠ أحرف)',
+    'l-gender':'الجنس','l-hand':'اليد المسيطرة','l-dob':'تاريخ الميلاد','l-age':'العمر',
+    'l-pob':'مكان الولادة','l-nat':'الجنسية',
+    'l-langs':'اللغات المتحدثة',
+    'l-immigrated':'في حال الهجرة — متى / من أين إلى أين / في أي عمر',
+    'l-fatherAge':'عمر الأب عند ولادتك','l-motherAge':'عمر الأم عند ولادتك','l-birthNum':'أنا الطفل رقم','l-sibTotal':'من (إجمالي الأطفال)','l-fatherProf':'مهنة الأب','l-motherProf':'مهنة الأم',
+    'l-relParents':'علاقة الطفولة — بين الوالدين',
+    'l-relParYou':'علاقة الطفولة — الوالدان وأنت',
+    'l-relParSib':'علاقة الطفولة — الوالدان وإخوتك',
+    'l-relSibYou':'علاقة الطفولة — إخوتك وأنت',
+    'l-marital':'الحالة الاجتماعية','l-maritalHow':'إذا متزوج/علاقة قانونية — منذ متى وعمر ومهنة الشريك',
+    'l-children':'الأطفال','child-n-lbl':'لا','child-y-lbl':'نعم',
+    'l-grade1':'الدرجات — الرياضة / العمل الجسدي','l-grade2':'الدرجات — الرياضيات / العلوم','l-grade3':'الدرجات — الاجتماعيات',
+    'l-partnerAge':'عمر الشريك','l-partnerOcc':'مهنة الشريك',
+    'l-maritalHow':'مدة العلاقة (إذا متزوج)','l-cycleDay':'الدورة الشهرية',
+    'l-cycleNote':'(للنساء فقط — أيام منذ آخر دورة؛ 100=حامل، 200=انقطاع الطمث)',
+    'l-ses':'الوضع الاجتماعي والاقتصادي',
+    'l-immigrated':'هل هاجرت؟','immig-n-lbl':'لا','immig-y-lbl':'نعم',
+    'l-immigYear':'السنة','l-immigFrom':'من أين','l-immigTo':'إلى أين','l-immigAge':'العمر عند الهجرة','l-birthNat':'جنسية بلد المنشأ',
+    'l-pets':'حيوانات أليفة؟',
+    'l-living':'وضع السكن','l-edu':'التعليم — البرنامج والسنة','l-eduYears':'سنوات التعليم (13=ثانوية، 17=بكالوريوس، 19=ماجستير، 21=دكتوراه)',
+    'l-hobbyPre':'الهواية قبل سن 16','l-hobbyNow':'الهواية الحالية',
+    'l-weight':'الوزن','l-height':'الطول','l-blood':'فصيلة الدم',
+    'l-traumas':'الصدمات / الحوادث السابقة (السنة)','l-surgeries':'العمليات الجراحية السابقة',
+    
+    'l-ses':'الوضع الاجتماعي والاقتصادي','l-alcohol':'الكحول','alcohol-n-lbl':'لا','alcohol-y-lbl':'نعم','l-alcoholAmount':'مشروبات / أسبوع','l-smoking':'التدخين','l-smoking-n':'سجائر في اليوم (المتوسط)','smoke-n-lbl':'لا','smoke-y-lbl':'نعم',
+    'l-drugs':'مواد أخرى (ما الدواء، متى، كم)',
+    'l-meds':'الأدوية الحالية والجرعة',
+    'l-diet':'القيود الغذائية (نباتي؟ ديني؟ بسبب محدودية مالية؟)',
+    'l-meals':'الوجبة الرئيسية','l-breakfastTime':'وقت الإفطار (ساعة 0-24)','l-lunchTime':'وقت الغداء (ساعة 0-24)','l-dinnerTime':'وقت العشاء (ساعة 0-24)','l-numPets':'عدد الحيوانات الأليفة','l-pets':'نوع الحيوان الأليف',
+    'l-exercise':'ساعات المشي والتمرين البدني أسبوعيًا','l-testDate':'تاريخ الاختبار',
+    'l-sleep':'نمط النوم',
+    'l-wakeP':'وقت الاستيقاظ المفضل','l-wakeA':'وقت الاستيقاظ الفعلي',
+    'l-bedP':'وقت النوم المفضل','l-bedA':'وقت النوم الفعلي',
+    'l-fallAsleep':'الوقت حتى النوم','l-hoursP':'ساعات النوم المفضلة','l-hoursA':'ساعات النوم الفعلية',
+    'l-consciousness':'هل فقدت وعيك من قبل؟ إذا نعم — متى وماذا حدث',
+    'l-psychEp':'هل مررت بحالات تطلبت مساعدة طبيب نفسي أو معالج نفسي؟ (لماذا ومتى)',
+    'l-famFather':'الأب','famFather-n-lbl':'لا','famFather-y-lbl':'نعم','l-famFatherDetails':'التفاصيل','l-famMother':'الأم','famMother-n-lbl':'لا','famMother-y-lbl':'نعم','l-famMotherDetails':'التفاصيل','l-famGrand':'الأجداد','famGrand-n-lbl':'لا','famGrand-y-lbl':'نعم','l-famGrandDetails':'التفاصيل',
+    'l-famSib':'الأخ / الأخت','famSib-n-lbl':'لا','famSib-y-lbl':'نعم','l-famSibDetails':'التفاصيل','l-famChild':'الأبناء','famChild-n-lbl':'لا','famChild-y-lbl':'نعم','l-famChildDetails':'التفاصيل',
+    'l-workPos':'المنصب / المسمى الوظيفي','l-workStart':'بدأ هذا العمل (متى)',
+    'l-workTasks':'المهام والمسؤوليات','l-workPrev':'الوظائف السابقة (ماذا ومتى)',
+    'l-n1':'مشكلتي الأولى:',
+    'alcohol-n-lbl':'لا','alcohol-y-lbl':'نعم','l-alcoholAmount':'مشروبات / أسبوع','drugs-n-lbl':'لا','drugs-y-lbl':'نعم','l-drugName':'أي مخدر','l-drugAmount':'الكمية','l-drugWhen':'متى / الوتيرة','consciousness-n-lbl':'لا','consciousness-y-lbl':'نعم','l-consciousnessDetails':'متى وماذا حدث','psychEp-n-lbl':'لا','psychEp-y-lbl':'نعم','l-psychEpDetails':'لماذا ومتى',
+  }
+,
+  ru: {
+    'l-id':'ID участника','l-nickname':'Псевдоним (10 символов)',
+    'l-gender':'Пол','l-hand':'Ведущая рука','l-dob':'Дата рождения','l-age':'Возраст',
+    'l-pob':'Место рождения','l-nat':'Национальность',
+    'l-langs':'Языки общения',
+    'l-immigrated':'Если эмигрировали — когда / откуда куда / в каком возрасте',
+    'l-fatherAge':'Возраст отца при вашем рождении','l-motherAge':'Возраст матери при вашем рождении','l-birthNum':'Я ребёнок номер','l-sibTotal':'Из (всего детей)','l-fatherProf':'Профессия отца','l-motherProf':'Профессия матери',
+    'l-birthOrder':'Порядок рождения (№ из скольких детей)',
+    'l-sibDiff':'Разница в возрасте между вами и братьями/сёстрами',
+    'l-parentProf':'Профессия: отца / матери / братьев и сестёр',
+    'l-relParents':'Отношения в детстве — между родителями',
+    'l-relParYou':'Отношения в детстве — родители и вы',
+    'l-relParSib':'Отношения в детстве — родители и ваши братья/сёстры',
+    'l-relSibYou':'Отношения в детстве — ваши братья/сёстры и вы',
+    'l-marital':'Семейное положение','l-maritalHow':'Если в браке/гражданском браке — как долго и возраст/профессия партнёра',
+        'l-partnerAge':'Возраст партнёра','l-partnerOcc':'Профессия партнёра',
+    'l-maritalHow':'Продолжительность отношений (лет)',
+    'l-grade1':'Оценки — Физкультура / Физический труд','l-grade2':'Оценки — Математика / Естественные науки','l-grade3':'Оценки — Социальные науки',
+    'l-cycleDay':'Менструальный цикл','l-cycleNote':'(только для женщин — дней с последнего цикла; 100=беременность, 200=менопауза)',
+    'l-ses':'Социально-экономический статус',
+    'l-immigrated':'Вы иммигрировали?','immig-n-lbl':'Нет','immig-y-lbl':'Да',
+    'l-immigYear':'Год','l-immigFrom':'Откуда','l-immigTo':'Куда','l-immigAge':'Возраст при иммиграции','l-birthNat':'Национальность страны рождения',
+    'child-n-lbl':'Нет','child-y-lbl':'Да',
+    'l-children':'Дети','l-grade1':'Оценки — Физкультура / Физический труд','l-grade2':'Оценки — Математика / Естественные науки','l-grade3':'Оценки — Социальные науки','l-partnerAge':'Возраст партнёра','l-partnerOcc':'Профессия партнёра','l-maritalHow':'Продолжительность отношений','l-cycleDay':'Менструальный цикл','l-cycleNote':'(только для женщин — дней с последнего цикла; 100=беременность, 200=менопауза)','l-pets':'Домашние животные?',
+    'l-living':'Жилищные условия','l-edu':'Образование — специальность и год','l-eduYears':'Лет образования (13=школа, 17=бакалавр, 19=магистр, 21=PhD)',
+    'l-hobbyPre':'Хобби до 16 лет','l-hobbyNow':'Хобби сейчас',
+    'l-weight':'Вес','l-height':'Рост','l-blood':'Группа крови',
+    'l-traumas':'Травмы / несчастные случаи (год)','l-surgeries':'Операции в прошлом',
+    
+    'l-ses':'Социально-экономический статус','l-alcohol':'Алкоголь','alcohol-n-lbl':'Нет','alcohol-y-lbl':'Да','l-alcoholAmount':'Напитков / неделю','l-smoking':'Курение','l-smoking-n':'Сигарет в день (в среднем)','smoke-n-lbl':'Нет','smoke-y-lbl':'Да',
+    'l-drugs':'Другие вещества (что, когда, сколько)',
+    'l-meds':'Принимаемые лекарства и дозировка',
+    'l-diet':'Ограничения в питании (вегетарианство? религиозные? финансовые?)',
+    'l-meals':'Основной приём пищи','l-breakfastTime':'Время завтрака (час 0-24)','l-lunchTime':'Время обеда (час 0-24)','l-dinnerTime':'Время ужина (час 0-24)','l-numPets':'Количество питомцев','l-pets':'Тип питомца',
+    'l-exercise':'Часов в неделю на прогулки и физические упражнения','l-testDate':'Дата тестирования',
+    'l-sleep':'Режим сна',
+    'l-wakeP':'Желаемое время пробуждения','l-wakeA':'Фактическое время пробуждения',
+    'l-bedP':'Желаемое время отхода ко сну','l-bedA':'Фактическое время отхода ко сну',
+    'l-fallAsleep':'Время засыпания','l-hoursP':'Желаемое количество часов сна','l-hoursA':'Фактическое количество часов сна',
+    'l-consciousness':'Теряли ли вы когда-нибудь сознание? Если да — когда и что произошло',
+    'l-psychEp':'Были ли у вас случаи, требовавшие помощи психолога или психиатра? (почему и когда)',
+    'l-famFather':'Отец','famFather-n-lbl':'Нет','famFather-y-lbl':'Да','l-famFatherDetails':'Подробности','l-famMother':'Мать','famMother-n-lbl':'Нет','famMother-y-lbl':'Да','l-famMotherDetails':'Подробности','l-famGrand':'Бабушки/Дедушки','famGrand-n-lbl':'Нет','famGrand-y-lbl':'Да','l-famGrandDetails':'Подробности',
+    'l-famSib':'Брат / Сестра','famSib-n-lbl':'Нет','famSib-y-lbl':'Да','l-famSibDetails':'Подробности','l-famChild':'Дети','famChild-n-lbl':'Нет','famChild-y-lbl':'Да','l-famChildDetails':'Подробности',
+    'l-workPos':'Должность / название','l-workStart':'Начало этой работы (когда)',
+    'l-workTasks':'Задачи и обязанности','l-workPrev':'Предыдущие должности (что и когда)',
+    'l-n1':'Моя проблема № 1:',
+    'alcohol-n-lbl':'Нет','alcohol-y-lbl':'Да','l-alcoholAmount':'Напитков / неделю','drugs-n-lbl':'Нет','drugs-y-lbl':'Да','l-drugName':'Какой наркотик','l-drugAmount':'Сколько','l-drugWhen':'Когда / как часто','consciousness-n-lbl':'Нет','consciousness-y-lbl':'Да','l-consciousnessDetails':'Когда и что произошло','psychEp-n-lbl':'Нет','psychEp-y-lbl':'Да','l-psychEpDetails':'Почему и когда',
+  }
+};
+
+function applyTranslations(){
+  const t = T[lang];
+  const L = LABELS[lang] || LABELS.en;
+
+  // Page header
+  document.getElementById('pgBadge').textContent = t.badge;
+  document.getElementById('pgTitle').innerHTML = t.title;
+  document.getElementById('pgSub').textContent = t.sub;
+  document.getElementById('backLink').textContent = t.backLink;
+
+  // Section headings
+  ['s1h','s2h','s3h','s4h','s5h','s6h'].forEach((id,i)=>{
+    const el=document.getElementById(id); if(el) el.textContent=t['s'+(i+1)];
+  });
+  const s4sub=document.getElementById('s4sub'); if(s4sub) s4sub.textContent=t.s4sub;
+  const cn=document.getElementById('concernNote'); if(cn) cn.innerHTML=t.concernNote;
+  document.getElementById('submitTxt').textContent=t.submitTxt;
+  document.getElementById('submitNote').textContent=t.submitNote;
+
+  // Radio buttons
+  document.getElementById('gender-1').querySelector('span').textContent=t.genderM;
+  document.getElementById('gender-2').querySelector('span').textContent=t.genderF;
+  if(document.getElementById('gender-3')) document.getElementById('gender-3').querySelector('span').textContent=t.genderO||'Other';
+  const hr=document.getElementById('hand-r-lbl'); if(hr) hr.textContent=t.handR;
+  const hl=document.getElementById('hand-l-lbl'); if(hl) hl.textContent=t.handL;
+
+  // ALL field labels from LABELS map
+  Object.entries(L).forEach(([id, text])=>{
+    const el=document.getElementById(id); if(el) el.textContent=text;
+  });
+
+  // Translate all dropdown options
+  updateSelectOptions(lang);
+}
+
+// ── SELECT OPTIONS — multilingual ──
+const SELECT_OPTIONS = {
+  rel:{
+    en:['Select…','Fine / Good','OK — like any other family','Verbal abuse','Physical abuse','Sexual / combined abuse','No information'],
+    fa:['انتخاب کنید…','خوب / مناسب','معمولی — مثل هر خانواده‌ای','آزار کلامی','آزار جسمی','آزار جنسی / ترکیبی','اطلاعاتی ندارم'],
+    ar:['اختر…','جيد / ممتاز','عادي — كأي أسرة أخرى','إساءة لفظية','إساءة جسدية','إساءة جنسية / متعددة','لا معلومات'],
+    ru:['Выберите…','Хорошо / Отлично','Нормально — как в любой семье','Словесное насилие','Физическое насилие','Сексуальное / смешанное насилие','Нет информации']
+  },
+  marital:{
+    en:['Select…','Single','Married / Common Law','Divorced / Separated','Widowed'],
+    fa:['انتخاب کنید…','مجرد','متأهل / همسر قانونی','مطلقه / جدا','بیوه'],
+    ar:['اختر…','أعزب/عزباء','متزوج / مقترن قانونياً','مطلق / منفصل','أرمل/أرملة'],
+    ru:['Выберите…','Не в браке','Женат/замужем / Гражданский брак','Разведён / Раздельно','Вдовец/вдова']
+  },
+  living:{
+    en:['Select…','Own place — alone or with partner','Live in spouse / partner\'s place','Rent — alone or with partner','Live with parents (no own place)','Live with parents & rent out own place','In transit (hotel / friends / shelter)'],
+    fa:['انتخاب کنید…','مکان شخصی — تنها یا با همسر','در مکان همسر/شریک','اجاره — تنها یا با همسر','با والدین (بدون مکان شخصی)','با والدین و اجاره مکان شخصی','در حال گذار (هتل / دوستان / سرپناه)'],
+    ar:['اختر…','مسكن خاص — منفرداً أو مع الشريك','في مسكن الشريك/الزوج','إيجار — منفرداً أو مع الشريك','مع الوالدين (بدون مسكن خاص)','مع الوالدين وتأجير المسكن','عابر (فندق / أصدقاء / ملجأ)'],
+    ru:['Выберите…','Своё жильё — один или с партнёром','Жильё партнёра/супруга','Аренда — один или с партнёром','С родителями (нет своего жилья)','С родителями + сдаю своё жильё','Временно (отель / друзья / приют)']
+  },
+  pets:{
+    en:['None','Cat','Dog','Bird(s)','Turtle','Hamster / Rat / Rabbit','Exotic (iguana, snake)','Other'],
+    fa:['هیچ','گربه','سگ','پرنده','لاک‌پشت','همستر / موش / خرگوش','حیوان عجیب (ایگوانا، مار)','سایر'],
+    ar:['لا يوجد','قطة','كلب','طيور','سلحفاة','هامستر / فأر / أرنب','حيوان غريب (إيغوانا، ثعبان)','أخرى'],
+    ru:['Нет','Кошка','Собака','Птица(ы)','Черепаха','Хомяк / Крыса / Кролик','Экзотическое (игуана, змея)','Другое']
+  },
+  diet:{
+    en:['No restrictions','Gluten-free','Vegetarian (non-vegan)','Vegan','No pork','Other religious / non-specific'],
+    fa:['بدون محدودیت','بدون گلوتن','گیاه‌خوار (غیر وگان)','وگان','بدون گوشت خوک','مذهبی / سایر'],
+    ar:['بدون قيود','خالٍ من الغلوتين','نباتي (غير نباتي صارم)','نباتي صارم','بدون لحم خنزير','ديني / غير محدد'],
+    ru:['Без ограничений','Без глютена','Вегетарианец (не веган)','Веган','Без свинины','Религиозное / прочее']
+  },
+  meals:{
+    en:['Select…','Breakfast','Lunch','Dinner'],
+    fa:['انتخاب کنید…','صبحانه','ناهار','شام'],
+    ar:['اختر…','الإفطار','الغداء','العشاء'],
+    ru:['Выберите…','Завтрак','Обед','Ужин']
+  },
+  prof:{
+    en:['Select…','Art & Design (decoration, drawing, graphic design)','Nature & Animals (biologist, geologist, farmer)','Homemaker / Housewife','Mechanical / Technical (driver, pilot, technician, hairdresser, pharmacist, cameraman)','Physical contact with people (doctor, nurse, physiotherapist, special forces, correctional officer)','Physical labor (laborer, sportsman, fireman, postal worker, cleaning lady)','Analytical / Symbols, no people (scientist, programmer, banker, accountant, office worker, engineer)','Analytical + Social (lawyer, psychologist, teacher, manager, business owner, insurance broker)','Social, no symbols (waitress, teller, daycare, babysitter, radio DJ, policeman, coach)','Student / Too young to decide'],
+    fa:['انتخاب کنید…','هنر و طراحی (نقاشی، گرافیک، طراحی دیجیتال)','طبیعت و حیوانات (زیست‌شناس، زمین‌شناس، کشاورز)','خانه‌دار','مکانیکی / فنی (راننده، خلبان، تکنسین، آرایشگر، داروساز، فیلمبردار)','تماس جسمی با مردم (پزشک، پرستار، فیزیوتراپیست، نیروی ویژه)','کار جسمی (کارگر، ورزشکار، آتش‌نشان، پیک، نظافتچی)','تحلیلی / نمادین، بدون تماس (دانشمند، برنامه‌نویس، بانکدار، حسابدار، مهندس)','تحلیلی + اجتماعی (وکیل، روانشناس، معلم، مدیر، صاحب کسب‌وکار)','اجتماعی بدون نمادها (پیشخدمت، مربی، مراقب کودک، دی‌جی، پلیس)','دانش‌آموز / خیلی جوان'],
+    ar:['اختر…','فن وتصميم (زخرفة، رسم، تصميم جرافيكي)','طبيعة وحيوانات (بيولوجي، جيولوجي، مزارع)','ربة منزل','ميكانيكي / تقني (سائق، طيار، تقني، حلاق، صيدلاني، مصور)','تواصل جسدي مع الناس (طبيب، ممرض، معالج طبيعي، قوات خاصة)','عمل جسدي (عامل، رياضي، إطفائي، عامل بريد، عاملة نظافة)','تحليلي / رمزي، بدون تواصل (عالم، مبرمج، مصرفي، محاسب، مهندس)','تحليلي + اجتماعي (محامٍ، معلم، مدير، صاحب عمل، وسيط تأمين)','اجتماعي بدون رموز (نادل، أمين صندوق، حاضنة، دي جي، شرطي)','طالب / صغير جداً للقرار'],
+    ru:['Выберите…','Искусство и дизайн (оформление, рисунок, графический дизайн)','Природа и животные (биолог, геолог, фермер)','Домохозяйка','Механика / Техника (водитель, пилот, техник, парикмахер, фармацевт, оператор)','Физический контакт с людьми (врач, медсестра, физиотерапевт, спецназ)','Физический труд (рабочий, спортсмен, пожарный, почтальон, уборщица)','Аналитика / Символы, без людей (учёный, программист, банкир, бухгалтер, инженер)','Аналитика + Социальное (юрист, психолог, учитель, менеджер, страховой брокер)','Социальное, без символов (официант, кассир, нянечка, диджей, полицейский)','Студент / Слишком молод для выбора']
+  },
+  ses:{
+    en:['Select…','1 — Low','2 — Low to Middle','3 — Middle / OK','4 — High'],
+    fa:['انتخاب کنید…','۱ — پایین','۲ — پایین تا متوسط','۳ — متوسط / قابل قبول','۴ — بالا'],
+    ar:['اختر…','1 — منخفض','2 — منخفض إلى متوسط','3 — متوسط','4 — مرتفع'],
+    ru:['Выберите…','1 — Низкий','2 — Ниже среднего','3 — Средний','4 — Высокий']
+  },
+  blood:{
+    en:['Select…','A+','A−','B+','B−','AB+','AB−','O+','O−','Unknown'],
+    fa:['انتخاب کنید…','A+','A−','B+','B−','AB+','AB−','O+','O−','نامشخص'],
+    ar:['اختر…','A+','A−','B+','B−','AB+','AB−','O+','O−','غير معروف'],
+    ru:['Выберите…','A+','A−','B+','B−','AB+','AB−','O+','O−','Неизвестно']
+  },
+  grade:{
+    en:['Select…','Excellent (A / 90–100%)','Good (B / 75–89%)','Average (C / 60–74%)','Below average (D / 50–59%)','Poor / Failed','N/A'],
+    fa:['انتخاب کنید…','عالی (۹۰–۱۰۰)','خوب (۷۵–۸۹)','متوسط (۶۰–۷۴)','زیر متوسط (۵۰–۵۹)','ضعیف / رد شده','مربوط نیست'],
+    ar:['اختر…','ممتاز (90–100)','جيد (75–89)','متوسط (60–74)','دون المتوسط (50–59)','ضعيف / راسب','لا ينطبق'],
+    ru:['Выберите…','Отлично (90–100%)','Хорошо (75–89%)','Удовлетворительно (60–74%)','Ниже нормы (50–59%)','Плохо / Не сдан','Н/П']
+  },
+  cycle:{
+    en:{
+      label:'Please kindly tell us: how many days ago did your last cycle start?',
+      ph:'Select…',
+      grp1:'Days since cycle started',
+      grp2:'Other',
+      pregnant:'Pregnant',
+      menopause:'Menopausal'
+    },
+    fa:{
+      label:'لطفاً به ما بگویید: چند روز پیش آخرین سیکل شما شروع شد؟',
+      ph:'انتخاب کنید…',
+      grp1:'روزهای گذشته از شروع سیکل',
+      grp2:'سایر',
+      pregnant:'باردار هستم',
+      menopause:'یائسه هستم'
+    },
+    ar:{
+      label:'نرجو منك بلطف إخبارنا: منذ كم يوماً بدأت دورتك الأخيرة؟',
+      ph:'اختر…',
+      grp1:'الأيام منذ بدء الدورة',
+      grp2:'أخرى',
+      pregnant:'حامل',
+      menopause:'انقطاع الطمث'
+    },
+    ru:{
+      label:'Пожалуйста, скажите нам: сколько дней назад начался ваш последний цикл?',
+      ph:'Выберите…',
+      grp1:'Дней с начала цикла',
+      grp2:'Другое',
+      pregnant:'Беременна',
+      menopause:'Менопауза'
+    }
+  },
+  nat:{
+    en:['Select…','American / Canadian','Indian / Bangladeshi / Pakistani','African / African-American','East Asian (Chinese / Korean / Japanese)','Middle Eastern (Arab / Persian / Turkish / Jewish)','Russian','Ukrainian / Slavic / Polish','Italian / French','European (other)','British / UK','Malaysian / Indonesian / Australian / NZ','South American / Latino'],
+    fa:['انتخاب کنید…','آمریکایی / کانادایی','هندی / بنگلادشی / پاکستانی','آفریقایی','آسیای شرقی (چینی / کره‌ای / ژاپنی)','خاورمیانه (عرب / ایرانی / ترک / یهودی)','روسی','اوکراینی / اسلاو / لهستانی','ایتالیایی / فرانسوی','اروپایی (سایر)','بریتانیایی','مالزیایی / اندونزیایی / استرالیایی','آمریکای لاتین'],
+    ar:['اختر…','أمريكي / كندي','هندي / بنغلاديشي / باكستاني','أفريقي','آسيوي شرقي (صيني / كوري / ياباني)','شرق أوسطي (عربي / فارسي / تركي / يهودي)','روسي','أوكراني / سلافي / بولندي','إيطالي / فرنسي','أوروبي (أخرى)','بريطاني','ماليزي / إندونيسي / أسترالي','أمريكي لاتيني'],
+    ru:['Выберите…','Американец / Канадец','Индийский / Бангладеш / Пакистан','Африканец','Восточноазиатский (Китай / Корея / Япония)','Ближний Восток (Арабы / Иранцы / Турки / Евреи)','Русский','Украинский / Славянский / Польский','Итальянский / Французский','Европейский (другой)','Британский','Малайзийский / Индонезийский / Австралийский','Латиноамериканский']
+  }
+};
+
+// Mapping: selectId → options key
+const SELECT_MAP = {
+  'i-relParents':'rel','i-relParYou':'rel','i-relParSib':'rel','i-relSibYou':'rel',
+  'i-marital':'marital','i-living':'living','i-pets':'pets',
+  'i-diet':'diet','i-meals':'meals',
+  'i-workPos':'prof','i-workPrev':'prof','i-partnerOcc':'prof',
+  'i-fatherProf':'prof','i-motherProf':'prof',
+  'i-ses':'ses','i-blood':'blood',
+  'i-grade1':'grade','i-grade2':'grade','i-grade3':'grade',
+  'i-nat':'nat','i-birthNat':'nat'
+};
+
+function updateCycleTranslation(l){
+  const lg = l || 'en';
+  const c = SELECT_OPTIONS.cycle?.[lg] || SELECT_OPTIONS.cycle.en;
+  const lbl = document.getElementById('l-cycleDay');
+  if(lbl) lbl.textContent = c.label;
+  const ph = document.getElementById('cycle-ph'); if(ph) ph.text = c.ph;
+  const g1 = document.getElementById('cycle-grp1'); if(g1) g1.label = c.grp1;
+  const g2 = document.getElementById('cycle-grp2'); if(g2) g2.label = c.grp2;
+  const preg = document.getElementById('cycle-pregnant'); if(preg) preg.text = c.pregnant;
+  const meno = document.getElementById('cycle-menopause'); if(meno) meno.text = c.menopause;
+}
+
+function updateSelectOptions(l){
+  const lg = l || 'en';
+  updateCycleTranslation(lg);
+  for(const [selId, optKey] of Object.entries(SELECT_MAP)){
+    const sel = document.getElementById(selId);
+    const opts = SELECT_OPTIONS[optKey]?.[lg] || SELECT_OPTIONS[optKey]?.en;
+    if(!sel || !opts) continue;
+    const cur = sel.value;
+    [...sel.options].forEach((opt,i)=>{ if(opts[i]!==undefined) opt.text = opts[i]; });
+    sel.value = cur;
+  }
+}
+
+// ─── ROTATING INTRO TEXT ───
+(function startRotatingIntro(){
+  const texts = {
+    en: 'Your individuality is shaped by family situation, childhood and somatic factors — we integrate this with your temperament. This form is filled <strong>once</strong> and shared with both assessments.',
+    fa: 'فردیت شما توسط وضعیت خانوادگی، دوران کودکی و عوامل جسمی شکل می‌گیرد — ما این را با تمپرامنت شما ادغام می‌کنیم. این فرم <strong>یک بار</strong> پر می‌شود و با هر دو ارزیابی به اشتراک گذاشته می‌شود.',
+    ar: 'تتشكل فرديتك من خلال وضعك الأسري وطفولتك والعوامل الجسدية — ندمج هذا مع مزاجك. يُملأ هذا النموذج <strong>مرة واحدة</strong> ويُشارك مع كلا التقييمين.'
+  };
+  const order = ['en','fa','ar'];
+  let idx = 0;
+  const el = document.getElementById('langIntro');
+  if(!el) return;
+  function showNext(){
+    el.style.transition='opacity .5s';
+    el.style.opacity='0';
+    setTimeout(()=>{
+      idx = (idx+1) % order.length;
+      el.innerHTML = texts[order[idx]];
+      el.style.opacity='1';
+    }, 500);
+  }
+  setInterval(showNext, 5000);
+})();
+
+
+// ─── URL PARAMS ───
+function getParam(name){ return new URLSearchParams(window.location.search).get(name); }
+const RETURN_URL = getParam('return'); // e.g. "stq77-form.html" or "sep-stq-form.html"
+const URL_LANG   = getParam('lang');   // e.g. "en" / "fa" / "ar"
+
+// ─── SUBMIT PART 1 TO GOOGLE SHEETS ───
+function submitPart1ToSheets(){
+  const saved = getSaved();
+  if(!saved) return;
+  const payload = {
+    form: 'PART1',
+    participantID: saved.participantID,
+    lang: saved.lang,
+    radioState: saved.radioState || {},
+    data: saved.data || {},
+    concerns: saved.concerns || [],
+    deviceId: getDeviceId(),
+    consent: fetConsent(),
+    submittedAt: new Date().toISOString()
+  };
+  apiBeacon(payload);
+}
+
+// ─── SAVE & PROCEED ───
+let _proceeding = false;
+async function saveAndProceed(){
+  if(_proceeding) return;
+  autosave();
+  // Nickname + date of birth must be saved on the server before Part 1 can be submitted
+  if(!isClaimed()){
+    _proceeding = true;
+    const ok = !nickLocalError(document.getElementById('i-nickname')?.value || '') && await checkOrClaim();
+    _proceeding = false;
+    if(!ok){
+      setNickStatus('bad', escHTML(NT().mustNick));
+      const el = document.getElementById('i-nickname');
+      if(el){ el.scrollIntoView({behavior:'smooth', block:'center'}); el.focus(); }
+      return;
+    }
+  }
+  if(_progTimer){ clearTimeout(_progTimer); _progTimer = null; }   // final submit replaces the progress save
+  submitPart1ToSheets();
+
+  // ── Save minimal session and clear form data ──
+  // Clearing fet_participant ensures the NEXT person gets a fresh form with a new ID
+  const saved = getSaved();
+  const pid  = saved?.participantID || '';
+  const nick = saved?.data?.nickname || '';
+  try {
+    // A different person than the last session → drop the previous person's half-finished answers too
+    const _old = JSON.parse(localStorage.getItem('fet_active_session')||'null');
+    if(!_old || _old.participantID !== pid){ localStorage.removeItem('stq77_progress'); localStorage.removeItem('sep_stq_progress'); }
+    localStorage.setItem('fet_active_session', JSON.stringify({ participantID: pid, lang }));
+    localStorage.removeItem(PARTICIPANT_KEY);
+    localStorage.removeItem('fet_consent');
+    // New participant on this device → don't leave the previous person's results behind
+    ['fet_stq77_result','fet_sep_result'].forEach(k=>{
+      const r=JSON.parse(localStorage.getItem(k)||'null');
+      if(r && r.participantID !== pid) localStorage.removeItem(k);
+    });
+  } catch(e){}
+
+  // Update texts based on language
+  const titles = { en:'Thank <em>You</em>', fa:'ممنون <em>از شما</em>', ar:'<em>شكراً</em> لك', ru:'<em>Спасибо</em> Вам' };
+  const bodies  = { en:'Your information has been saved. You\'re ready for Part 2.', fa:'اطلاعات شما ذخیره شد. آماده بخش دوم هستید.', ar:'تم حفظ معلوماتك. أنت مستعد للجزء الثاني.', ru:'Ваша информация сохранена. Вы готовы ко второй части.' };
+  const btns    = { en:'Continue to Part 2 (STQ-77)', fa:'ادامه به بخش دوم (STQ-77)', ar:'متابعة إلى الجزء الثاني (STQ-77)', ru:'Перейти ко второй части (STQ-77)' };
+  const notes   = { en:'77 questions · approx. 10–15 min', fa:'۷۷ سوال · حدود ۱۰–۱۵ دقیقه', ar:'٧٧ سؤالاً · حوالي ١٠–١٥ دقيقة', ru:'77 вопросов · около 10–15 мин' };
+  const badges  = { en:'Part 1 of 3 — Complete', fa:'بخش ۱ از ۳ — تکمیل شد', ar:'الجزء ١ من ٣ — مكتمل', ru:'Часть 1 из 3 — Завершено' };
+
+  document.getElementById('pdTitle').innerHTML   = titles[lang] || titles.en;
+  document.getElementById('pdBody').textContent  = bodies[lang] || bodies.en;
+  document.getElementById('pdBtnTxt').textContent = btns[lang]  || btns.en;
+  document.getElementById('pdNote').textContent  = notes[lang]  || notes.en;
+  document.getElementById('pdBadge').textContent = badges[lang] || badges.en;
+  document.getElementById('pdId').textContent    = pid ? '🆔  ' + pid + (nick ? '  ·  ' + nick : '') : '';
+
+  const dir = (lang === 'fa' || lang === 'ar') ? 'rtl' : 'ltr';
+  document.getElementById('partDone').setAttribute('dir', dir);
+  document.getElementById('partDone').classList.add('active');
+}
+
+function resetAll(){
+  if(confirm('Clear all saved participant data?')){ localStorage.removeItem(PARTICIPANT_KEY); location.reload(); }
+}
+
+
+// ─── LANGUAGE MULTI-SELECT ───
+const LANG_LIST = [
+  {code:'en', en:'English',        fa:'انگلیسی',     ar:'الإنجليزية',    ru:'Английский'},
+  {code:'fa', en:'Persian/Farsi',  fa:'فارسی',       ar:'الفارسية',      ru:'Персидский'},
+  {code:'ar', en:'Arabic',         fa:'عربی',        ar:'العربية',       ru:'Арабский'},
+  {code:'ru', en:'Russian',        fa:'روسی',        ar:'الروسية',       ru:'Русский'},
+  {code:'fr', en:'French',         fa:'فرانسوی',     ar:'الفرنسية',      ru:'Французский'},
+  {code:'es', en:'Spanish',        fa:'اسپانیایی',   ar:'الإسبانية',     ru:'Испанский'},
+  {code:'de', en:'German',         fa:'آلمانی',      ar:'الألمانية',     ru:'Немецкий'},
+  {code:'tr', en:'Turkish',        fa:'ترکی',        ar:'التركية',       ru:'Турецкий'},
+  {code:'zh', en:'Chinese',        fa:'چینی',        ar:'الصينية',       ru:'Китайский'},
+  {code:'hi', en:'Hindi / Urdu',   fa:'هندی/اردو',   ar:'الهندية/الأردية',ru:'Хинди/Урду'},
+  {code:'it', en:'Italian',        fa:'ایتالیایی',   ar:'الإيطالية',     ru:'Итальянский'},
+  {code:'ja', en:'Japanese',       fa:'ژاپنی',       ar:'اليابانية',     ru:'Японский'},
+  {code:'ko', en:'Korean',         fa:'کره‌ای',      ar:'الكورية',       ru:'Корейский'},
+  {code:'pt', en:'Portuguese',     fa:'پرتغالی',     ar:'البرتغالية',    ru:'Португальский'},
+  {code:'pl', en:'Polish',         fa:'لهستانی',     ar:'البولندية',     ru:'Польский'},
+  {code:'uk', en:'Ukrainian',      fa:'اوکراینی',    ar:'الأوكرانية',    ru:'Украинский'},
+  {code:'he', en:'Hebrew',         fa:'عبری',        ar:'العبرية',       ru:'Иврит'},
+  {code:'nl', en:'Dutch',          fa:'هلندی',       ar:'الهولندية',     ru:'Нидерландский'},
+];
+
+let selectedLangs = new Set();
+let langMenuBuilt  = false;
+
+function buildLangMenu(){
+  if(langMenuBuilt) return;
+  langMenuBuilt = true;
+  const menu = document.getElementById('langs-menu');
+  const l = lang || 'en';
+  menu.innerHTML = LANG_LIST.map(lng => `
+    <label class="lang-opt" onclick="event.stopPropagation()">
+      <input type="checkbox" value="${lng.code}" onchange="toggleLangItem('${lng.code}')">
+      ${lng[l] || lng.en}
+    </label>`).join('');
+}
+
+function toggleLangMenu(e){
+  e.stopPropagation();
+  buildLangMenu();
+  const menu    = document.getElementById('langs-menu');
+  const trigger = document.getElementById('langs-trigger');
+  const isOpen  = menu.classList.contains('open');
+  menu.classList.toggle('open', !isOpen);
+  trigger.classList.toggle('open', !isOpen);
+}
+
+function toggleLangItem(code){
+  if(selectedLangs.has(code)) selectedLangs.delete(code);
+  else selectedLangs.add(code);
+  refreshLangsDisplay();
+  autosave();
+}
+
+function refreshLangsDisplay(){
+  const inner  = document.getElementById('langs-display');
+  const hidden = document.getElementById('i-langs');
+  const ph     = document.getElementById('langs-ph');
+  if(selectedLangs.size === 0){
+    inner.innerHTML = '<span class="lang-placeholder" id="langs-ph">Select languages…</span>';
+    hidden.value = '';
+  } else {
+    const l = lang || 'en';
+    const tags = LANG_LIST.filter(x => selectedLangs.has(x.code))
+      .map(x => `<span class="lang-tag">${x[l] || x.en}</span>`).join('');
+    inner.innerHTML = tags;
+    hidden.value = Array.from(selectedLangs).join(',');
+  }
+}
+
+function restoreLangs(val){
+  if(!val) return;
+  val.split(',').forEach(c => { if(c) selectedLangs.add(c); });
+  buildLangMenu();
+  // Restore checkboxes
+  document.querySelectorAll('#langs-menu input[type=checkbox]').forEach(cb => {
+    cb.checked = selectedLangs.has(cb.value);
+  });
+  refreshLangsDisplay();
+}
+
+// Close menu on outside click
+document.addEventListener('click', function(e){
+  if(!e.target.closest('#langs-widget')){
+    document.getElementById('langs-menu')?.classList.remove('open');
+    document.getElementById('langs-trigger')?.classList.remove('open');
+  }
+});
+
+// ─── SMOKING TOGGLE ───
+let smokeState = ''; // 'y' or 'n'
+function pickSmoke(v){
+  smokeState = v;
+  document.getElementById('smoke-n').classList.toggle('sel', v==='n');
+  document.getElementById('smoke-y').classList.toggle('sel', v==='y');
+  const detail = document.getElementById('smoke-detail');
+  detail.style.display = v==='y' ? 'block' : 'none';
+  if(v==='n'){
+    document.getElementById('i-smoking').value = '0';
+    const nb = document.getElementById('i-smoking-n');
+    if(nb) nb.value = '';
+  }
+  autosave();
+}
+function restoreSmoke(val){
+  if(val === '0' || val === 'n' || val === 'no'){
+    pickSmoke('n');
+  } else if(val && val !== ''){
+    pickSmoke('y');
+    const nb = document.getElementById('i-smoking-n');
+    if(nb) nb.value = val;
+    document.getElementById('i-smoking').value = val;
+  }
+}
+
+
+
+// ─── SIBLING PROFESSION DROPDOWNS (dynamic) ───
+function getSibProfHTML(index, lang){
+  const l = lang || 'en';
+  const opts = SELECT_OPTIONS.prof?.[l] || SELECT_OPTIONS.prof.en;
+  const label = {en:'Sibling '+index+' occupation',fa:'شغل خواهر/برادر '+index,ar:'مهنة الأخ/الأخت '+index,ru:'Профессия брата/сестры '+index};
+  let options = opts.map((o,i)=>`<option value="${i===0?'':i}">${o}</option>`).join('');
+  return `<div class="field" id="sibProf${index}Wrap">
+    <label class="lbl">${label[l]||label.en}</label>
+    <select class="fs" id="i-sibProf${index}" onchange="autosave()">${options}</select>
+  </div>`;
+}
+
+function updateSiblingProfs(){
+  const sibTotal = parseInt(document.getElementById('i-sibTotal')?.value) || 0;
+  const numSibs  = Math.max(0, sibTotal - 1);
+  const wrap     = document.getElementById('sibProfWrap');
+  if(!wrap) return;
+  const currentCount = wrap.querySelectorAll('.field').length;
+  // Save existing values
+  const saved = {};
+  wrap.querySelectorAll('select').forEach(s => { saved[s.id] = s.value; });
+  // Rebuild
+  let html = '';
+  for(let i = 1; i <= numSibs && i <= 10; i++){
+    html += getSibProfHTML(i, lang);
+  }
+  wrap.innerHTML = html;
+  // Restore values
+  wrap.querySelectorAll('select').forEach(s => { if(saved[s.id]) s.value = saved[s.id]; });
+  autosave();
+}
+
+// ─── MARITAL CONDITIONAL DURATION ───
+function onMaritalChange(){
+  const val   = document.getElementById('i-marital')?.value;
+  const wrap  = document.getElementById('maritalHowWrap');
+  const input = document.getElementById('i-maritalHow');
+  if(!wrap || !input) return;
+  if(val === '2'){ // Married/Common-law
+    wrap.style.display = 'block';
+    if(!input.value) input.value = '';
+  } else {
+    wrap.style.display = 'none';
+    input.value = val === '1' ? '0' : ''; // Single → 0, others → blank
+  }
+  // Partner age & occupation — hidden when Single (no partner)
+  const pAgeWrap = document.getElementById('partnerAgeWrap');
+  const pOccWrap = document.getElementById('partnerOccWrap');
+  const pAge     = document.getElementById('i-partnerAge');
+  const pOcc     = document.getElementById('i-partnerOcc');
+  if(pAgeWrap && pOccWrap){
+    if(val === '1'){ // Single → hide + code 0 (no partner)
+      pAgeWrap.style.display = 'none';
+      pOccWrap.style.display = 'none';
+      if(pAge) pAge.value = '0';
+      if(pOcc) pOcc.value = '';
+    } else {
+      pAgeWrap.style.display = '';
+      pOccWrap.style.display = '';
+      if(pAge && pAge.value === '0') pAge.value = '';
+    }
+  }
+  autosave();
+}
+
+
+// ─── GENERIC YES/NO TOGGLE ───
+const ynStates = {};
+function pickYN(field, v){
+  ynStates[field] = v;
+  const n = document.getElementById(field+'-n');
+  const y = document.getElementById(field+'-y');
+  const d = document.getElementById(field+'-detail');
+  const inp = document.getElementById('i-'+field);
+  if(n) n.classList.toggle('sel', v==='n');
+  if(y) y.classList.toggle('sel', v==='y');
+  if(d) d.style.display = v==='y' ? 'block' : 'none';
+  if(inp) inp.value = v==='y' ? '1' : '0';
+  // Special: alcohol — if No, set amount to 0
+  if(field==='alcohol' && v==='n'){
+    const amt = document.getElementById('i-alcoholAmount');
+    if(amt) amt.value = '';
+  }
+  autosave();
+}
+function restoreYN(field, val){
+  const v = (val==='1'||val===1||val==='y') ? 'y' : 'n';
+  pickYN(field, v);
+}
+
+// ─── SYNC DRUGS DETAIL ───
+function syncDrugs(){
+  const n = document.getElementById('i-drugName')?.value || '';
+  const a = document.getElementById('i-drugAmount')?.value || '';
+  const w = document.getElementById('i-drugWhen')?.value || '';
+  document.getElementById('i-drugs').value = [n,a,w].filter(Boolean).join(' | ');
+  autosave();
+}
+
+// ─── IMMIGRATION TOGGLE ───
+let immigState = '';
+function pickImmig(v){
+  immigState = v;
+  document.getElementById('immig-n').classList.toggle('sel', v==='n');
+  document.getElementById('immig-y').classList.toggle('sel', v==='y');
+  document.getElementById('immig-detail').style.display = v==='y' ? 'block' : 'none';
+  document.getElementById('i-immigrated').value = v;
+  autosave();
+}
+function restoreImmig(val){
+  if(val==='n'||val==='0'||val==='no'||val==='') pickImmig('n');
+  else pickImmig('y');
+}
+
+// ─── CHILDREN TOGGLE ───
+let childrenState = '';
+function pickChildren(v){
+  childrenState = v;
+  document.getElementById('child-n').classList.toggle('sel', v==='n');
+  document.getElementById('child-y').classList.toggle('sel', v==='y');
+  document.getElementById('child-detail').style.display = v==='y' ? 'block' : 'none';
+  const hidden = document.getElementById('i-childrenHidden');
+  if(v==='n'){ if(hidden) hidden.value='0'; document.getElementById('i-children').value=''; }
+  autosave();
+}
+function restoreChildren(val){
+  if(val==='0'||val==='n'||val==='none') pickChildren('n');
+  else if(val&&val!=='') { pickChildren('y'); const el=document.getElementById('i-children'); if(el) el.value=val; }
+}
+
+// ─── MENSTRUAL CYCLE: show only for F gender ───
+function updateCycleVisibility(){
+  const wrap = document.getElementById('cycleWrap');
+  if(wrap) wrap.style.display = (radioState.gender==='2') ? 'block' : 'none';
+}
+
+// ─── INIT ───
+(function init(){
+  const saved = getSaved();
+
+  // Consent comes first: startForm() and useSaved() show the consent statements
+  // unless this browser holds a consent record (see needGate).
+
+  // If already filled AND we have a return URL → skip straight to the assessment
+  if(!DEV_MODE && fetConsent() && saved && saved.data && saved.data.nickname && RETURN_URL){
+    window.location.replace(RETURN_URL);
+    return;
+  }
+
+  // If URL has a lang param → auto-open that language (no modal needed)
+  if(URL_LANG && T[URL_LANG]){
+    startForm(URL_LANG);
+    return;
+  }
+
+  // Otherwise show saved-session option in modal (if any)
+  if(saved && saved.data && saved.data.nickname){
+    const sb = document.getElementById('savedOptionBlock');
+    const savedLang = ({fa:'فارسی', ar:'العربية', ru:'Русский'})[saved.lang] || 'English';
+    sb.innerHTML = `
+      <div class="saved-option">
+        <div class="saved-meta">Saved · ${savedLang}</div>
+        <div class="saved-name">${escHTML(saved.data.nickname||'')} &nbsp;·&nbsp; ID: ${escHTML(saved.data.id||'—')}</div>
+        <button class="lang-btn" style="font-weight:700;border-color:var(--accent);background:rgba(42,102,68,.07)" onclick="useSaved()">Use saved info →</button>
+      </div>
+      <div class="saved-divider">— or start fresh —</div>`;
+  }
+})();
+
+// ─── THEME ───
+fetInitTheme();
+
+
+// Part 1 already submitted on this device → offer to continue instead of creating a new participant ID
+(function(){
+  let j; try{ j=fetJourney(); }catch(e){ return; }
+  const modal=document.querySelector('.lang-modal'); if(!modal) return;
+  if(j.step==='info'){
+    // half-filled Part 1 → pre-select its language and offer to pick up where they left off
+    const sv=getSaved(), sl=sv&&sv.lang, sel=document.getElementById('langSelect');
+    if(sl && sel) sel.value=sl;
+    const filled = sv&&sv.data ? Object.entries(sv.data).filter(([k,v])=>k!=='id'&&k!=='testDate'&&v!==''&&v!=null).length : 0;
+    if(!sl || !filled) return;
+    const box=document.createElement('div');
+    box.innerHTML='<div class="resume-block"><div class="resume-badge">Saved session'+(j.pid?' · '+j.pid:'')+'</div>'+
+      '<div class="resume-progress">Your answers so far are saved ('+filled+' fields filled)</div>'+
+      '<button class="resume-btn" onclick="startForm(\''+sl+'\')">Continue →</button></div><div class="resume-divider">— or change language below —</div>';
+    modal.insertBefore(box, modal.querySelector('.lang-options'));
+    return;
+  }
+  if(!['stq','sep'].includes(j.step)) return;
+  const next = j.step==='stq' ? {t:'Part 2 — STQ-77', h:'stq77-form.html'} : {t:'Part 3 — SEP-STQ', h:'sep-stq-form.html'};
+  const box=document.createElement('div');
+  box.innerHTML='<div class="resume-block"><div class="resume-badge">Your information is already saved'+(j.pid?' · '+j.pid:'')+'</div>'+
+    '<div class="resume-progress">Continue with '+next.t+(j.n?' ('+j.n+' / '+j.total+' answered)':'')+'</div>'+
+    '<a class="resume-btn" href="'+next.h+'">Continue →</a></div><div class="resume-divider">— or register a new participant —</div>';
+  modal.insertBefore(box, modal.querySelector('.lang-options'));
+})();
+</script>
+</body>
+</html>
